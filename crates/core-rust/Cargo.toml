@@ -1,0 +1,15 @@
+[package]
+name = "placid-core"
+version = "0.1.0"
+edition = "2024"
+description = "Deterministic pure-Rust kernel for Placid (Intuitui Labs): Zero-trust scope enforcement, deterministic risk scoring, and tamper-evident FNV-1a receipt signing."
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+# In full FFI builds, enable crates behind optional features:
+# uniffi-ffi = ["dep:uniffi"]
+# pyo3-ffi   = ["dep:pyo3"]
+# napi-ffi   = ["dep:napi", "dep:napi-derive"]

@@ -1,0 +1,48 @@
+# Dependencies
+node_modules
+**/node_modules
+.pnpm-store
+**/.pnpm-store
+
+# Rust build artifacts
+target
+**/target
+**/*.rs.bk
+
+# Python environments & caches
+.venv
+**/.venv
+**/.venv/**
+venv
+**/venv
+**/venv/**
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+**/.pytest_cache
+
+# Build outputs
+dist
+**/dist
+build
+**/build
+
+# Local databases & runtimes
+*.db
+*.sqlite3
+canonical_graph.db
+
+# Logs, test outputs & temp files
+*.log
+*.tmp
+temp
+tsc_output.txt
+**/tsc_output.txt
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode
+.idea

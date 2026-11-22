@@ -1,0 +1,20 @@
+packages:
+  - "packages/*"
+  - "services/*"
+  - "crates/*"
+
+cargo:
+  enabled: true
+
+python:
+  enabled: true
+
+catalog:
+  "@types/node": "^26.6.6"
+  "@types/react": "^19.3.0"
+  "@types/react-dom": "^19.3.0"
+  "@xyflow/react": "^13.0.2"
+  "react": "^19.3.1"
+  "react-dom": "^19.3.1"
+  "typescript": "7.1.0-beta"
+  "xstate": "6.0.0-beta.4"

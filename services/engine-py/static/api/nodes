@@ -1,0 +1,114 @@
+[
+  {
+    "node_id": "node_l0_vendor_onboarding",
+    "title": "Onboard & Pay Enterprise Vendor",
+    "parent_node_id": null,
+    "layer_depth": 0,
+    "pm": {
+      "goal": "Automate low-risk vendor payouts while gating high-risk exceptions.",
+      "kpis": [
+        "< 5s median approval latency",
+        "Zero unapproved payouts > $25k"
+      ],
+      "budget_cap_usd": 500,
+      "scope_approved": true,
+      "raw_requirement": "Build automated vendor onboarding with risk-based approval rules."
+    },
+    "ba": {
+      "rule_version": "v1.0.0",
+      "acceptance_criteria": [
+        "Verified vendors <= $5,000 auto-approve deterministically."
+      ],
+      "jdm_decision_model": null
+    },
+    "projm": {
+      "owner_role": "VP Operations",
+      "sla_ms": 30000,
+      "dependencies": [],
+      "escalation_target": "Head of Procurement"
+    },
+    "architect": {
+      "allowed_input_fields": [
+        "vendor_id",
+        "amount_usd",
+        "vendor_verified",
+        "category"
+      ],
+      "allowed_tools": [
+        "erp_read_vendor",
+        "audit_sink"
+      ],
+      "output_fields": [
+        "final_decision",
+        "audit_receipt"
+      ],
+      "tech_stack": {
+        "package_manager": "pnpm 12.21.0 (Polyglot JS + Cargo + Python)",
+        "frontend_and_lenses": "TypeScript 7.1.0-beta + React 19.3.1 + @xyflow/react 13.0.2",
+        "statechart_engine": "XState 6.0.0-beta.4",
+        "backend_orchestrator": "Python FastAPI + LangGraph",
+        "deterministic_kernel": "Rust core-rust + GoRules zen-engine (JDM)",
+        "storage_spine": "SQLite OLTP + Zero-Copy Attached DuckDB 2.0.1"
+      }
+    },
+    "ux": {
+      "initial_screen_id": "vendor_overview",
+      "screens": [
+        {
+          "screen_id": "vendor_overview",
+          "route_path": "/vendors",
+          "back_target": null,
+          "error_fallback": "vendor_overview",
+          "a11y_landmark": "main",
+          "transitions": [
+            {
+              "event": "SELECT_VENDOR",
+              "target_screen_id": "kyc_review"
+            }
+          ]
+        },
+        {
+          "screen_id": "kyc_review",
+          "route_path": "/vendors/:id/kyc",
+          "back_target": "vendor_overview",
+          "error_fallback": "vendor_overview",
+          "a11y_landmark": "region",
+          "transitions": [
+            {
+              "event": "APPROVE_KYC",
+              "target_screen_id": "payout_confirm"
+            }
+          ]
+        },
+        {
+          "screen_id": "payout_confirm",
+          "route_path": "/vendors/:id/payout",
+          "back_target": "kyc_review",
+          "error_fallback": "kyc_review",
+          "a11y_landmark": "form",
+          "transitions": []
+        }
+      ]
+    },
+    "router": {
+      "enabled_tiers": [
+        "tier0_jdm",
+        "tier1_ml",
+        "tier3_frontier_hitl"
+      ],
+      "slm_confidence_threshold": 0.85,
+      "hitl_blast_radius_usd": 25000.0
+    },
+    "qa_audit": {
+      "test_assertions": [
+        "assert risk <= 0.85",
+        "assert back_target != self"
+      ],
+      "receipts": []
+    },
+    "station_status": {
+      "current_station": "pm",
+      "gate_history": []
+    }
+  }
+]

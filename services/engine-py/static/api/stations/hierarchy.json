@@ -1,0 +1,276 @@
+{
+  "pm": {
+    "station": "pm",
+    "layers": [
+      {
+        "layer_id": "pm_l1_inception",
+        "station": "pm",
+        "layer_depth": 1,
+        "title": "Layer 1: Problem Inception & Business Mandate",
+        "checklist": [
+          {
+            "item_id": "pm_l1_c1",
+            "title": "Clear measurable business goal specified",
+            "is_mandatory": true,
+            "field_path": "pm.goal",
+            "expected_operator": "not_empty"
+          },
+          {
+            "item_id": "pm_l1_c2",
+            "title": "At least one quantifiable KPI established",
+            "is_mandatory": true,
+            "field_path": "pm.kpis",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "pm_l2_boundaries",
+        "station": "pm",
+        "layer_depth": 2,
+        "title": "Layer 2: Scope & Financial Guardrails",
+        "checklist": [
+          {
+            "item_id": "pm_l2_c1",
+            "title": "Budget cap <= $10,000 cap strictly defined",
+            "is_mandatory": true,
+            "field_path": "pm.budget_cap_usd",
+            "expected_operator": "lte",
+            "expected_value": 10000
+          },
+          {
+            "item_id": "pm_l2_c2",
+            "title": "Formal PM sign-off recorded (scope_approved)",
+            "is_mandatory": true,
+            "field_path": "pm.scope_approved",
+            "expected_operator": "is_true"
+          }
+        ]
+      },
+      {
+        "layer_id": "pm_l3_delivery",
+        "station": "pm",
+        "layer_depth": 3,
+        "title": "Layer 3: Delivery Ownership & SLA Gate",
+        "checklist": [
+          {
+            "item_id": "pm_l3_c1",
+            "title": "Project owner role assigned",
+            "is_mandatory": true,
+            "field_path": "projm.owner_role",
+            "expected_operator": "not_empty"
+          },
+          {
+            "item_id": "pm_l3_c2",
+            "title": "Execution SLA ms defined (<= 60000ms)",
+            "is_mandatory": true,
+            "field_path": "projm.sla_ms",
+            "expected_operator": "lte",
+            "expected_value": 60000
+          }
+        ]
+      }
+    ]
+  },
+  "ba": {
+    "station": "ba",
+    "layers": [
+      {
+        "layer_id": "ba_l1_taxonomy",
+        "station": "ba",
+        "layer_depth": 1,
+        "title": "Layer 1: Business Rule Versioning & Taxonomy",
+        "checklist": [
+          {
+            "item_id": "ba_l1_c1",
+            "title": "Explicit semver rule version specified",
+            "is_mandatory": true,
+            "field_path": "ba.rule_version",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "ba_l2_contracts",
+        "station": "ba",
+        "layer_depth": 2,
+        "title": "Layer 2: Acceptance Criteria & Invariants",
+        "checklist": [
+          {
+            "item_id": "ba_l2_c1",
+            "title": "Unambiguous acceptance criteria registered",
+            "is_mandatory": true,
+            "field_path": "ba.acceptance_criteria",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "ba_l3_jdm",
+        "station": "ba",
+        "layer_depth": 3,
+        "title": "Layer 3: Decision Table Rule Rigor",
+        "checklist": [
+          {
+            "item_id": "ba_l3_c1",
+            "title": "Deterministic GoRules JDM model validated",
+            "is_mandatory": false,
+            "field_path": "ba.jdm_decision_model",
+            "expected_operator": "not_empty"
+          }
+        ]
+      }
+    ]
+  },
+  "architect": {
+    "station": "architect",
+    "layers": [
+      {
+        "layer_id": "arch_l1_zerotrust",
+        "station": "architect",
+        "layer_depth": 1,
+        "title": "Layer 1: Zero-Trust Input Scoping",
+        "checklist": [
+          {
+            "item_id": "arch_l1_c1",
+            "title": "Input boundary keys explicitly allowlisted",
+            "is_mandatory": true,
+            "field_path": "architect.allowed_input_fields",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "arch_l2_tools",
+        "station": "architect",
+        "layer_depth": 2,
+        "title": "Layer 2: Sandboxed Tooling & Capabilities",
+        "checklist": [
+          {
+            "item_id": "arch_l2_c1",
+            "title": "Permitted tool actions enumerated",
+            "is_mandatory": true,
+            "field_path": "architect.allowed_tools",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "arch_l3_c4",
+        "station": "architect",
+        "layer_depth": 3,
+        "title": "Layer 3: C4 Structural Blueprint Verification",
+        "checklist": [
+          {
+            "item_id": "arch_l3_c1",
+            "title": "Downstream output schema declared",
+            "is_mandatory": true,
+            "field_path": "architect.output_fields",
+            "expected_operator": "not_empty"
+          }
+        ]
+      }
+    ]
+  },
+  "ux": {
+    "station": "ux",
+    "layers": [
+      {
+        "layer_id": "ux_l1_entry",
+        "station": "ux",
+        "layer_depth": 1,
+        "title": "Layer 1: Entry Screen & Screen Registry",
+        "checklist": [
+          {
+            "item_id": "ux_l1_c1",
+            "title": "Initial landing screen ID declared",
+            "is_mandatory": true,
+            "field_path": "ux.initial_screen_id",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "ux_l2_invariants",
+        "station": "ux",
+        "layer_depth": 2,
+        "title": "Layer 2: Deterministic Back-Stack & Fallback Invariants",
+        "checklist": [
+          {
+            "item_id": "ux_l2_c1",
+            "title": "Zero unreachable orphan screen routes",
+            "is_mandatory": true,
+            "field_path": "ux.screens",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "ux_l3_a11y",
+        "station": "ux",
+        "layer_depth": 3,
+        "title": "Layer 3: Accessibility Landmarks & Semantics",
+        "checklist": [
+          {
+            "item_id": "ux_l3_c1",
+            "title": "Valid W3C landmark roles assigned to all screens",
+            "is_mandatory": true,
+            "field_path": "ux.screens",
+            "expected_operator": "not_empty"
+          }
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "station": "runtime",
+    "layers": [
+      {
+        "layer_id": "run_l1_spine",
+        "station": "runtime",
+        "layer_depth": 1,
+        "title": "Layer 1: SQLite OLTP & DuckDB State Spine",
+        "checklist": [
+          {
+            "item_id": "run_l1_c1",
+            "title": "Database connection and sqlite_scanner active",
+            "is_mandatory": true,
+            "field_path": "node_id",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "run_l2_langgraph",
+        "station": "runtime",
+        "layer_depth": 2,
+        "title": "Layer 2: LangGraph State Machine Execution",
+        "checklist": [
+          {
+            "item_id": "run_l2_c1",
+            "title": "Routing policies compiled and executed",
+            "is_mandatory": true,
+            "field_path": "router.enabled_tiers",
+            "expected_operator": "not_empty"
+          }
+        ]
+      },
+      {
+        "layer_id": "run_l3_gorules",
+        "station": "runtime",
+        "layer_depth": 3,
+        "title": "Layer 3: GoRules zen-engine JDM Decision",
+        "checklist": [
+          {
+            "item_id": "run_l3_c1",
+            "title": "Immutable decision produced and recorded",
+            "is_mandatory": true,
+            "field_path": "router.slm_confidence_threshold",
+            "expected_operator": "gte",
+            "expected_value": 0.8
+          }
+        ]
+      }
+    ]
+  }
+}

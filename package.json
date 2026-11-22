@@ -1,0 +1,13 @@
+{
+  "name": "@intuitui-labs/placid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic Multi-Perspective Software Assembly Line — Intuitui Labs",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "test:rust": "\"%USERPROFILE%\\.cargo\\bin\\cargo.exe\" check --tests --manifest-path Cargo.toml",
+    "test:py": "pnpm --filter @intuitui-labs/engine-py test",
+    "test:ts": "pnpm --filter @intuitui-labs/ui-perspectives test",
+    "test:all": "pnpm run test:rust && pnpm run test:py && pnpm run test:ts"
+  }
+}
