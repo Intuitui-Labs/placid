@@ -1,0 +1,452 @@
+{
+  "recorded_at_utc": "2026-11-22T22:59:41.646584+00:00",
+  "audit_status": "PM inception evidence; gate blocked; no implementation acceptance",
+  "intake": {
+    "request": {
+      "node_id": "placid_agent_workflow_audit_20261123",
+      "title": "Audit agent workflow, context affordances and enforcement friction",
+      "parent_node_id": "placid_incident_20261123_process_bypass",
+      "layer_depth": 1,
+      "pm": {
+        "goal": "Determine what Placid actually affords and enforces for an LLM-driven agent, and specify the lowest-friction governed path.",
+        "raw_requirement": "Omay next feature os this audit whats the existing workflow we have for agents whether its really agentic or not based on the nature of llm token context nature and if so how we gonna make the affordance and the lowest fricyion way to agents should work and seatxh web or do whatever needed",
+        "scope_approved": true,
+        "budget_cap_usd": 0,
+        "kpis": [
+          "Inventory all repository agent entry points and state stores",
+          "Reproduce context and process gaps with source-linked evidence",
+          "Compare current primary-source agent/context engineering practices",
+          "Provide prioritised implementable recommendations with acceptance criteria"
+        ],
+        "recorded_items": [
+          "Read-only audit and research",
+          "No implementation or deployment in this change",
+          "No paid purchases or services authorised"
+        ]
+      },
+      "ba": {
+        "rule_version": "audit-scope-1",
+        "acceptance_criteria": [
+          "Map entry, intake, planning, execution, context, verification and acceptance with code references.",
+          "Distinguish model reasoning, agent harness, deterministic workflow and enforcement.",
+          "Observe compact/fresh-session state and output token cost without claiming benchmark quality.",
+          "Document canonical/CLI split and explicit enforcement boundaries.",
+          "Use current primary sources and identify recommendations as proposals.",
+          "Keep process blockers visible; do not invent budgets or mark artifact generation as verified implementation."
+        ]
+      },
+      "projm": {
+        "owner_role": "Agent workflow auditor",
+        "sla_ms": 0,
+        "dependencies": [
+          "placid_incident_20261123_process_bypass"
+        ],
+        "escalation_target": "Project owner"
+      },
+      "architect": {
+        "allowed_input_fields": [
+          "repository",
+          "canonical_state",
+          "cli_state",
+          "primary_sources"
+        ],
+        "allowed_tools": [
+          "read_repository",
+          "query_state",
+          "research_web",
+          "write_audit_report"
+        ],
+        "output_fields": [
+          "audit_findings",
+          "source_references",
+          "implementation_backlog"
+        ],
+        "tech_stack": {},
+        "c4_components": []
+      },
+      "ux": {
+        "initial_screen_id": "",
+        "screens": []
+      },
+      "router": {
+        "enabled_tiers": []
+      },
+      "qa_audit": {
+        "test_assertions": [
+          "No new implementation is marked accepted",
+          "PM gate outcome remains attached to this audit"
+        ],
+        "receipts": []
+      }
+    },
+    "pm_gate_http_status": 422,
+    "pm_gate": {
+      "detail": {
+        "station": "pm",
+        "passed": false,
+        "checked_at_utc": "2026-11-22T22:55:02.589423+00:00",
+        "checks": [
+          "budget_cap_usd > 0",
+          "goal non-empty",
+          "kpis >= 1",
+          "scope_approved == true",
+          "Checklist:Scope & Intent:Goal definition",
+          "Checklist:Scope & Intent:Requirement capture",
+          "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+          "Checklist:Budget & SLA Guardrails:Budget allocation cap",
+          "Checklist:Product Sign-off:Scope approval boolean"
+        ],
+        "errors": [
+          "[fc_pm_budget_positive] PM budget_cap_usd must be > 0",
+          "[Budget & SLA Guardrails] Checklist 'Budget allocation cap' failed: Checklist item 'Budget allocation cap' failed on path 'pm.budget_cap_usd'"
+        ],
+        "layers": [
+          {
+            "layer_id": "layer_pm_1",
+            "layer_num": 1,
+            "name": "Scope & Intent",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_pm_1_goal",
+                "title": "Goal definition",
+                "field_path": "pm.goal",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              },
+              {
+                "item_id": "chk_pm_1_recorded_items",
+                "title": "Requirement capture",
+                "field_path": "pm.recorded_items",
+                "is_mandatory": false,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_pm_2",
+            "layer_num": 2,
+            "name": "Budget & SLA Guardrails",
+            "passed": false,
+            "items": [
+              {
+                "item_id": "chk_pm_2_kpis",
+                "title": "Measurable KPIs defined",
+                "field_path": "pm.kpis",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              },
+              {
+                "item_id": "chk_pm_2_budget",
+                "title": "Budget allocation cap",
+                "field_path": "pm.budget_cap_usd",
+                "is_mandatory": true,
+                "passed": false,
+                "message": "Checklist item 'Budget allocation cap' failed on path 'pm.budget_cap_usd'"
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_pm_3",
+            "layer_num": 3,
+            "name": "Product Sign-off",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_pm_3_approval",
+                "title": "Scope approval boolean",
+                "field_path": "pm.scope_approved",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "persisted_node": {
+      "node_id": "placid_agent_workflow_audit_20261123",
+      "title": "Audit agent workflow, context affordances and enforcement friction",
+      "parent_node_id": "placid_incident_20261123_process_bypass",
+      "layer_depth": 1,
+      "pm": {
+        "goal": "Determine what Placid actually affords and enforces for an LLM-driven agent, and specify the lowest-friction governed path.",
+        "kpis": [
+          "Inventory all repository agent entry points and state stores",
+          "Reproduce context and process gaps with source-linked evidence",
+          "Compare current primary-source agent/context engineering practices",
+          "Provide prioritised implementable recommendations with acceptance criteria"
+        ],
+        "budget_cap_usd": 0.0,
+        "scope_approved": true,
+        "raw_requirement": "Omay next feature os this audit whats the existing workflow we have for agents whether its really agentic or not based on the nature of llm token context nature and if so how we gonna make the affordance and the lowest fricyion way to agents should work and seatxh web or do whatever needed",
+        "recorded_items": [
+          "Read-only audit and research",
+          "No implementation or deployment in this change",
+          "No paid purchases or services authorised"
+        ]
+      },
+      "ba": {
+        "rule_version": "audit-scope-1",
+        "acceptance_criteria": [
+          "Map entry, intake, planning, execution, context, verification and acceptance with code references.",
+          "Distinguish model reasoning, agent harness, deterministic workflow and enforcement.",
+          "Observe compact/fresh-session state and output token cost without claiming benchmark quality.",
+          "Document canonical/CLI split and explicit enforcement boundaries.",
+          "Use current primary sources and identify recommendations as proposals.",
+          "Keep process blockers visible; do not invent budgets or mark artifact generation as verified implementation."
+        ],
+        "spec_clauses": [],
+        "jdm_decision_model": null
+      },
+      "projm": {
+        "owner_role": "Agent workflow auditor",
+        "sla_ms": 0,
+        "dependencies": [
+          "placid_incident_20261123_process_bypass"
+        ],
+        "escalation_target": "Project owner"
+      },
+      "architect": {
+        "allowed_input_fields": [
+          "repository",
+          "canonical_state",
+          "cli_state",
+          "primary_sources"
+        ],
+        "allowed_tools": [
+          "read_repository",
+          "query_state",
+          "research_web",
+          "write_audit_report"
+        ],
+        "output_fields": [
+          "audit_findings",
+          "source_references",
+          "implementation_backlog"
+        ],
+        "tech_stack": {},
+        "c4_components": []
+      },
+      "ux": {
+        "initial_screen_id": "",
+        "screens": []
+      },
+      "router": {
+        "enabled_tiers": [],
+        "slm_confidence_threshold": 0.85,
+        "hitl_blast_radius_usd": 25000.0
+      },
+      "qa_audit": {
+        "test_assertions": [
+          "No new implementation is marked accepted",
+          "PM gate outcome remains attached to this audit"
+        ],
+        "receipts": []
+      },
+      "station_status": {
+        "current_station": "pm",
+        "gate_history": [
+          {
+            "station": "pm",
+            "passed": false,
+            "checked_at_utc": "2026-11-22T22:55:02.589423+00:00",
+            "checks": [
+              "budget_cap_usd > 0",
+              "goal non-empty",
+              "kpis >= 1",
+              "scope_approved == true",
+              "Checklist:Scope & Intent:Goal definition",
+              "Checklist:Scope & Intent:Requirement capture",
+              "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+              "Checklist:Budget & SLA Guardrails:Budget allocation cap",
+              "Checklist:Product Sign-off:Scope approval boolean"
+            ],
+            "errors": [
+              "[fc_pm_budget_positive] PM budget_cap_usd must be > 0",
+              "[Budget & SLA Guardrails] Checklist 'Budget allocation cap' failed: Checklist item 'Budget allocation cap' failed on path 'pm.budget_cap_usd'"
+            ],
+            "layers": [
+              {
+                "layer_id": "layer_pm_1",
+                "layer_num": 1,
+                "name": "Scope & Intent",
+                "passed": true,
+                "items": [
+                  {
+                    "item_id": "chk_pm_1_goal",
+                    "title": "Goal definition",
+                    "field_path": "pm.goal",
+                    "is_mandatory": true,
+                    "passed": true,
+                    "message": null
+                  },
+                  {
+                    "item_id": "chk_pm_1_recorded_items",
+                    "title": "Requirement capture",
+                    "field_path": "pm.recorded_items",
+                    "is_mandatory": false,
+                    "passed": true,
+                    "message": null
+                  }
+                ]
+              },
+              {
+                "layer_id": "layer_pm_2",
+                "layer_num": 2,
+                "name": "Budget & SLA Guardrails",
+                "passed": false,
+                "items": [
+                  {
+                    "item_id": "chk_pm_2_kpis",
+                    "title": "Measurable KPIs defined",
+                    "field_path": "pm.kpis",
+                    "is_mandatory": true,
+                    "passed": true,
+                    "message": null
+                  },
+                  {
+                    "item_id": "chk_pm_2_budget",
+                    "title": "Budget allocation cap",
+                    "field_path": "pm.budget_cap_usd",
+                    "is_mandatory": true,
+                    "passed": false,
+                    "message": "Checklist item 'Budget allocation cap' failed on path 'pm.budget_cap_usd'"
+                  }
+                ]
+              },
+              {
+                "layer_id": "layer_pm_3",
+                "layer_num": 3,
+                "name": "Product Sign-off",
+                "passed": true,
+                "items": [
+                  {
+                    "item_id": "chk_pm_3_approval",
+                    "title": "Scope approval boolean",
+                    "field_path": "pm.scope_approved",
+                    "is_mandatory": true,
+                    "passed": true,
+                    "message": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "facet_etags": {
+        "pm": "fnv1a64:399a576ac4d049ad",
+        "ba": "fnv1a64:1c3e2e60e0f84a76",
+        "projm": "fnv1a64:c8266820c4f97695",
+        "architect": "fnv1a64:0c7bbb5822d6c65a",
+        "ux": "fnv1a64:de212ba174f685e5",
+        "router": "fnv1a64:af6082e103ab30e1",
+        "qa_audit": "fnv1a64:57ffdfd6f5436000"
+      }
+    }
+  },
+  "probes": {
+    "baseline_commit": "b882a126c9bebb565307c055002011ac4cb73658",
+    "legacy_intake": {
+      "handover_node_id": "node_l1_req_f439fadd",
+      "handover_keys": [
+        "node_id",
+        "title",
+        "current_station",
+        "ready_for_dev",
+        "requirement_intake",
+        "ba_specs",
+        "architecture_and_tech_stack",
+        "ux_screen_transitions",
+        "station_gate_receipts",
+        "dev_implementation_checklist",
+        "fnv1a_handover_signature"
+      ],
+      "temp_paths_removed": true,
+      "persisted_in_canonical_store": false,
+      "handover_json_characters": 16508
+    },
+    "commands": [
+      {
+        "argv": [
+          "python",
+          "placid.py",
+          "--help"
+        ],
+        "exit_code": 0,
+        "output_characters": 555,
+        "output_bytes": 555,
+        "elapsed_seconds": 0.064
+      },
+      {
+        "argv": [
+          "python",
+          "placid.py",
+          "context",
+          "placid-qa-hierarchy"
+        ],
+        "exit_code": 0,
+        "output_characters": 11314,
+        "output_bytes": 11314,
+        "elapsed_seconds": 0.107,
+        "keys": [
+          "status",
+          "records",
+          "task_dependencies",
+          "ready_tasks",
+          "components"
+        ],
+        "has_canonical_node_binding": false
+      },
+      {
+        "argv": [
+          "python",
+          "placid.py",
+          "audit",
+          "placid-qa-hierarchy"
+        ],
+        "exit_code": 0,
+        "output_characters": 150584,
+        "output_bytes": 150584,
+        "elapsed_seconds": 0.122
+      }
+    ]
+  },
+  "canonical_status_probe": {
+    "isolation": "Temporary database; real canonical audit was not advanced",
+    "http_status": 201,
+    "current_station": "verified",
+    "gate_history": [],
+    "request_node_id": "placid_agent_workflow_audit_20261123"
+  },
+  "subdirectory_probe": {
+    "cwd": "services/engine-py",
+    "argv": [
+      "python",
+      "/absolute/repo/placid.py",
+      "context",
+      "placid-qa-hierarchy"
+    ],
+    "exit_code": 2,
+    "stderr": "unable to open database file",
+    "qualification": "Read-only invocation; no explicit --root was supplied."
+  },
+  "findings_attachment": {
+    "actor": "locally declared BA role; not authenticated identity",
+    "http_status": 200,
+    "node_id": "placid_agent_workflow_audit_20261123",
+    "current_station": "pm",
+    "ba_facet_etag": "fnv1a64:abb7a48fd24e8a9c",
+    "spec_clauses": [
+      "Inception findings: docs/current_progress/2026-11-23-agent-workflow-and-context-audit.md",
+      "Reproduction evidence: docs/current_progress/2026-11-23-agent-workflow-audit-evidence.json",
+      "Observed: unbound canonical and CLI authority; ephemeral auto-verified legacy intake; caller-writable station designation; unbounded context/audit output; subdirectory discovery failure.",
+      "Disposition: PM budget-applicability gate remains blocked; report is inception evidence, not accepted implementation."
+    ]
+  }
+}

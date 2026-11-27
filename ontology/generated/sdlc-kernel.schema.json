@@ -1,0 +1,519 @@
+{
+    "$defs": {
+        "AssignmentBinding": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "mutation_scope_paths": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "role_id": {
+                    "type": "string"
+                },
+                "snapshot_sha": {
+                    "type": "string"
+                },
+                "work_item_id": {
+                    "type": "string"
+                },
+                "worker_id": {
+                    "type": "string"
+                },
+                "worker_kind": {
+                    "$ref": "#/$defs/WorkerKind"
+                }
+            },
+            "required": [
+                "id",
+                "work_item_id",
+                "role_id",
+                "worker_kind",
+                "worker_id",
+                "snapshot_sha"
+            ],
+            "title": "AssignmentBinding",
+            "type": "object"
+        },
+        "AuthorityClass": {
+            "description": "",
+            "enum": [
+                "scoper",
+                "specifier",
+                "contractor",
+                "implementer",
+                "independent_verifier",
+                "risk_approver",
+                "operator"
+            ],
+            "title": "AuthorityClass",
+            "type": "string"
+        },
+        "DefectClass": {
+            "description": "",
+            "enum": [
+                "SCOPE_EXCEEDED",
+                "RULE_AMBIGUITY",
+                "CONTRACT_FLAW",
+                "CODE_DEFECT",
+                "SECURITY_BLOCK",
+                "A11Y_REGRESSION",
+                "PERF_REGRESSION"
+            ],
+            "title": "DefectClass",
+            "type": "string"
+        },
+        "HandoffGate": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "deterministic_checks": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "from_role": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "required_artifact_kinds": {
+                    "items": {
+                        "$ref": "#/$defs/SdlcArtifactKind"
+                    },
+                    "type": "array"
+                },
+                "to_role": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "from_role",
+                "to_role",
+                "required_artifact_kinds",
+                "deterministic_checks"
+            ],
+            "title": "HandoffGate",
+            "type": "object"
+        },
+        "ReworkRoute": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "defect_class": {
+                    "$ref": "#/$defs/DefectClass"
+                },
+                "escalation_role": {
+                    "type": "string"
+                },
+                "from_role": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "max_rework_hops": {
+                    "type": "integer"
+                },
+                "to_role": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "from_role",
+                "to_role",
+                "defect_class",
+                "max_rework_hops",
+                "escalation_role"
+            ],
+            "title": "ReworkRoute",
+            "type": "object"
+        },
+        "RoleAuthorityProfile": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "authority_class": {
+                    "$ref": "#/$defs/AuthorityClass"
+                },
+                "cluster_id": {
+                    "type": "string"
+                },
+                "core_capability_slots": {
+                    "description": "Primary always-mounted capabilities (strictly <= 5)",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "exit_gate_checks": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "forbidden_mutations": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "implemented_in_placid": {
+                    "type": "boolean"
+                },
+                "ondemand_capability_slots": {
+                    "description": "Lazy/CLI capabilities invoked on demand",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "owned_artifact_kinds": {
+                    "items": {
+                        "$ref": "#/$defs/SdlcArtifactKind"
+                    },
+                    "type": "array"
+                },
+                "readable_artifact_kinds": {
+                    "items": {
+                        "$ref": "#/$defs/SdlcArtifactKind"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "role_id": {
+                    "type": "string"
+                },
+                "role_title": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "role_id",
+                "role_title",
+                "cluster_id",
+                "authority_class",
+                "owned_artifact_kinds",
+                "core_capability_slots",
+                "exit_gate_checks",
+                "implemented_in_placid"
+            ],
+            "title": "RoleAuthorityProfile",
+            "type": "object"
+        },
+        "SdlcArtifact": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "code_node_refs": {
+                    "description": "Optional L3 GraphNode IDs realized or governed by this artifact",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "depends_on_artifact_ids": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "kind": {
+                    "$ref": "#/$defs/SdlcArtifactKind"
+                },
+                "owner_role": {
+                    "type": "string"
+                },
+                "phase": {
+                    "$ref": "#/$defs/SdlcPhase"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "validity": {
+                    "$ref": "#/$defs/SdlcValidity"
+                }
+            },
+            "required": [
+                "id",
+                "title",
+                "kind",
+                "phase",
+                "validity",
+                "owner_role"
+            ],
+            "title": "SdlcArtifact",
+            "type": "object"
+        },
+        "SdlcArtifactKind": {
+            "description": "",
+            "enum": [
+                "intent_charter",
+                "specification_rule",
+                "architecture_contract",
+                "implementation_code",
+                "verification_evidence",
+                "runtime_release",
+                "operational_signal"
+            ],
+            "title": "SdlcArtifactKind",
+            "type": "string"
+        },
+        "SdlcDomainDocument": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "artifacts": {
+                    "items": {
+                        "$ref": "#/$defs/SdlcArtifact"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "assignments": {
+                    "items": {
+                        "$ref": "#/$defs/AssignmentBinding"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "generated_at": {
+                    "type": "string"
+                },
+                "handoff_gates": {
+                    "items": {
+                        "$ref": "#/$defs/HandoffGate"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "rework_routes": {
+                    "items": {
+                        "$ref": "#/$defs/ReworkRoute"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "role_profiles": {
+                    "items": {
+                        "$ref": "#/$defs/RoleAuthorityProfile"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "schema_version": {
+                    "type": "string"
+                },
+                "verification_claims": {
+                    "items": {
+                        "$ref": "#/$defs/VerificationClaim"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "schema_version",
+                "generated_at"
+            ],
+            "title": "SdlcDomainDocument",
+            "type": "object"
+        },
+        "SdlcPhase": {
+            "description": "",
+            "enum": [
+                "proposed",
+                "scoped",
+                "specified",
+                "contracted",
+                "implemented",
+                "verified",
+                "released",
+                "observed",
+                "degraded",
+                "superseded"
+            ],
+            "title": "SdlcPhase",
+            "type": "string"
+        },
+        "SdlcValidity": {
+            "description": "",
+            "enum": [
+                "clean",
+                "stale",
+                "revalidating",
+                "failed"
+            ],
+            "title": "SdlcValidity",
+            "type": "string"
+        },
+        "VerificationClaim": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "author_role": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "passed": {
+                    "type": "boolean"
+                },
+                "policy_hash": {
+                    "type": "string"
+                },
+                "snapshot_sha": {
+                    "type": "string"
+                },
+                "subject_artifact_id": {
+                    "type": "string"
+                },
+                "tests_executed": {
+                    "type": "integer"
+                },
+                "verifier_role": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "subject_artifact_id",
+                "snapshot_sha",
+                "policy_hash",
+                "author_role",
+                "verifier_role",
+                "tests_executed",
+                "passed"
+            ],
+            "title": "VerificationClaim",
+            "type": "object"
+        },
+        "WorkerKind": {
+            "description": "",
+            "enum": [
+                "human",
+                "agent",
+                "deterministic_script"
+            ],
+            "title": "WorkerKind",
+            "type": "string"
+        }
+    },
+    "$id": "https://w3id.org/polymath/sdlc-kernel",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "artifacts": {
+            "items": {
+                "$ref": "#/$defs/SdlcArtifact"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "assignments": {
+            "items": {
+                "$ref": "#/$defs/AssignmentBinding"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "generated_at": {
+            "type": "string"
+        },
+        "handoff_gates": {
+            "items": {
+                "$ref": "#/$defs/HandoffGate"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "rework_routes": {
+            "items": {
+                "$ref": "#/$defs/ReworkRoute"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "role_profiles": {
+            "items": {
+                "$ref": "#/$defs/RoleAuthorityProfile"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "schema_version": {
+            "type": "string"
+        },
+        "verification_claims": {
+            "items": {
+                "$ref": "#/$defs/VerificationClaim"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "required": [
+        "schema_version",
+        "generated_at"
+    ],
+    "title": "sdlc_kernel",
+    "type": "object",
+    "version": null
+}
+

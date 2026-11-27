@@ -1,0 +1,534 @@
+@prefix cgo: <https://w3id.org/polymath/code-graph-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cgo:CodeGraphDocument a owl:Class ;
+    rdfs:label "CodeGraphDocument" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:nodes ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:target_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:target_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:generated_at ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:generated_at ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:target_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:generated_at ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:analyzers_used ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:GraphEdge ;
+            owl:onProperty cgo:edges ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:AnalyzerSource ;
+            owl:onProperty cgo:analyzers_used ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:edges ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:GraphNode ;
+            owl:onProperty cgo:nodes ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:schema_version ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:schema_version ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:schema_version ] ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+<https://w3id.org/polymath/code-graph-ontology.owl.ttl> a owl:Ontology ;
+    rdfs:label "code_graph_ontology" ;
+    dcterms:title "Polymath Codebase Analysis Ontology" ;
+    skos:definition "Canonical L3 LinkML ontology modeling Repository Analysis (files, imports, symbols, calls, data-flow, control-flow, DB tables, and API endpoints)." .
+
+cgo:GraphEdge a owl:Class ;
+    rdfs:label "GraphEdge" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom cgo:EdgeConfidence ;
+            owl:onProperty cgo:confidence ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:AnalyzerSource ;
+            owl:onProperty cgo:source ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:to ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:GraphLayer ;
+            owl:onProperty cgo:layer ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:to ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:circular ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:from ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:layer ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:confidence ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:from ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:relation ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:source ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:to ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:circular ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:layer ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:confidence ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:from ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:relation ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:source ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:boolean ;
+            owl:onProperty cgo:circular ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:RelationKind ;
+            owl:onProperty cgo:relation ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:rule_violation ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:rule_violation ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:rule_violation ] ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:GraphNode a owl:Class ;
+    rdfs:label "GraphNode" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:line ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:package_name ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:path ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:AnalyzerSource ;
+            owl:onProperty cgo:source ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:parent_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:line ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:package_name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:package_name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:source ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:path ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:path ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:parent_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:parent_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty cgo:line ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:source ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:label ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:kind ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty cgo:semantic_uri ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:label ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:kind ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty cgo:semantic_uri ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty cgo:semantic_uri ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty cgo:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cgo:NodeKind ;
+            owl:onProperty cgo:kind ] ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+<https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql> a owl:Class ;
+    rdfs:label "codeql" ;
+    rdfs:subClassOf cgo:AnalyzerSource ;
+    skos:definition "Queryable code database via CodeQL" .
+
+<https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser> a owl:Class ;
+    rdfs:label "dependency-cruiser" ;
+    rdfs:subClassOf cgo:AnalyzerSource ;
+    skos:definition "Static module dependency graph via dependency-cruiser" .
+
+<https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern> a owl:Class ;
+    rdfs:label "joern" ;
+    rdfs:subClassOf cgo:AnalyzerSource ;
+    skos:definition "Code Property Graph via Joern" .
+
+<https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology> a owl:Class ;
+    rdfs:label "nvidia-auto-ontology" ;
+    rdfs:subClassOf cgo:AnalyzerSource ;
+    skos:definition "Certified enterprise/database semantics via NVIDIA Auto Ontology" .
+
+<https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip> a owl:Class ;
+    rdfs:label "scip" ;
+    rdfs:subClassOf cgo:AnalyzerSource ;
+    skos:definition "Compiler-accurate symbol index via SCIP" .
+
+<https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter> a owl:Class ;
+    rdfs:label "tree-sitter" ;
+    rdfs:subClassOf cgo:AnalyzerSource ;
+    skos:definition "Incremental AST parsing via Tree-sitter" .
+
+<https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified> a owl:Class ;
+    rdfs:label "certified" ;
+    rdfs:subClassOf cgo:EdgeConfidence ;
+    skos:definition "Human-validated semantic link (e.g. NVIDIA Auto Ontology)" .
+
+<https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact> a owl:Class ;
+    rdfs:label "exact" ;
+    rdfs:subClassOf cgo:EdgeConfidence ;
+    skos:definition "Deterministic compiler/module-resolution fact" .
+
+<https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred> a owl:Class ;
+    rdfs:label "static-inferred" ;
+    rdfs:subClassOf cgo:EdgeConfidence ;
+    skos:definition "Static heuristic or control/data-flow approximation" .
+
+<https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow> a owl:Class ;
+    rdfs:label "controlflow" ;
+    rdfs:subClassOf cgo:GraphLayer ;
+    skos:definition "Layer 4 — Conditional execution paths" .
+
+<https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow> a owl:Class ;
+    rdfs:label "dataflow" ;
+    rdfs:subClassOf cgo:GraphLayer ;
+    skos:definition "Layer 3 — Value/data propagation paths" .
+
+<https://w3id.org/polymath/code-graph-ontology#GraphLayer#import> a owl:Class ;
+    rdfs:label "import" ;
+    rdfs:subClassOf cgo:GraphLayer ;
+    skos:definition "Layer 1 — File and module import dependencies" .
+
+<https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic> a owl:Class ;
+    rdfs:label "semantic" ;
+    rdfs:subClassOf cgo:GraphLayer ;
+    skos:definition "Domain/DB semantic bindings (e.g. NVIDIA Auto Ontology)" .
+
+<https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol> a owl:Class ;
+    rdfs:label "symbol" ;
+    rdfs:subClassOf cgo:GraphLayer ;
+    skos:definition "Layer 2 — Symbol definitions, references, and call relationships" .
+
+<https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table> a owl:Class ;
+    rdfs:label "database_table" ;
+    rdfs:subClassOf cgo:NodeKind ;
+    skos:definition "Database table or certified domain entity (e.g. from NVIDIA Auto Ontology)" .
+
+<https://w3id.org/polymath/code-graph-ontology#NodeKind#directory> a owl:Class ;
+    rdfs:label "directory" ;
+    rdfs:subClassOf cgo:NodeKind ;
+    skos:definition "Folder or module group" .
+
+<https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint> a owl:Class ;
+    rdfs:label "endpoint" ;
+    rdfs:subClassOf cgo:NodeKind ;
+    skos:definition "API procedure or route" .
+
+<https://w3id.org/polymath/code-graph-ontology#NodeKind#file> a owl:Class ;
+    rdfs:label "file" ;
+    rdfs:subClassOf cgo:NodeKind ;
+    skos:definition "Source file" .
+
+<https://w3id.org/polymath/code-graph-ontology#NodeKind#package> a owl:Class ;
+    rdfs:label "package" ;
+    rdfs:subClassOf cgo:NodeKind ;
+    skos:definition "Workspace package or app boundary" .
+
+<https://w3id.org/polymath/code-graph-ontology#NodeKind#repository> a owl:Class ;
+    rdfs:label "repository" ;
+    rdfs:subClassOf cgo:NodeKind ;
+    skos:definition "Root monorepo or repository" .
+
+<https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol> a owl:Class ;
+    rdfs:label "symbol" ;
+    rdfs:subClassOf cgo:NodeKind ;
+    skos:definition "Function, class, interface, hook, component, or variable" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO> a owl:Class ;
+    rdfs:label "BRANCHES_TO" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "Control-flow branch" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS> a owl:Class ;
+    rdfs:label "CALLS" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "Function/method invocation" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS> a owl:Class ;
+    rdfs:label "CONTAINS" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "Structural containment (package -> file -> symbol)" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES> a owl:Class ;
+    rdfs:label "DEFINES" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "File defines a symbol" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO> a owl:Class ;
+    rdfs:label "FLOWS_DATA_TO" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "Data-flow propagation" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS> a owl:Class ;
+    rdfs:label "IMPORTS" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "File-to-file or module import dependency" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT> a owl:Class ;
+    rdfs:label "MAPS_TO_CONCEPT" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "Maps code entity to certified domain concept" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE> a owl:Class ;
+    rdfs:label "READS_TABLE" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "Reads from a database table / domain entity" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES> a owl:Class ;
+    rdfs:label "REFERENCES" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "File or symbol references another symbol" .
+
+<https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE> a owl:Class ;
+    rdfs:label "WRITES_TABLE" ;
+    rdfs:subClassOf cgo:RelationKind ;
+    skos:definition "Mutates a database table / domain entity" .
+
+cgo:analyzers_used a owl:ObjectProperty ;
+    rdfs:label "analyzers_used" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:edges a owl:ObjectProperty ;
+    rdfs:label "edges" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:nodes a owl:ObjectProperty ;
+    rdfs:label "nodes" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:circular a owl:DatatypeProperty ;
+    rdfs:label "circular" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:confidence a owl:ObjectProperty ;
+    rdfs:label "confidence" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:from a owl:DatatypeProperty ;
+    rdfs:label "from" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:generated_at a owl:DatatypeProperty ;
+    rdfs:label "generated_at" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:kind a owl:ObjectProperty ;
+    rdfs:label "kind" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:label a owl:DatatypeProperty ;
+    rdfs:label "label" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:layer a owl:ObjectProperty ;
+    rdfs:label "layer" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:line a owl:DatatypeProperty ;
+    rdfs:label "line" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:package_name a owl:DatatypeProperty ;
+    rdfs:label "package_name" ;
+    skos:definition "Owning workspace package or app" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:parent_id a owl:DatatypeProperty ;
+    rdfs:label "parent_id" ;
+    skos:definition "Optional parent node ID for hierarchical grouping (ELK / G6 combos / Cytoscape compound nodes)" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:path a owl:DatatypeProperty ;
+    rdfs:label "path" ;
+    skos:definition "Workspace-relative file path" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:relation a owl:ObjectProperty ;
+    rdfs:label "relation" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:rule_violation a owl:DatatypeProperty ;
+    rdfs:label "rule_violation" ;
+    skos:definition "Optional architectural rule name (e.g. from dependency-cruiser)" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:schema_version a owl:DatatypeProperty ;
+    rdfs:label "schema_version" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:semantic_uri a owl:DatatypeProperty ;
+    rdfs:label "semantic_uri" ;
+    skos:definition "Optional URI linking to NVIDIA Auto Ontology certified entity" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:target_id a owl:DatatypeProperty ;
+    rdfs:label "target_id" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:to a owl:DatatypeProperty ;
+    rdfs:label "to" ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> .
+
+cgo:EdgeConfidence a owl:Class ;
+    rdfs:label "EdgeConfidence" ;
+    owl:unionOf ( <https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact> <https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred> <https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified> ) ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> ;
+    linkml:permissible_values <https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified>,
+        <https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact>,
+        <https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred> .
+
+cgo:GraphLayer a owl:Class ;
+    rdfs:label "GraphLayer" ;
+    owl:unionOf ( <https://w3id.org/polymath/code-graph-ontology#GraphLayer#import> <https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol> <https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow> <https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow> <https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic> ) ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> ;
+    linkml:permissible_values <https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow>,
+        <https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow>,
+        <https://w3id.org/polymath/code-graph-ontology#GraphLayer#import>,
+        <https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic>,
+        <https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol> .
+
+cgo:id a owl:DatatypeProperty .
+
+cgo:source a owl:ObjectProperty .
+
+cgo:NodeKind a owl:Class ;
+    rdfs:label "NodeKind" ;
+    owl:unionOf ( <https://w3id.org/polymath/code-graph-ontology#NodeKind#repository> <https://w3id.org/polymath/code-graph-ontology#NodeKind#package> <https://w3id.org/polymath/code-graph-ontology#NodeKind#directory> <https://w3id.org/polymath/code-graph-ontology#NodeKind#file> <https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol> <https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table> <https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint> ) ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> ;
+    linkml:permissible_values <https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table>,
+        <https://w3id.org/polymath/code-graph-ontology#NodeKind#directory>,
+        <https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint>,
+        <https://w3id.org/polymath/code-graph-ontology#NodeKind#file>,
+        <https://w3id.org/polymath/code-graph-ontology#NodeKind#package>,
+        <https://w3id.org/polymath/code-graph-ontology#NodeKind#repository>,
+        <https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol> .
+
+cgo:AnalyzerSource a owl:Class ;
+    rdfs:label "AnalyzerSource" ;
+    owl:unionOf ( <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser> <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip> <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter> <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern> <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql> <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology> ) ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> ;
+    linkml:permissible_values <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql>,
+        <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser>,
+        <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern>,
+        <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology>,
+        <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip>,
+        <https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter> .
+
+cgo:RelationKind a owl:Class ;
+    rdfs:label "RelationKind" ;
+    owl:unionOf ( <https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS> <https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS> <https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES> <https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES> <https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS> <https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO> <https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO> <https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE> <https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE> <https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT> ) ;
+    skos:inScheme <https://w3id.org/polymath/code-graph-ontology> ;
+    linkml:permissible_values <https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES>,
+        <https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE> .
+
+

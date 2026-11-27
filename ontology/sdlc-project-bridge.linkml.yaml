@@ -1,0 +1,129 @@
+id: https://w3id.org/polymath/sdlc-project-bridge
+name: sdlc_project_bridge
+title: Placid Software Project Bridge Ontology
+description: >-
+  Explicit bridge relators connecting Placid's Meta-Substrate (meta-kernel),
+  the Project Management Ontology (project-kernel), and the Software Development
+  Lifecycle Ontology (sdlc-kernel + L3 code-graph) for governed software delivery.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  br: https://w3id.org/polymath/sdlc-project-bridge#
+  pmk: https://w3id.org/polymath/meta-kernel#
+  prj: https://w3id.org/polymath/project-kernel#
+  sdlc: https://w3id.org/polymath/sdlc-kernel#
+  cgo: https://w3id.org/polymath/code-graph-ontology#
+default_prefix: br
+default_range: string
+
+imports:
+  - linkml:types
+
+classes:
+  SoftwareProjectBridgeDocument:
+    tree_root: true
+    attributes:
+      schema_version:
+        required: true
+      generated_at:
+        required: true
+      deliverable_realizations:
+        range: DeliverableRealization
+        multivalued: true
+        inlined_as_list: true
+      work_assignment_bridges:
+        range: WorkAssignmentBridge
+        multivalued: true
+        inlined_as_list: true
+      verified_ev_claims:
+        range: VerifiedEarnedValueClaim
+        multivalued: true
+        inlined_as_list: true
+      stage_airlock_bridges:
+        range: StageAirlockBridge
+        multivalued: true
+        inlined_as_list: true
+      assumption_ruling_bridges:
+        range: AssumptionRulingBridge
+        multivalued: true
+        inlined_as_list: true
+      change_impact_bridges:
+        range: ChangeImpactBridge
+        multivalued: true
+        inlined_as_list: true
+
+  DeliverableRealization:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      project_deliverable_id:
+        required: true
+      sdlc_artifact_id:
+        required: true
+      code_node_refs:
+        multivalued: true
+
+  WorkAssignmentBridge:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      work_package_id:
+        required: true
+      assignment_binding_id:
+        required: true
+      placid_work_item_id:
+        required: true
+
+  VerifiedEarnedValueClaim:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      work_package_id:
+        required: true
+      verification_claim_id:
+        required: true
+      provenance_id:
+        required: true
+      earned_value_usd:
+        range: float
+        required: true
+      author_neq_verifier:
+        range: boolean
+        required: true
+
+  StageAirlockBridge:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      stage_gate_id:
+        required: true
+      handoff_gate_id:
+        required: true
+
+  AssumptionRulingBridge:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      raid_entry_id:
+        required: true
+      ruling_id:
+        required: true
+
+  ChangeImpactBridge:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      cr_id:
+        required: true
+      impact_edge_ids:
+        multivalued: true
+      staleness_target_ids:
+        multivalued: true
+      schedule_delta_ms:
+        range: integer
+        required: true

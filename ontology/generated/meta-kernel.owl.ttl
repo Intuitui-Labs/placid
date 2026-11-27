@@ -1,0 +1,1156 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pmk: <https://w3id.org/polymath/meta-kernel#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pmk:AtlasDocument a owl:Class ;
+    rdfs:label "AtlasDocument" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:work_items ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:WorkItem ;
+            owl:onProperty pmk:work_items ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:rulings ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:atoms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:pack_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:pack_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:stocks ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:Relator ;
+            owl:onProperty pmk:relators ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:generated_at ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:relators ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:holons ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:generated_at ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:flows ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:pack_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:impact_edges ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:generated_at ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:schema_version ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:schema_version ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:Stock ;
+            owl:onProperty pmk:stocks ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:Ruling ;
+            owl:onProperty pmk:rulings ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:KnowledgeAtom ;
+            owl:onProperty pmk:atoms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:schema_version ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:Holon ;
+            owl:onProperty pmk:holons ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:Flow ;
+            owl:onProperty pmk:flows ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:ImpactEdge ;
+            owl:onProperty pmk:impact_edges ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:ProvenanceRecord a owl:Class ;
+    rdfs:label "ProvenanceRecord" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:source_uri ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:source_uri ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:actor ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:timestamp_utc ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:actor ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:timestamp_utc ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:source_uri ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:actor ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:timestamp_utc ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:digest_sha256 ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:digest_sha256 ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:digest_sha256 ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:StalenessRecord a owl:Class ;
+    rdfs:label "StalenessRecord" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:updated_at_utc ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:updated_at_utc ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:ImpactSeverity ;
+            owl:onProperty pmk:severity ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:updated_at_utc ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:cause_node_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:cause_node_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:cause_change_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:cause_change_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:severity ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:reason ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:reason ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:cause_node_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:cause_change_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:severity ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:target_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:target_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:reason ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:status ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:target_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:StalenessState ;
+            owl:onProperty pmk:status ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+<https://w3id.org/polymath/meta-kernel.owl.ttl> a owl:Ontology ;
+    rdfs:label "meta_kernel" ;
+    dcterms:title "Placid Meta-Atlas Domain-Agnostic Kernel" ;
+    skos:definition "Domain-agnostic LinkML meta-kernel uniting gUFO/BFO ontological primitives (Holons, Relators, Stocks, Flows), Knowledge Atoms (D/P/C/N) with Rulings (R-/T-), Work Breakdown Structure & Critical Path (WorkItem), Typed Impact Edges, Staleness Tracking, and PROV-O Provenance." .
+
+pmk:Flow a owl:Class ;
+    rdfs:label "Flow" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:to_stock_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:to_stock_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:rate_formula ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:to_stock_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:rate_formula ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:rate_formula ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:from_stock_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:from_stock_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:from_stock_id ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:Holon a owl:Class ;
+    rdfs:label "Holon" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:parent_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:description ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:parent_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:parent_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:description ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:description ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:skos_match ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:skos_match ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:rung_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:skos_match ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:rung_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:rung_id ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:ImpactEdge a owl:Class ;
+    rdfs:label "ImpactEdge" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:weight ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:rationale ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:weight ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty pmk:weight ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:rationale ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:rationale ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:propagation_policy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:PropagationPolicy ;
+            owl:onProperty pmk:propagation_policy ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:propagation_policy ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:target_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:target_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:edge_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:source_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:target_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:source_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:edge_type ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:source_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:ImpactEdgeType ;
+            owl:onProperty pmk:edge_type ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:KnowledgeAtom a owl:Class ;
+    rdfs:label "KnowledgeAtom" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:statement ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:AtomKind ;
+            owl:onProperty pmk:atom_kind ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:statement ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:atom_kind ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:formal_expr ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:statement ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:atom_kind ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:derived_from ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:formal_expr ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:formal_expr ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:ruling_status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:derived_from ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:ruling_status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:RulingStatus ;
+            owl:onProperty pmk:ruling_status ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:Relator a owl:Class ;
+    rdfs:label "Relator" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:polarity ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:participant_ids ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:relator_kind ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:polarity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:relator_kind ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:polarity ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:participant_ids ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:relator_kind ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:state ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:state ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:state ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:Ruling a owl:Class ;
+    rdfs:label "Ruling" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:issued_at ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:issued_at ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:defeats_ruling_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:proposer ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:proposer ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:issued_at ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:defeats_ruling_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:defeats_ruling_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:proposer ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:RulingStatus ;
+            owl:onProperty pmk:status ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:Stock a owl:Class ;
+    rdfs:label "Stock" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:unit ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:unit ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:initial_value ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:unit ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:bearer_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:bearer_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:initial_value ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty pmk:initial_value ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:label ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:bearer_id ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:WorkItem a owl:Class ;
+    rdfs:label "WorkItem" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:total_float_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:assigned_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:parent_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:total_float_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:is_critical ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:assigned_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:late_start_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:duration_ms ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:assigned_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:parent_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:parent_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:late_finish_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty pmk:total_float_ms ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:is_critical ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:late_start_ms ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:duration_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:early_finish_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:boolean ;
+            owl:onProperty pmk:is_critical ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:late_finish_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:dependencies ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:early_finish_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty pmk:late_start_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty pmk:duration_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:dependencies ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty pmk:early_start_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty pmk:late_finish_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom pmk:WorkStatus ;
+            owl:onProperty pmk:status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty pmk:early_finish_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty pmk:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:early_start_ms ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pmk:status ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:title ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty pmk:early_start_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty pmk:status ] ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+<https://w3id.org/polymath/meta-kernel#AtomKind#C> a owl:Class ;
+    rdfs:label "C" ;
+    rdfs:subClassOf pmk:AtomKind ;
+    skos:definition "Corollary atom (entailed from D and P atoms)" .
+
+<https://w3id.org/polymath/meta-kernel#AtomKind#D> a owl:Class ;
+    rdfs:label "D" ;
+    rdfs:subClassOf pmk:AtomKind ;
+    skos:definition "Definition atom (classes, kinds, primitives)" .
+
+<https://w3id.org/polymath/meta-kernel#AtomKind#N> a owl:Class ;
+    rdfs:label "N" ;
+    rdfs:subClassOf pmk:AtomKind ;
+    skos:definition "Note atom (explanatory annotation, not reasoned over)" .
+
+<https://w3id.org/polymath/meta-kernel#AtomKind#P> a owl:Class ;
+    rdfs:label "P" ;
+    rdfs:subClassOf pmk:AtomKind ;
+    skos:definition "Proposition atom (rules, invariants, dynamics laws)" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#COARSE_GRAINS_TO> a owl:Class ;
+    rdfs:label "COARSE_GRAINS_TO" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Micro-rung state maps onto macro-rung unit" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#CONSTRAINS> a owl:Class ;
+    rdfs:label "CONSTRAINS" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Rule, SHACL, CUE, or Alloy constraint governing target" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DEFINES> a owl:Class ;
+    rdfs:label "DEFINES" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Conceptual definition dependency" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DEPENDS_ON> a owl:Class ;
+    rdfs:label "DEPENDS_ON" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "WBS / Critical Path predecessor dependency" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DERIVES> a owl:Class ;
+    rdfs:label "DERIVES" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Logical derivation (D/P -> C atom)" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#GOVERNS> a owl:Class ;
+    rdfs:label "GOVERNS" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Policy or ruling governs operational node or rule" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#PART_OF> a owl:Class ;
+    rdfs:label "PART_OF" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Structural / holonic containment" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#SIMULATES> a owl:Class ;
+    rdfs:label "SIMULATES" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Layer 8 stock-flow or statechart simulates node/system" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactEdgeType#VERIFIED_BY> a owl:Class ;
+    rdfs:label "VERIFIED_BY" ;
+    rdfs:subClassOf pmk:ImpactEdgeType ;
+    skos:definition "Verification receipt or test evidence attached to target" .
+
+<https://w3id.org/polymath/meta-kernel#ImpactSeverity#breaking> a owl:Class ;
+    rdfs:label "breaking" ;
+    rdfs:subClassOf pmk:ImpactSeverity .
+
+<https://w3id.org/polymath/meta-kernel#ImpactSeverity#stale> a owl:Class ;
+    rdfs:label "stale" ;
+    rdfs:subClassOf pmk:ImpactSeverity .
+
+<https://w3id.org/polymath/meta-kernel#ImpactSeverity#warning> a owl:Class ;
+    rdfs:label "warning" ;
+    rdfs:subClassOf pmk:ImpactSeverity .
+
+<https://w3id.org/polymath/meta-kernel#PropagationPolicy#invalidate> a owl:Class ;
+    rdfs:label "invalidate" ;
+    rdfs:subClassOf pmk:PropagationPolicy ;
+    skos:definition "Mark target stale and require re-verification" .
+
+<https://w3id.org/polymath/meta-kernel#PropagationPolicy#recompute> a owl:Class ;
+    rdfs:label "recompute" ;
+    rdfs:subClassOf pmk:PropagationPolicy ;
+    skos:definition "Immediately recompute target (e.g. CPM schedule, rollup)" .
+
+<https://w3id.org/polymath/meta-kernel#PropagationPolicy#warn> a owl:Class ;
+    rdfs:label "warn" ;
+    rdfs:subClassOf pmk:PropagationPolicy ;
+    skos:definition "Emit impact warning without blocking" .
+
+<https://w3id.org/polymath/meta-kernel#RulingStatus#R> a owl:Class ;
+    rdfs:label "R" ;
+    rdfs:subClassOf pmk:RulingStatus ;
+    skos:definition "Canonical ruling (binding)" .
+
+<https://w3id.org/polymath/meta-kernel#RulingStatus#T> a owl:Class ;
+    rdfs:label "T" ;
+    rdfs:subClassOf pmk:RulingStatus ;
+    skos:definition "Tentative ruling (defeasible default)" .
+
+<https://w3id.org/polymath/meta-kernel#StalenessState#clean> a owl:Class ;
+    rdfs:label "clean" ;
+    rdfs:subClassOf pmk:StalenessState .
+
+<https://w3id.org/polymath/meta-kernel#StalenessState#failed> a owl:Class ;
+    rdfs:label "failed" ;
+    rdfs:subClassOf pmk:StalenessState .
+
+<https://w3id.org/polymath/meta-kernel#StalenessState#revalidating> a owl:Class ;
+    rdfs:label "revalidating" ;
+    rdfs:subClassOf pmk:StalenessState .
+
+<https://w3id.org/polymath/meta-kernel#StalenessState#stale> a owl:Class ;
+    rdfs:label "stale" ;
+    rdfs:subClassOf pmk:StalenessState .
+
+<https://w3id.org/polymath/meta-kernel#WorkStatus#blocked> a owl:Class ;
+    rdfs:label "blocked" ;
+    rdfs:subClassOf pmk:WorkStatus .
+
+<https://w3id.org/polymath/meta-kernel#WorkStatus#completed> a owl:Class ;
+    rdfs:label "completed" ;
+    rdfs:subClassOf pmk:WorkStatus .
+
+<https://w3id.org/polymath/meta-kernel#WorkStatus#failed> a owl:Class ;
+    rdfs:label "failed" ;
+    rdfs:subClassOf pmk:WorkStatus .
+
+<https://w3id.org/polymath/meta-kernel#WorkStatus#pending> a owl:Class ;
+    rdfs:label "pending" ;
+    rdfs:subClassOf pmk:WorkStatus .
+
+<https://w3id.org/polymath/meta-kernel#WorkStatus#running> a owl:Class ;
+    rdfs:label "running" ;
+    rdfs:subClassOf pmk:WorkStatus .
+
+pmk:atoms a owl:ObjectProperty ;
+    rdfs:label "atoms" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:dependencies a owl:DatatypeProperty ;
+    rdfs:label "dependencies" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:derived_from a owl:DatatypeProperty ;
+    rdfs:label "derived_from" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:flows a owl:ObjectProperty ;
+    rdfs:label "flows" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:holons a owl:ObjectProperty ;
+    rdfs:label "holons" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:impact_edges a owl:ObjectProperty ;
+    rdfs:label "impact_edges" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:participant_ids a owl:DatatypeProperty ;
+    rdfs:label "participant_ids" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:relators a owl:ObjectProperty ;
+    rdfs:label "relators" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:rulings a owl:ObjectProperty ;
+    rdfs:label "rulings" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:stocks a owl:ObjectProperty ;
+    rdfs:label "stocks" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:work_items a owl:ObjectProperty ;
+    rdfs:label "work_items" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:actor a owl:DatatypeProperty ;
+    rdfs:label "actor" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:assigned_role a owl:DatatypeProperty ;
+    rdfs:label "assigned_role" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:atom_kind a owl:ObjectProperty ;
+    rdfs:label "atom_kind" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:bearer_id a owl:DatatypeProperty ;
+    rdfs:label "bearer_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:cause_change_id a owl:DatatypeProperty ;
+    rdfs:label "cause_change_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:cause_node_id a owl:DatatypeProperty ;
+    rdfs:label "cause_node_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:defeats_ruling_id a owl:DatatypeProperty ;
+    rdfs:label "defeats_ruling_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:digest_sha256 a owl:DatatypeProperty ;
+    rdfs:label "digest_sha256" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:duration_ms a owl:DatatypeProperty ;
+    rdfs:label "duration_ms" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:early_finish_ms a owl:DatatypeProperty ;
+    rdfs:label "early_finish_ms" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:early_start_ms a owl:DatatypeProperty ;
+    rdfs:label "early_start_ms" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:edge_type a owl:ObjectProperty ;
+    rdfs:label "edge_type" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:formal_expr a owl:DatatypeProperty ;
+    rdfs:label "formal_expr" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:from_stock_id a owl:DatatypeProperty ;
+    rdfs:label "from_stock_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:generated_at a owl:DatatypeProperty ;
+    rdfs:label "generated_at" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:initial_value a owl:DatatypeProperty ;
+    rdfs:label "initial_value" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:is_critical a owl:DatatypeProperty ;
+    rdfs:label "is_critical" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:issued_at a owl:DatatypeProperty ;
+    rdfs:label "issued_at" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:late_finish_ms a owl:DatatypeProperty ;
+    rdfs:label "late_finish_ms" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:late_start_ms a owl:DatatypeProperty ;
+    rdfs:label "late_start_ms" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:pack_id a owl:DatatypeProperty ;
+    rdfs:label "pack_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:polarity a owl:DatatypeProperty ;
+    rdfs:label "polarity" ;
+    skos:definition "Optional directional or informational polarity" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:propagation_policy a owl:ObjectProperty ;
+    rdfs:label "propagation_policy" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:proposer a owl:DatatypeProperty ;
+    rdfs:label "proposer" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:rate_formula a owl:DatatypeProperty ;
+    rdfs:label "rate_formula" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:rationale a owl:DatatypeProperty ;
+    rdfs:label "rationale" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:reason a owl:DatatypeProperty ;
+    rdfs:label "reason" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:relator_kind a owl:DatatypeProperty ;
+    rdfs:label "relator_kind" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:ruling_status a owl:ObjectProperty ;
+    rdfs:label "ruling_status" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:rung_id a owl:DatatypeProperty ;
+    rdfs:label "rung_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:schema_version a owl:DatatypeProperty ;
+    rdfs:label "schema_version" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:severity a owl:ObjectProperty ;
+    rdfs:label "severity" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:skos_match a owl:DatatypeProperty ;
+    rdfs:label "skos_match" ;
+    skos:definition "Optional SKOS alignment URI" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:source_id a owl:DatatypeProperty ;
+    rdfs:label "source_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:source_uri a owl:DatatypeProperty ;
+    rdfs:label "source_uri" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:state a owl:DatatypeProperty ;
+    rdfs:label "state" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:statement a owl:DatatypeProperty ;
+    rdfs:label "statement" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:timestamp_utc a owl:DatatypeProperty ;
+    rdfs:label "timestamp_utc" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:to_stock_id a owl:DatatypeProperty ;
+    rdfs:label "to_stock_id" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:total_float_ms a owl:DatatypeProperty ;
+    rdfs:label "total_float_ms" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:unit a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:updated_at_utc a owl:DatatypeProperty ;
+    rdfs:label "updated_at_utc" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:weight a owl:DatatypeProperty ;
+    rdfs:label "weight" ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> .
+
+pmk:ImpactSeverity a owl:Class ;
+    rdfs:label "ImpactSeverity" ;
+    owl:unionOf ( <https://w3id.org/polymath/meta-kernel#ImpactSeverity#breaking> <https://w3id.org/polymath/meta-kernel#ImpactSeverity#stale> <https://w3id.org/polymath/meta-kernel#ImpactSeverity#warning> ) ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/meta-kernel#ImpactSeverity#breaking>,
+        <https://w3id.org/polymath/meta-kernel#ImpactSeverity#stale>,
+        <https://w3id.org/polymath/meta-kernel#ImpactSeverity#warning> .
+
+pmk:PropagationPolicy a owl:Class ;
+    rdfs:label "PropagationPolicy" ;
+    owl:unionOf ( <https://w3id.org/polymath/meta-kernel#PropagationPolicy#invalidate> <https://w3id.org/polymath/meta-kernel#PropagationPolicy#recompute> <https://w3id.org/polymath/meta-kernel#PropagationPolicy#warn> ) ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/meta-kernel#PropagationPolicy#invalidate>,
+        <https://w3id.org/polymath/meta-kernel#PropagationPolicy#recompute>,
+        <https://w3id.org/polymath/meta-kernel#PropagationPolicy#warn> .
+
+pmk:RulingStatus a owl:Class ;
+    rdfs:label "RulingStatus" ;
+    owl:unionOf ( <https://w3id.org/polymath/meta-kernel#RulingStatus#R> <https://w3id.org/polymath/meta-kernel#RulingStatus#T> ) ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/meta-kernel#RulingStatus#R>,
+        <https://w3id.org/polymath/meta-kernel#RulingStatus#T> .
+
+pmk:AtomKind a owl:Class ;
+    rdfs:label "AtomKind" ;
+    owl:unionOf ( <https://w3id.org/polymath/meta-kernel#AtomKind#D> <https://w3id.org/polymath/meta-kernel#AtomKind#P> <https://w3id.org/polymath/meta-kernel#AtomKind#C> <https://w3id.org/polymath/meta-kernel#AtomKind#N> ) ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/meta-kernel#AtomKind#C>,
+        <https://w3id.org/polymath/meta-kernel#AtomKind#D>,
+        <https://w3id.org/polymath/meta-kernel#AtomKind#N>,
+        <https://w3id.org/polymath/meta-kernel#AtomKind#P> .
+
+pmk:StalenessState a owl:Class ;
+    rdfs:label "StalenessState" ;
+    owl:unionOf ( <https://w3id.org/polymath/meta-kernel#StalenessState#clean> <https://w3id.org/polymath/meta-kernel#StalenessState#stale> <https://w3id.org/polymath/meta-kernel#StalenessState#revalidating> <https://w3id.org/polymath/meta-kernel#StalenessState#failed> ) ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/meta-kernel#StalenessState#clean>,
+        <https://w3id.org/polymath/meta-kernel#StalenessState#failed>,
+        <https://w3id.org/polymath/meta-kernel#StalenessState#revalidating>,
+        <https://w3id.org/polymath/meta-kernel#StalenessState#stale> .
+
+pmk:WorkStatus a owl:Class ;
+    rdfs:label "WorkStatus" ;
+    owl:unionOf ( <https://w3id.org/polymath/meta-kernel#WorkStatus#pending> <https://w3id.org/polymath/meta-kernel#WorkStatus#running> <https://w3id.org/polymath/meta-kernel#WorkStatus#blocked> <https://w3id.org/polymath/meta-kernel#WorkStatus#completed> <https://w3id.org/polymath/meta-kernel#WorkStatus#failed> ) ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/meta-kernel#WorkStatus#blocked>,
+        <https://w3id.org/polymath/meta-kernel#WorkStatus#completed>,
+        <https://w3id.org/polymath/meta-kernel#WorkStatus#failed>,
+        <https://w3id.org/polymath/meta-kernel#WorkStatus#pending>,
+        <https://w3id.org/polymath/meta-kernel#WorkStatus#running> .
+
+pmk:parent_id a owl:DatatypeProperty .
+
+pmk:target_id a owl:DatatypeProperty .
+
+pmk:title a owl:DatatypeProperty .
+
+pmk:status a owl:ObjectProperty .
+
+pmk:ImpactEdgeType a owl:Class ;
+    rdfs:label "ImpactEdgeType" ;
+    owl:unionOf ( <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DEFINES> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#CONSTRAINS> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DERIVES> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DEPENDS_ON> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#PART_OF> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#COARSE_GRAINS_TO> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#GOVERNS> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#SIMULATES> <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#VERIFIED_BY> ) ;
+    skos:inScheme <https://w3id.org/polymath/meta-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#COARSE_GRAINS_TO>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#CONSTRAINS>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DEFINES>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DEPENDS_ON>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#DERIVES>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#GOVERNS>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#PART_OF>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#SIMULATES>,
+        <https://w3id.org/polymath/meta-kernel#ImpactEdgeType#VERIFIED_BY> .
+
+pmk:label a owl:DatatypeProperty .
+
+pmk:id a owl:DatatypeProperty .
+
+

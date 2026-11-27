@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placid Industrial Agentic Factory — Developer Audit & Inspection Workspace</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.2);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #030712;
+      --station-active: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--card-border); }
+    h1 { font-size: 20px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .badge { padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .badge-live { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+    .node-select-bar { display: flex; align-items: center; gap: 12px; }
+    select, button, input, textarea { background: var(--card-bg); color: var(--text); border: 1px solid var(--card-border); padding: 8px 14px; border-radius: 6px; font-size: 13px; }
+    button { cursor: pointer; transition: all 0.2s ease; }
+    button.primary { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+    button.primary:hover { opacity: 0.9; }
+    button.success { background: #059669; border-color: #059669; font-weight: 600; }
+    button.danger { background: #b91c1c; border-color: #b91c1c; font-weight: 600; }
+
+    /* Conveyor belt */
+    .conveyor { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 24px; }
+    .station-node { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 14px; text-align: center; position: relative; transition: all 0.3s ease; }
+    .station-node.active { border-color: var(--station-active); box-shadow: 0 0 16px rgba(139, 92, 246, 0.4); transform: translateY(-2px); }
+    .station-node.completed { border-color: var(--success); }
+    .station-node.blocked { border-color: var(--danger); box-shadow: 0 0 16px rgba(239, 68, 68, 0.4); }
+    .station-num { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .station-title { font-size: 13px; font-weight: 700; }
+    .station-status { font-size: 11px; margin-top: 6px; padding: 2px 8px; border-radius: 4px; display: inline-block; font-weight: 600; }
+    .status-active { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    .status-done { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .status-pending { background: rgba(156, 163, 175, 0.1); color: var(--text-muted); }
+    .status-blocked { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+    /* Main Grid */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; }
+    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 8px; }
+    
+    /* Lists & Rules */
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .rule-item { font-size: 13px; padding: 8px 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.02); border-left: 3px solid var(--accent); }
+    .rule-item.danger { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.05); }
+    .rule-item.success { border-left-color: var(--success); background: rgba(16, 185, 129, 0.05); }
+
+    /* Checklist Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--card-border); }
+    th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; }
+    .pill-pass { color: var(--success); font-weight: 600; }
+    .pill-fail { color: var(--danger); font-weight: 600; }
+
+    /* Receipts & Code */
+    .receipt-item { background: var(--code-bg); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px; margin-bottom: 8px; font-family: monospace; font-size: 12px; }
+    .hash { color: #f59e0b; font-size: 11px; word-break: break-all; }
+    .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚙️ Placid Industrial Agentic Factory <span class="badge badge-live">Live Inspection & Conveyor Studio</span></h1>
+    <div class="node-select-bar">
+      <label for="nodeSelect" style="font-size: 13px; color: var(--text-muted);">Active Node:</label>
+      <select id="nodeSelect" onchange="loadNodeAudit()"></select>
+      <button onclick="loadNodeAudit()">Refresh 🔄</button>
+    </div>
+  </header>
+
+  <!-- Requirement Intake Studio Card -->
+  <div class="card" style="margin-bottom: 24px; border: 1px solid var(--accent); background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, var(--card-bg) 100%);">
+    <div class="card-title">
+      <span style="color: #93c5fd; font-size: 15px;">📥 User Requirement Intake Studio (Station 1: PM Dispatch)</span>
+      <span class="badge" style="background: rgba(59, 130, 246, 0.2); color: #93c5fd;">Intake Owner: Product Manager</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+      <div>
+        <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Feature Title:</label>
+        <input type="text" id="intakeTitle" value="Real-Time Currency Rate Sync & Webhook Pipeline" placeholder="e.g. Automated Invoice Reconciliation" style="width: 100%; margin-bottom: 10px;">
+
+        <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Requirement Intent & Problem Framing:</label>
+        <textarea id="intakePrompt" rows="3" placeholder="Describe the business problem, target users, and acceptance behavior..." style="width: 100%; resize: vertical; margin-bottom: 10px;">The business requires an automated currency conversion rate synchronization pipeline every 5 minutes with HMAC signature verification and instant Slack webhook alerts on rate discrepancies exceeding 2%.</textarea>
+      </div>
+      <div>
+        <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Budget Ceiling ($ USD):</label>
+        <input type="number" id="intakeBudget" value="15000" style="width: 100%; margin-bottom: 10px;">
+
+        <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Recorded Items / Domain Fields:</label>
+        <input type="text" id="intakeItems" value="currency_rate, webhook_url, signature_secret" placeholder="field1, field2, field3" style="width: 100%; margin-bottom: 16px;">
+
+        <button class="primary" style="width: 100%; padding: 10px; font-weight: 700;" onclick="submitRequirementFromUI()">
+          🚀 Dispatch to Station 1 (PM Intake)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Factory Conveyor Controls & Belt -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <div style="font-size: 15px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px;">
+      <span>🏭 Sovereign LangGraph Factory Line (Bidirectional StateGraph)</span>
+      <span id="orchestrationStatusBadge" class="badge" style="background: rgba(139, 92, 246, 0.2); color: #c4b5fd;">Station: PM</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button id="defectToggleBtn" onclick="toggleSimulateDefect()" style="background: rgba(245, 158, 11, 0.15); border-color: var(--warning); color: #fcd34d;">⚠️ Simulate QA Defect (Test Rework)</button>
+      <button id="autoOrchestrateBtn" class="success" onclick="toggleAutoOrchestrate()">▶️ Live Auto-Orchestrate</button>
+      <button class="primary" onclick="orchestrateStepActiveNode()">⏭️ Step Next Station</button>
+      <button onclick="resetActiveConveyor()">🔄 Reset Node</button>
+    </div>
+  </div>
+
+  <!-- Bidirectional Rework Notice Banner -->
+  <div id="reworkBanner" style="display:none; padding:12px 16px; background:rgba(239, 68, 68, 0.15); border:1px solid var(--danger); border-radius:8px; margin-bottom:16px; font-size:13px; color:#fca5a5;"></div>
+
+  <!-- Conveyor Belt Progression -->
+  <div class="conveyor" id="conveyorBelt"></div>
+
+  <!-- Grid of 4 Detailed Lenses -->
+  <div class="grid" style="margin-bottom: 24px;">
+    <!-- Active Role Knowledge Pack -->
+    <div class="card">
+      <div class="card-title">
+        <span id="rolePackTitle">Active Role Knowledge Pack</span>
+        <span class="badge badge-live" id="activeStationBadge">Station 1</span>
+      </div>
+      <div style="margin-bottom: 14px;">
+        <h4 style="font-size: 12px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">First Principles & Mental Models:</h4>
+        <ul class="rule-list" id="firstPrinciplesList"></ul>
+      </div>
+      <div style="margin-bottom: 14px;">
+        <h4 style="font-size: 12px; color: var(--danger); margin-bottom: 6px; text-transform: uppercase;">Negative Guardrails ("What NOT to do"):</h4>
+        <ul class="rule-list" id="whatNotToDoList"></ul>
+      </div>
+      <div>
+        <h4 style="font-size: 12px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Authorized Action Types (Kinetic Toolset):</h4>
+        <div id="allowedActionsList" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+      </div>
+    </div>
+
+    <!-- Active Station Checklist -->
+    <div class="card">
+      <div class="card-title">
+        <span>Station Acceptance Checklist</span>
+        <span style="font-size: 12px; color: var(--text-muted);" id="checklistSummary">0/0 Passed</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Checklist Item</th>
+            <th>Field</th>
+            <th>Required</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="checklistTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tripartite Explainability Timeline (Full Width) -->
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="card-title">
+      <span>Tripartite Explainability Timeline (What Did · What Didn't · Why Did)</span>
+      <span class="badge badge-live" id="trailCountBadge">0 Steps Logged</span>
+    </div>
+    <div id="transparencyTrailList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+  </div>
+
+  <div class="grid">
+    <!-- GoRules Precondition & Decision Logs -->
+    <div class="card">
+      <div class="card-title">
+        <span>GoRules JDM Decision & Precondition Logs</span>
+        <span style="font-size: 11px; color: var(--text-muted);">Zero-Token Determinism</span>
+      </div>
+      <div id="precondLogsList" style="max-height: 260px; overflow-y: auto;"></div>
+    </div>
+
+    <!-- Cryptographic Evidence Receipt Chain -->
+    <div class="card">
+      <div class="card-title">
+        <span>Cryptographic Evidence Receipts (SHA-256)</span>
+        <span class="badge badge-live" id="receiptCountBadge">0 Receipts</span>
+      </div>
+      <div id="receiptsList" style="max-height: 260px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <script>
+    const STATIONS = [
+      { id: "pm", num: 1, title: "Product Manager" },
+      { id: "ba", num: 2, title: "Business Analyst" },
+      { id: "architect", num: 3, title: "Lead Architect" },
+      { id: "ux", num: 4, title: "UX Interaction" },
+      { id: "runtime", num: 5, title: "Dev / Runtime" },
+      { id: "verified", num: 6, title: "QA & Audit" }
+    ];
+
+    let autoOrchestrateTimer = null;
+    let pendingDefect = null;
+
+    function toggleSimulateDefect() {
+      const btn = document.getElementById('defectToggleBtn');
+      if (pendingDefect) {
+        pendingDefect = null;
+        btn.textContent = '⚠️ Simulate QA Defect (Test Rework)';
+        btn.style.background = 'rgba(245, 158, 11, 0.15)';
+      } else {
+        pendingDefect = 'AssertionError: precision overflow in currency arithmetic';
+        btn.textContent = '🔴 Defect Armed (Will Trigger QA -> Dev Rework)';
+        btn.style.background = 'rgba(239, 68, 68, 0.3)';
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('/api/nodes');
+        const nodes = await res.json();
+        const select = document.getElementById('nodeSelect');
+        select.innerHTML = '';
+        nodes.forEach(n => {
+          const opt = document.createElement('option');
+          opt.value = n.node_id;
+          opt.textContent = `${n.display_name} (${n.node_id})`;
+          select.appendChild(opt);
+        });
+        if (nodes.length > 0) {
+          loadNodeAudit();
+        }
+      } catch (err) {
+        console.error('Failed to load nodes:', err);
+      }
+    }
+
+    async function submitRequirementFromUI() {
+      const title = document.getElementById('intakeTitle').value.trim();
+      const prompt = document.getElementById('intakePrompt').value.trim();
+      const budget = parseFloat(document.getElementById('intakeBudget').value) || 15000.0;
+      const itemsRaw = document.getElementById('intakeItems').value.trim();
+      const items = itemsRaw ? itemsRaw.split(',').map(s => s.trim()).filter(Boolean) : null;
+
+      if (!title || !prompt) {
+        alert('Please provide both a Feature Title and a Requirement Prompt.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/requirements/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: title,
+            requirement_text: prompt,
+            budget_cap_usd: budget,
+            recorded_items: items,
+            auto_approve_pm_scope: true
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          alert('Intake Submission Failed: ' + JSON.stringify(err));
+          return;
+        }
+
+        const data = await res.json();
+        const select = document.getElementById('nodeSelect');
+        const opt = document.createElement('option');
+        opt.value = data.node_id;
+        opt.textContent = `${title} (${data.node_id})`;
+        select.prepend(opt);
+        select.value = data.node_id;
+
+        await loadNodeAudit();
+      } catch (err) {
+        alert('Intake Error: ' + err.message);
+      }
+    }
+
+    async function orchestrateStepActiveNode() {
+      const nodeId = document.getElementById('nodeSelect').value;
+      if (!nodeId) return;
+
+      try {
+        const url = pendingDefect 
+          ? `/api/nodes/${nodeId}/orchestrate-step?defect=${encodeURIComponent(pendingDefect)}`
+          : `/api/nodes/${nodeId}/orchestrate-step`;
+        pendingDefect = null;
+        const defectBtn = document.getElementById('defectToggleBtn');
+        if (defectBtn) {
+          defectBtn.textContent = '⚠️ Simulate QA Defect (Test Rework)';
+          defectBtn.style.background = 'rgba(245, 158, 11, 0.15)';
+        }
+
+        const res = await fetch(url, { method: 'POST' });
+        if (!res.ok) {
+          const err = await res.json();
+          stopAutoOrchestrate();
+          alert('Conveyor Step Blocked by Poka-Yoke Gate:\n' + JSON.stringify(err.detail, null, 2));
+          await loadNodeAudit();
+          return false;
+        }
+
+        const data = await res.json();
+        await loadNodeAudit();
+
+        if (data.is_rework) {
+          // Highlight rework bounce!
+          const banner = document.getElementById('reworkBanner');
+          if (banner) {
+            banner.style.display = 'block';
+            banner.innerHTML = `🔁 <strong>Bidirectional Rework Active:</strong> Rejected by QA. LangGraph routed state back to <strong>DEV</strong> for defect repair.`;
+          }
+        }
+
+        if (data.completed) {
+          stopAutoOrchestrate();
+          return false;
+        }
+        return true;
+      } catch (err) {
+        stopAutoOrchestrate();
+        alert('Orchestration Error: ' + err.message);
+        return false;
+      }
+    }
+
+    function toggleAutoOrchestrate() {
+      if (autoOrchestrateTimer) {
+        stopAutoOrchestrate();
+      } else {
+        startAutoOrchestrate();
+      }
+    }
+
+    function startAutoOrchestrate() {
+      const btn = document.getElementById('autoOrchestrateBtn');
+      btn.textContent = '⏸️ Pause';
+      btn.className = 'danger';
+
+      autoOrchestrateTimer = setInterval(async () => {
+        const hasMore = await orchestrateStepActiveNode();
+        if (!hasMore) {
+          stopAutoOrchestrate();
+        }
+      }, 1200);
+    }
+
+    function stopAutoOrchestrate() {
+      if (autoOrchestrateTimer) {
+        clearInterval(autoOrchestrateTimer);
+        autoOrchestrateTimer = null;
+      }
+      const btn = document.getElementById('autoOrchestrateBtn');
+      if (btn) {
+        btn.textContent = '▶️ Live Auto-Orchestrate';
+        btn.className = 'success';
+      }
+    }
+
+    async function resetActiveConveyor() {
+      stopAutoOrchestrate();
+      const nodeId = document.getElementById('nodeSelect').value;
+      if (!nodeId) return;
+
+      try {
+        const res = await fetch(`/api/nodes/${nodeId}/conveyor/reset`, { method: 'POST' });
+        if (!res.ok) {
+          const err = await res.json();
+          alert('Reset Error: ' + JSON.stringify(err));
+          return;
+        }
+        await loadNodeAudit();
+      } catch (err) {
+        alert('Reset Error: ' + err.message);
+      }
+    }
+
+    async function loadNodeAudit() {
+      const nodeId = document.getElementById('nodeSelect').value;
+      if (!nodeId) return;
+
+      const res = await fetch(`/api/nodes/${nodeId}/audit-view`);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      // Render Rework Banner
+      const reworkBanner = document.getElementById('reworkBanner');
+      if (reworkBanner) {
+        if (data.rework_context) {
+          reworkBanner.style.display = 'block';
+          reworkBanner.innerHTML = `🔁 <strong>LangGraph Bidirectional Rework Active:</strong> Rejected by <strong>${data.rework_context.source_role.toUpperCase()}</strong>. State dynamically routed back to <strong>${data.rework_context.target_role.toUpperCase()}</strong> for repair.<br><span style="font-size:11px; color:#fca5a5;">Defect Reason: ${data.rework_context.error_details ? data.rework_context.error_details.join('; ') : 'Quality gate failure'}</span>`;
+        } else {
+          reworkBanner.style.display = 'none';
+        }
+      }
+
+      // Render Conveyor
+      const conveyor = document.getElementById('conveyorBelt');
+      conveyor.innerHTML = '';
+      const currIdx = STATIONS.findIndex(s => s.id === data.current_station);
+
+      document.getElementById('orchestrationStatusBadge').textContent = `Station: ${data.current_station.toUpperCase()}`;
+      if (data.current_station === 'verified') {
+        document.getElementById('orchestrationStatusBadge').style.background = '#065f46';
+        document.getElementById('orchestrationStatusBadge').style.color = '#a7f3d0';
+      } else {
+        document.getElementById('orchestrationStatusBadge').style.background = 'rgba(139, 92, 246, 0.2)';
+        document.getElementById('orchestrationStatusBadge').style.color = '#c4b5fd';
+      }
+
+      STATIONS.forEach((s, idx) => {
+        const isCurrent = s.id === data.current_station;
+        const isDone = data.current_station === 'verified' || idx < currIdx;
+        const div = document.createElement('div');
+        div.className = `station-node ${isCurrent ? 'active' : ''} ${isDone ? 'completed' : ''}`;
+        div.innerHTML = `
+          <div class="station-num">Station ${s.num}</div>
+          <div class="station-title">${s.title}</div>
+          <div class="station-status ${isCurrent ? 'status-active' : isDone ? 'status-done' : 'status-pending'}">
+            ${isCurrent ? (s.id === 'verified' ? 'Verified ✓' : 'Active Now ⚡') : isDone ? 'Passed ✓' : 'Pending'}
+          </div>
+        `;
+        conveyor.appendChild(div);
+      });
+
+      // Render Role Pack
+      const pack = data.active_role_pack;
+      document.getElementById('rolePackTitle').textContent = `${pack.role_title} (Station: ${pack.station.toUpperCase()})`;
+      document.getElementById('activeStationBadge').textContent = `Station ${pack.station.toUpperCase()}`;
+
+      const fpList = document.getElementById('firstPrinciplesList');
+      fpList.innerHTML = pack.first_principles.map(p => `<li class="rule-item">${p}</li>`).join('');
+
+      const wntdList = document.getElementById('whatNotToDoList');
+      wntdList.innerHTML = pack.what_not_to_do.map(p => `<li class="rule-item danger">${p}</li>`).join('');
+
+      const actList = document.getElementById('allowedActionsList');
+      actList.innerHTML = pack.allowed_action_types.map(a => `<span class="badge" style="background:#1e293b; color:#93c5fd; font-family:monospace;">${a}</span>`).join('');
+
+      // Render Checklists
+      const clTable = document.getElementById('checklistTableBody');
+      clTable.innerHTML = '';
+      let passedCount = 0;
+      data.checklist_evaluations.forEach(c => {
+        if (c.passed) passedCount++;
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><strong>${c.name}</strong><br><span style="font-size:11px; color:#9ca3af;">${c.description}</span></td>
+          <td><code>${c.target_field}</code></td>
+          <td><code>${c.comparator} ${c.expected_value || ''}</code></td>
+          <td><span class="${c.passed ? 'pill-pass' : 'pill-fail'}">${c.passed ? 'PASS ✓' : 'FAIL ✗'}</span></td>
+        `;
+        clTable.appendChild(row);
+      });
+      document.getElementById('checklistSummary').textContent = `${passedCount}/${data.checklist_evaluations.length} Passed`;
+
+      // Render Tripartite Transparency Trail
+      const trailContainer = document.getElementById('transparencyTrailList');
+      const trail = data.transparency_trail || [];
+      document.getElementById('trailCountBadge').textContent = `${trail.length} Steps Logged`;
+      trailContainer.innerHTML = trail.length === 0 ? '<div style="color:#6b7280; font-size:13px;">No explainability records logged yet.</div>' : '';
+      
+      trail.forEach(step => {
+        const item = document.createElement('div');
+        item.style.cssText = "background: var(--code-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 14px;";
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #1f2937; padding-bottom:6px;">
+            <div>
+              <span class="badge" style="background:#3b82f6; color:#fff; font-size:10px;">STATION ${step.station.toUpperCase()}</span>
+              <span style="font-weight:700; color:#fff; margin-left:8px; font-size:13px;">Role: ${step.actor_role}</span>
+              <span style="color:#6b7280; font-size:11px; margin-left:8px;">${step.timestamp}</span>
+            </div>
+            <span class="tag" style="background:${step.status === 'PASSED' || step.status === 'SUCCESS' ? '#065f46' : '#991b1b'}; color:#fff; font-size:11px;">
+              ${step.status}
+            </span>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:8px;">
+            <div style="background:rgba(16, 185, 129, 0.05); border-left:3px solid var(--success); padding:8px 10px; border-radius:4px;">
+              <div style="font-size:11px; font-weight:700; color:var(--success); text-transform:uppercase; margin-bottom:4px;">🟢 1. What It Did:</div>
+              <div style="font-size:12px; color:#e5e7eb;">${step.what_did}</div>
+            </div>
+            <div style="background:rgba(245, 158, 11, 0.05); border-left:3px solid var(--warning); padding:8px 10px; border-radius:4px;">
+              <div style="font-size:11px; font-weight:700; color:var(--warning); text-transform:uppercase; margin-bottom:4px;">🟡 2. What It Didn't Do:</div>
+              <div style="font-size:12px; color:#e5e7eb;">${step.what_didnt}</div>
+            </div>
+            <div style="background:rgba(59, 130, 246, 0.05); border-left:3px solid var(--accent); padding:8px 10px; border-radius:4px;">
+              <div style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; margin-bottom:4px;">🔵 3. Why It Did It:</div>
+              <div style="font-size:12px; color:#e5e7eb;">${step.why_did}</div>
+            </div>
+          </div>
+          <div style="font-size:11px; color:#6b7280; font-family:monospace; display:flex; justify-content:space-between;">
+            <span>Step ID: ${step.step_id}</span>
+            <span class="hash">SHA-256: ${step.evidence_hash}</span>
+          </div>
+        `;
+        trailContainer.appendChild(item);
+      });
+
+      // Render Precondition Logs
+      const precondContainer = document.getElementById('precondLogsList');
+      precondContainer.innerHTML = data.precondition_logs.length === 0 ? '<div style="color:#6b7280; font-size:13px;">No precondition logs recorded.</div>' : '';
+      data.precondition_logs.forEach(pl => {
+        const item = document.createElement('div');
+        item.className = 'receipt-item';
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="color:#93c5fd; font-weight:600;">[${pl.rule_id}] ${pl.action_id}</span>
+            <span class="tag" style="background:${pl.evaluated_value ? '#065f46' : '#991b1b'}; color:#fff;">
+              ${pl.evaluated_value ? 'PASSED' : 'FAILED'} (Policy: ${pl.failure_behavior})
+            </span>
+          </div>
+          <div style="color:#d1d5db; font-size:11px;">Predicate: <code>${pl.expression}</code></div>
+          <div style="color:#6b7280; font-size:10px; margin-top:2px;">${pl.timestamp}</div>
+        `;
+        precondContainer.appendChild(item);
+      });
+
+      // Render Receipts
+      const receiptsContainer = document.getElementById('receiptsList');
+      receiptsContainer.innerHTML = data.action_receipts.length === 0 ? '<div style="color:#6b7280; font-size:13px;">No action receipts recorded.</div>' : '';
+      document.getElementById('receiptCountBadge').textContent = `${data.action_receipts.length} Receipts`;
+      data.action_receipts.forEach(rc => {
+        const item = document.createElement('div');
+        item.className = 'receipt-item';
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong style="color:#60a5fa;">${rc.action_id}</strong>
+            <span class="tag" style="background:#065f46; color:#a7f3d0;">${rc.status}</span>
+          </div>
+          <div style="color:#9ca3af; font-size:11px;">Caller: ${rc.caller_role} | Duration: ${rc.duration_ms}ms</div>
+          <div class="hash">SHA-256: ${rc.evidence_hash}</div>
+        `;
+        receiptsContainer.appendChild(item);
+      });
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>

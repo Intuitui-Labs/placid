@@ -1,0 +1,876 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sdlc: <https://w3id.org/polymath/sdlc-kernel#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sdlc:SdlcDomainDocument a owl:Class ;
+    rdfs:label "SdlcDomainDocument" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:RoleAuthorityProfile ;
+            owl:onProperty sdlc:role_profiles ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:handoff_gates ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:role_profiles ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:HandoffGate ;
+            owl:onProperty sdlc:handoff_gates ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:schema_version ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:schema_version ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:rework_routes ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:schema_version ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:assignments ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:VerificationClaim ;
+            owl:onProperty sdlc:verification_claims ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:verification_claims ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:artifacts ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:generated_at ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:generated_at ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:ReworkRoute ;
+            owl:onProperty sdlc:rework_routes ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:AssignmentBinding ;
+            owl:onProperty sdlc:assignments ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:generated_at ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:SdlcArtifact ;
+            owl:onProperty sdlc:artifacts ] ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+<https://w3id.org/polymath/sdlc-kernel.owl.ttl> a owl:Ontology ;
+    rdfs:label "sdlc_kernel" ;
+    dcterms:title "Placid SDLC Domain Ontology" ;
+    skos:definition "Formal SDLC ontology modeling endurant software artifacts, lifecycle phases, anti-rigid authority roles (gUFO Role vs WorkerKind), capability slots, assignment bindings, verification claims, handoff airlocks, and bounded rework routes anchored to Placid's L3 CodeGraph nodes." .
+
+sdlc:AssignmentBinding a owl:Class ;
+    rdfs:label "AssignmentBinding" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:worker_kind ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:role_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:role_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:worker_kind ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:WorkerKind ;
+            owl:onProperty sdlc:worker_kind ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:snapshot_sha ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:snapshot_sha ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:role_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:worker_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:snapshot_sha ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:worker_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:work_item_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:work_item_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:mutation_scope_paths ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:worker_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:work_item_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:mutation_scope_paths ] ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:HandoffGate a owl:Class ;
+    rdfs:label "HandoffGate" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:deterministic_checks ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:from_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:from_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:deterministic_checks ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:from_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:to_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:to_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:to_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:SdlcArtifactKind ;
+            owl:onProperty sdlc:required_artifact_kinds ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:required_artifact_kinds ] ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:ReworkRoute a owl:Class ;
+    rdfs:label "ReworkRoute" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:DefectClass ;
+            owl:onProperty sdlc:defect_class ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:defect_class ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:from_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:from_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:escalation_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:escalation_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:defect_class ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:from_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:escalation_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:to_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:to_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:max_rework_hops ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:to_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:max_rework_hops ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty sdlc:max_rework_hops ] ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:RoleAuthorityProfile a owl:Class ;
+    rdfs:label "RoleAuthorityProfile" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:role_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:role_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:implemented_in_placid ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:cluster_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:role_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:cluster_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:boolean ;
+            owl:onProperty sdlc:implemented_in_placid ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:implemented_in_placid ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:forbidden_mutations ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:cluster_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:core_capability_slots ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:readable_artifact_kinds ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:AuthorityClass ;
+            owl:onProperty sdlc:authority_class ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:role_title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:role_title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:authority_class ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:forbidden_mutations ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:ondemand_capability_slots ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:exit_gate_checks ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:core_capability_slots ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:role_title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:authority_class ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:ondemand_capability_slots ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:SdlcArtifactKind ;
+            owl:onProperty sdlc:readable_artifact_kinds ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:exit_gate_checks ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:SdlcArtifactKind ;
+            owl:onProperty sdlc:owned_artifact_kinds ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:owned_artifact_kinds ] ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:SdlcArtifact a owl:Class ;
+    rdfs:label "SdlcArtifact" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:depends_on_artifact_ids ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:owner_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:owner_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:kind ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:depends_on_artifact_ids ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty sdlc:code_node_refs ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:SdlcArtifactKind ;
+            owl:onProperty sdlc:kind ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:phase ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:owner_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:kind ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:title ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:code_node_refs ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:SdlcPhase ;
+            owl:onProperty sdlc:phase ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:phase ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:validity ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:validity ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom sdlc:SdlcValidity ;
+            owl:onProperty sdlc:validity ] ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:VerificationClaim a owl:Class ;
+    rdfs:label "VerificationClaim" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:tests_executed ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:snapshot_sha ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:tests_executed ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:snapshot_sha ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty sdlc:tests_executed ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:subject_artifact_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:subject_artifact_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:snapshot_sha ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:author_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:subject_artifact_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:author_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:verifier_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:verifier_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty sdlc:policy_hash ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:policy_hash ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:author_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty sdlc:passed ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:verifier_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:policy_hash ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:boolean ;
+            owl:onProperty sdlc:passed ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty sdlc:passed ] ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+<https://w3id.org/polymath/sdlc-kernel#AuthorityClass#contractor> a owl:Class ;
+    rdfs:label "contractor" ;
+    rdfs:subClassOf sdlc:AuthorityClass ;
+    skos:definition "Owns system boundaries, schemas, statecharts, and structural invariants" .
+
+<https://w3id.org/polymath/sdlc-kernel#AuthorityClass#implementer> a owl:Class ;
+    rdfs:label "implementer" ;
+    rdfs:subClassOf sdlc:AuthorityClass ;
+    skos:definition "Mutates implementation artifacts within a scoped MutationLease" .
+
+<https://w3id.org/polymath/sdlc-kernel#AuthorityClass#independent_verifier> a owl:Class ;
+    rdfs:label "independent_verifier" ;
+    rdfs:subClassOf sdlc:AuthorityClass ;
+    skos:definition "Executes clean-snapshot verification; forbidden from certifying own edits" .
+
+<https://w3id.org/polymath/sdlc-kernel#AuthorityClass#operator> a owl:Class ;
+    rdfs:label "operator" ;
+    rdfs:subClassOf sdlc:AuthorityClass ;
+    skos:definition "Operates deployments, SLOs, incident mitigation, and field feedback intake" .
+
+<https://w3id.org/polymath/sdlc-kernel#AuthorityClass#risk_approver> a owl:Class ;
+    rdfs:label "risk_approver" ;
+    rdfs:subClassOf sdlc:AuthorityClass ;
+    skos:definition "Human authority granting waivers, release approvals, or HITL decisions" .
+
+<https://w3id.org/polymath/sdlc-kernel#AuthorityClass#scoper> a owl:Class ;
+    rdfs:label "scoper" ;
+    rdfs:subClassOf sdlc:AuthorityClass ;
+    skos:definition "Defines problem intent, KPIs, budget, and negative scope" .
+
+<https://w3id.org/polymath/sdlc-kernel#AuthorityClass#specifier> a owl:Class ;
+    rdfs:label "specifier" ;
+    rdfs:subClassOf sdlc:AuthorityClass ;
+    skos:definition "Translates intent and policy into deterministic rules and EARS specs" .
+
+<https://w3id.org/polymath/sdlc-kernel#DefectClass#A11Y_REGRESSION> a owl:Class ;
+    rdfs:label "A11Y_REGRESSION" ;
+    rdfs:subClassOf sdlc:DefectClass .
+
+<https://w3id.org/polymath/sdlc-kernel#DefectClass#CODE_DEFECT> a owl:Class ;
+    rdfs:label "CODE_DEFECT" ;
+    rdfs:subClassOf sdlc:DefectClass .
+
+<https://w3id.org/polymath/sdlc-kernel#DefectClass#CONTRACT_FLAW> a owl:Class ;
+    rdfs:label "CONTRACT_FLAW" ;
+    rdfs:subClassOf sdlc:DefectClass .
+
+<https://w3id.org/polymath/sdlc-kernel#DefectClass#PERF_REGRESSION> a owl:Class ;
+    rdfs:label "PERF_REGRESSION" ;
+    rdfs:subClassOf sdlc:DefectClass .
+
+<https://w3id.org/polymath/sdlc-kernel#DefectClass#RULE_AMBIGUITY> a owl:Class ;
+    rdfs:label "RULE_AMBIGUITY" ;
+    rdfs:subClassOf sdlc:DefectClass .
+
+<https://w3id.org/polymath/sdlc-kernel#DefectClass#SCOPE_EXCEEDED> a owl:Class ;
+    rdfs:label "SCOPE_EXCEEDED" ;
+    rdfs:subClassOf sdlc:DefectClass .
+
+<https://w3id.org/polymath/sdlc-kernel#DefectClass#SECURITY_BLOCK> a owl:Class ;
+    rdfs:label "SECURITY_BLOCK" ;
+    rdfs:subClassOf sdlc:DefectClass .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#architecture_contract> a owl:Class ;
+    rdfs:label "architecture_contract" ;
+    rdfs:subClassOf sdlc:SdlcArtifactKind ;
+    skos:definition "Bounded contexts, API/LinkML/DB schemas, statecharts, and ADRs" .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#implementation_code> a owl:Class ;
+    rdfs:label "implementation_code" ;
+    rdfs:subClassOf sdlc:SdlcArtifactKind ;
+    skos:definition "Executable source files, UI components, migrations, and IaC" .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#intent_charter> a owl:Class ;
+    rdfs:label "intent_charter" ;
+    rdfs:subClassOf sdlc:SdlcArtifactKind ;
+    skos:definition "Business problem, KPIs, budget ceiling, and negative scope" .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#operational_signal> a owl:Class ;
+    rdfs:label "operational_signal" ;
+    rdfs:subClassOf sdlc:SdlcArtifactKind ;
+    skos:definition "Production SLO alerts, OTel traces, incidents, and customer bug reproductions" .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#runtime_release> a owl:Class ;
+    rdfs:label "runtime_release" ;
+    rdfs:subClassOf sdlc:SdlcArtifactKind ;
+    skos:definition "Deployed build, SBOM attestation, and progressive rollout state" .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#specification_rule> a owl:Class ;
+    rdfs:label "specification_rule" ;
+    rdfs:subClassOf sdlc:SdlcArtifactKind ;
+    skos:definition "Verifiable EARS requirements, JDM decision tables, and compliance obligations" .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#verification_evidence> a owl:Class ;
+    rdfs:label "verification_evidence" ;
+    rdfs:subClassOf sdlc:SdlcArtifactKind ;
+    skos:definition "Independent test results, SAST/SCA scans, SHACL/CUE/Alloy proofs, and provenance" .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#contracted> a owl:Class ;
+    rdfs:label "contracted" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#degraded> a owl:Class ;
+    rdfs:label "degraded" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#implemented> a owl:Class ;
+    rdfs:label "implemented" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#observed> a owl:Class ;
+    rdfs:label "observed" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#proposed> a owl:Class ;
+    rdfs:label "proposed" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#released> a owl:Class ;
+    rdfs:label "released" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#scoped> a owl:Class ;
+    rdfs:label "scoped" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#specified> a owl:Class ;
+    rdfs:label "specified" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#superseded> a owl:Class ;
+    rdfs:label "superseded" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcPhase#verified> a owl:Class ;
+    rdfs:label "verified" ;
+    rdfs:subClassOf sdlc:SdlcPhase .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcValidity#clean> a owl:Class ;
+    rdfs:label "clean" ;
+    rdfs:subClassOf sdlc:SdlcValidity .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcValidity#failed> a owl:Class ;
+    rdfs:label "failed" ;
+    rdfs:subClassOf sdlc:SdlcValidity .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcValidity#revalidating> a owl:Class ;
+    rdfs:label "revalidating" ;
+    rdfs:subClassOf sdlc:SdlcValidity .
+
+<https://w3id.org/polymath/sdlc-kernel#SdlcValidity#stale> a owl:Class ;
+    rdfs:label "stale" ;
+    rdfs:subClassOf sdlc:SdlcValidity .
+
+<https://w3id.org/polymath/sdlc-kernel#WorkerKind#agent> a owl:Class ;
+    rdfs:label "agent" ;
+    rdfs:subClassOf sdlc:WorkerKind .
+
+<https://w3id.org/polymath/sdlc-kernel#WorkerKind#deterministic_script> a owl:Class ;
+    rdfs:label "deterministic_script" ;
+    rdfs:subClassOf sdlc:WorkerKind .
+
+<https://w3id.org/polymath/sdlc-kernel#WorkerKind#human> a owl:Class ;
+    rdfs:label "human" ;
+    rdfs:subClassOf sdlc:WorkerKind .
+
+sdlc:artifacts a owl:ObjectProperty ;
+    rdfs:label "artifacts" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:assignments a owl:ObjectProperty ;
+    rdfs:label "assignments" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:code_node_refs a owl:DatatypeProperty ;
+    rdfs:label "code_node_refs" ;
+    skos:definition "Optional L3 GraphNode IDs realized or governed by this artifact" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:core_capability_slots a owl:DatatypeProperty ;
+    rdfs:label "core_capability_slots" ;
+    skos:definition "Primary always-mounted capabilities (strictly <= 5)" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:depends_on_artifact_ids a owl:DatatypeProperty ;
+    rdfs:label "depends_on_artifact_ids" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:deterministic_checks a owl:DatatypeProperty ;
+    rdfs:label "deterministic_checks" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:exit_gate_checks a owl:DatatypeProperty ;
+    rdfs:label "exit_gate_checks" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:forbidden_mutations a owl:DatatypeProperty ;
+    rdfs:label "forbidden_mutations" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:handoff_gates a owl:ObjectProperty ;
+    rdfs:label "handoff_gates" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:mutation_scope_paths a owl:DatatypeProperty ;
+    rdfs:label "mutation_scope_paths" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:ondemand_capability_slots a owl:DatatypeProperty ;
+    rdfs:label "ondemand_capability_slots" ;
+    skos:definition "Lazy/CLI capabilities invoked on demand" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:owned_artifact_kinds a owl:ObjectProperty ;
+    rdfs:label "owned_artifact_kinds" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:readable_artifact_kinds a owl:ObjectProperty ;
+    rdfs:label "readable_artifact_kinds" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:required_artifact_kinds a owl:ObjectProperty ;
+    rdfs:label "required_artifact_kinds" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:rework_routes a owl:ObjectProperty ;
+    rdfs:label "rework_routes" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:role_profiles a owl:ObjectProperty ;
+    rdfs:label "role_profiles" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:verification_claims a owl:ObjectProperty ;
+    rdfs:label "verification_claims" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:author_role a owl:DatatypeProperty ;
+    rdfs:label "author_role" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:authority_class a owl:ObjectProperty ;
+    rdfs:label "authority_class" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:cluster_id a owl:DatatypeProperty ;
+    rdfs:label "cluster_id" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:defect_class a owl:ObjectProperty ;
+    rdfs:label "defect_class" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:escalation_role a owl:DatatypeProperty ;
+    rdfs:label "escalation_role" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:generated_at a owl:DatatypeProperty ;
+    rdfs:label "generated_at" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:implemented_in_placid a owl:DatatypeProperty ;
+    rdfs:label "implemented_in_placid" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:kind a owl:ObjectProperty ;
+    rdfs:label "kind" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:max_rework_hops a owl:DatatypeProperty ;
+    rdfs:label "max_rework_hops" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:owner_role a owl:DatatypeProperty ;
+    rdfs:label "owner_role" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:passed a owl:DatatypeProperty ;
+    rdfs:label "passed" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:phase a owl:ObjectProperty ;
+    rdfs:label "phase" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:policy_hash a owl:DatatypeProperty ;
+    rdfs:label "policy_hash" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:role_title a owl:DatatypeProperty ;
+    rdfs:label "role_title" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:schema_version a owl:DatatypeProperty ;
+    rdfs:label "schema_version" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:subject_artifact_id a owl:DatatypeProperty ;
+    rdfs:label "subject_artifact_id" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:tests_executed a owl:DatatypeProperty ;
+    rdfs:label "tests_executed" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:validity a owl:ObjectProperty ;
+    rdfs:label "validity" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:verifier_role a owl:DatatypeProperty ;
+    rdfs:label "verifier_role" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:work_item_id a owl:DatatypeProperty ;
+    rdfs:label "work_item_id" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:worker_id a owl:DatatypeProperty ;
+    rdfs:label "worker_id" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:worker_kind a owl:ObjectProperty ;
+    rdfs:label "worker_kind" ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> .
+
+sdlc:WorkerKind a owl:Class ;
+    rdfs:label "WorkerKind" ;
+    owl:unionOf ( <https://w3id.org/polymath/sdlc-kernel#WorkerKind#human> <https://w3id.org/polymath/sdlc-kernel#WorkerKind#agent> <https://w3id.org/polymath/sdlc-kernel#WorkerKind#deterministic_script> ) ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/sdlc-kernel#WorkerKind#agent>,
+        <https://w3id.org/polymath/sdlc-kernel#WorkerKind#deterministic_script>,
+        <https://w3id.org/polymath/sdlc-kernel#WorkerKind#human> .
+
+sdlc:SdlcValidity a owl:Class ;
+    rdfs:label "SdlcValidity" ;
+    owl:unionOf ( <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#clean> <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#stale> <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#revalidating> <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#failed> ) ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#clean>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#failed>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#revalidating>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcValidity#stale> .
+
+sdlc:from_role a owl:DatatypeProperty .
+
+sdlc:role_id a owl:DatatypeProperty .
+
+sdlc:snapshot_sha a owl:DatatypeProperty .
+
+sdlc:to_role a owl:DatatypeProperty .
+
+sdlc:AuthorityClass a owl:Class ;
+    rdfs:label "AuthorityClass" ;
+    owl:unionOf ( <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#scoper> <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#specifier> <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#contractor> <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#implementer> <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#independent_verifier> <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#risk_approver> <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#operator> ) ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#contractor>,
+        <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#implementer>,
+        <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#independent_verifier>,
+        <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#operator>,
+        <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#risk_approver>,
+        <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#scoper>,
+        <https://w3id.org/polymath/sdlc-kernel#AuthorityClass#specifier> .
+
+sdlc:DefectClass a owl:Class ;
+    rdfs:label "DefectClass" ;
+    owl:unionOf ( <https://w3id.org/polymath/sdlc-kernel#DefectClass#SCOPE_EXCEEDED> <https://w3id.org/polymath/sdlc-kernel#DefectClass#RULE_AMBIGUITY> <https://w3id.org/polymath/sdlc-kernel#DefectClass#CONTRACT_FLAW> <https://w3id.org/polymath/sdlc-kernel#DefectClass#CODE_DEFECT> <https://w3id.org/polymath/sdlc-kernel#DefectClass#SECURITY_BLOCK> <https://w3id.org/polymath/sdlc-kernel#DefectClass#A11Y_REGRESSION> <https://w3id.org/polymath/sdlc-kernel#DefectClass#PERF_REGRESSION> ) ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/sdlc-kernel#DefectClass#A11Y_REGRESSION>,
+        <https://w3id.org/polymath/sdlc-kernel#DefectClass#CODE_DEFECT>,
+        <https://w3id.org/polymath/sdlc-kernel#DefectClass#CONTRACT_FLAW>,
+        <https://w3id.org/polymath/sdlc-kernel#DefectClass#PERF_REGRESSION>,
+        <https://w3id.org/polymath/sdlc-kernel#DefectClass#RULE_AMBIGUITY>,
+        <https://w3id.org/polymath/sdlc-kernel#DefectClass#SCOPE_EXCEEDED>,
+        <https://w3id.org/polymath/sdlc-kernel#DefectClass#SECURITY_BLOCK> .
+
+sdlc:SdlcArtifactKind a owl:Class ;
+    rdfs:label "SdlcArtifactKind" ;
+    owl:unionOf ( <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#intent_charter> <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#specification_rule> <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#architecture_contract> <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#implementation_code> <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#verification_evidence> <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#runtime_release> <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#operational_signal> ) ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#architecture_contract>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#implementation_code>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#intent_charter>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#operational_signal>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#runtime_release>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#specification_rule>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcArtifactKind#verification_evidence> .
+
+sdlc:SdlcPhase a owl:Class ;
+    rdfs:label "SdlcPhase" ;
+    owl:unionOf ( <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#proposed> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#scoped> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#specified> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#contracted> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#implemented> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#verified> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#released> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#observed> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#degraded> <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#superseded> ) ;
+    skos:inScheme <https://w3id.org/polymath/sdlc-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#contracted>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#degraded>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#implemented>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#observed>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#proposed>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#released>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#scoped>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#specified>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#superseded>,
+        <https://w3id.org/polymath/sdlc-kernel#SdlcPhase#verified> .
+
+sdlc:id a owl:DatatypeProperty .
+
+

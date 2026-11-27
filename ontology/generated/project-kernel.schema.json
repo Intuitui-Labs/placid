@@ -1,0 +1,441 @@
+{
+    "$defs": {
+        "ChangeRequest": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "cost_delta_usd": {
+                    "type": "number"
+                },
+                "cr_id": {
+                    "type": "string"
+                },
+                "decision_note": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "pack_id": {
+                    "type": "string"
+                },
+                "reason": {
+                    "type": "string"
+                },
+                "requested_by_role": {
+                    "type": "string"
+                },
+                "schedule_delta_ms": {
+                    "type": "integer"
+                },
+                "stale_impact_count": {
+                    "type": "integer"
+                },
+                "status": {
+                    "$ref": "#/$defs/ChangeRequestStatus"
+                },
+                "title": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "cr_id",
+                "pack_id",
+                "title",
+                "reason",
+                "requested_by_role",
+                "status",
+                "schedule_delta_ms",
+                "cost_delta_usd",
+                "stale_impact_count"
+            ],
+            "title": "ChangeRequest",
+            "type": "object"
+        },
+        "ChangeRequestStatus": {
+            "description": "",
+            "enum": [
+                "proposed",
+                "under_review",
+                "approved",
+                "rejected"
+            ],
+            "title": "ChangeRequestStatus",
+            "type": "string"
+        },
+        "ProjectBaseline": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "baseline_bac_usd": {
+                    "type": "number"
+                },
+                "baseline_duration_ms": {
+                    "type": "integer"
+                },
+                "baseline_id": {
+                    "type": "string"
+                },
+                "frozen_at_utc": {
+                    "type": "string"
+                },
+                "pack_id": {
+                    "type": "string"
+                },
+                "snapshot_hash": {
+                    "type": "string"
+                },
+                "work_item_ids": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "baseline_id",
+                "pack_id",
+                "frozen_at_utc",
+                "baseline_duration_ms",
+                "baseline_bac_usd",
+                "snapshot_hash"
+            ],
+            "title": "ProjectBaseline",
+            "type": "object"
+        },
+        "ProjectDomainDocument": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "baselines": {
+                    "items": {
+                        "$ref": "#/$defs/ProjectBaseline"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "change_requests": {
+                    "items": {
+                        "$ref": "#/$defs/ChangeRequest"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "envelope": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "generated_at": {
+                    "type": "string"
+                },
+                "raid_entries": {
+                    "items": {
+                        "$ref": "#/$defs/RaidEntry"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "schema_version": {
+                    "type": "string"
+                },
+                "work_packages": {
+                    "items": {
+                        "$ref": "#/$defs/WorkPackageMetrics"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "schema_version",
+                "generated_at"
+            ],
+            "title": "ProjectDomainDocument",
+            "type": "object"
+        },
+        "ProjectEnvelope": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "budget_at_completion_usd": {
+                    "type": "number"
+                },
+                "business_case_summary": {
+                    "type": "string"
+                },
+                "cost_tolerance_pct": {
+                    "type": "number"
+                },
+                "project_id": {
+                    "type": "string"
+                },
+                "schedule_tolerance_pct": {
+                    "type": "number"
+                },
+                "stage_gates": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "stakeholders": {
+                    "items": {
+                        "$ref": "#/$defs/StakeholderEntry"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "target_finish_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "target_roi_pct": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "project_id",
+                "title",
+                "business_case_summary",
+                "budget_at_completion_usd",
+                "schedule_tolerance_pct",
+                "cost_tolerance_pct"
+            ],
+            "title": "ProjectEnvelope",
+            "type": "object"
+        },
+        "RaciRole": {
+            "description": "",
+            "enum": [
+                "R",
+                "A",
+                "C",
+                "I"
+            ],
+            "title": "RaciRole",
+            "type": "string"
+        },
+        "RaidCategory": {
+            "description": "",
+            "enum": [
+                "risk",
+                "assumption",
+                "issue",
+                "dependency"
+            ],
+            "title": "RaidCategory",
+            "type": "string"
+        },
+        "RaidEntry": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "category": {
+                    "$ref": "#/$defs/RaidCategory"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "mitigation": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "owner_role": {
+                    "type": "string"
+                },
+                "severity": {
+                    "type": "string"
+                },
+                "source_ref": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "category",
+                "title",
+                "severity",
+                "owner_role",
+                "source_ref"
+            ],
+            "title": "RaidEntry",
+            "type": "object"
+        },
+        "StakeholderEntry": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "interest_level": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "power_level": {
+                    "type": "string"
+                },
+                "raci_default": {
+                    "$ref": "#/$defs/RaciRole"
+                },
+                "role_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "role_id",
+                "power_level",
+                "interest_level",
+                "raci_default"
+            ],
+            "title": "StakeholderEntry",
+            "type": "object"
+        },
+        "WorkPackageMetrics": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "actual_cost_usd": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "most_likely_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "optimistic_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "pessimistic_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "planned_cost_usd": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "type": "string"
+                },
+                "work_package_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "work_package_id",
+                "title"
+            ],
+            "title": "WorkPackageMetrics",
+            "type": "object"
+        }
+    },
+    "$id": "https://w3id.org/polymath/project-kernel",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "baselines": {
+            "items": {
+                "$ref": "#/$defs/ProjectBaseline"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "change_requests": {
+            "items": {
+                "$ref": "#/$defs/ChangeRequest"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "envelope": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "generated_at": {
+            "type": "string"
+        },
+        "raid_entries": {
+            "items": {
+                "$ref": "#/$defs/RaidEntry"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "schema_version": {
+            "type": "string"
+        },
+        "work_packages": {
+            "items": {
+                "$ref": "#/$defs/WorkPackageMetrics"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "required": [
+        "schema_version",
+        "generated_at"
+    ],
+    "title": "project_kernel",
+    "type": "object",
+    "version": null
+}
+

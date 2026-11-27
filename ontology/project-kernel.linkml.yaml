@@ -1,0 +1,194 @@
+id: https://w3id.org/polymath/project-kernel
+name: project_kernel
+title: Placid Project Management Ontology
+description: >-
+  Domain-independent Project Management ontology (PMBOK / PRINCE2 / EVM / PERT / RAID)
+  modeling bounded undertakings, stakeholders, RACI, work package estimates, baselines,
+  change requests, stage gates, and risk/assumption/issue/dependency registers.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  prj: https://w3id.org/polymath/project-kernel#
+  pmk: https://w3id.org/polymath/meta-kernel#
+default_prefix: prj
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  RaidCategory:
+    permissible_values:
+      risk:
+      assumption:
+      issue:
+      dependency:
+
+  ChangeRequestStatus:
+    permissible_values:
+      proposed:
+      under_review:
+      approved:
+      rejected:
+
+  RaciRole:
+    permissible_values:
+      R:
+      A:
+      C:
+      I:
+
+classes:
+  ProjectDomainDocument:
+    tree_root: true
+    attributes:
+      schema_version:
+        required: true
+      generated_at:
+        required: true
+      envelope:
+        range: ProjectEnvelope
+      work_packages:
+        range: WorkPackageMetrics
+        multivalued: true
+        inlined_as_list: true
+      baselines:
+        range: ProjectBaseline
+        multivalued: true
+        inlined_as_list: true
+      change_requests:
+        range: ChangeRequest
+        multivalued: true
+        inlined_as_list: true
+      raid_entries:
+        range: RaidEntry
+        multivalued: true
+        inlined_as_list: true
+
+  ProjectEnvelope:
+    attributes:
+      project_id:
+        identifier: true
+        required: true
+      title:
+        required: true
+      business_case_summary:
+        required: true
+      target_roi_pct:
+        range: float
+      budget_at_completion_usd:
+        range: float
+        required: true
+      schedule_tolerance_pct:
+        range: float
+        required: true
+      cost_tolerance_pct:
+        range: float
+        required: true
+      target_finish_ms:
+        range: integer
+      stage_gates:
+        multivalued: true
+      stakeholders:
+        range: StakeholderEntry
+        multivalued: true
+        inlined_as_list: true
+
+  StakeholderEntry:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      name:
+        required: true
+      role_id:
+        required: true
+      power_level:
+        required: true
+      interest_level:
+        required: true
+      raci_default:
+        range: RaciRole
+        required: true
+
+  WorkPackageMetrics:
+    attributes:
+      work_package_id:
+        identifier: true
+        required: true
+      title:
+        required: true
+      optimistic_ms:
+        range: integer
+      most_likely_ms:
+        range: integer
+      pessimistic_ms:
+        range: integer
+      planned_cost_usd:
+        range: float
+      actual_cost_usd:
+        range: float
+
+  ProjectBaseline:
+    attributes:
+      baseline_id:
+        identifier: true
+        required: true
+      pack_id:
+        required: true
+      frozen_at_utc:
+        required: true
+      baseline_duration_ms:
+        range: integer
+        required: true
+      baseline_bac_usd:
+        range: float
+        required: true
+      work_item_ids:
+        multivalued: true
+      snapshot_hash:
+        required: true
+
+  ChangeRequest:
+    attributes:
+      cr_id:
+        identifier: true
+        required: true
+      pack_id:
+        required: true
+      title:
+        required: true
+      reason:
+        required: true
+      requested_by_role:
+        required: true
+      status:
+        range: ChangeRequestStatus
+        required: true
+      schedule_delta_ms:
+        range: integer
+        required: true
+      cost_delta_usd:
+        range: float
+        required: true
+      stale_impact_count:
+        range: integer
+        required: true
+      decision_note:
+
+  RaidEntry:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      category:
+        range: RaidCategory
+        required: true
+      title:
+        required: true
+      severity:
+        required: true
+      owner_role:
+        required: true
+      source_ref:
+        required: true
+      mitigation:

@@ -1,0 +1,303 @@
+id: https://w3id.org/polymath/meta-kernel
+name: meta_kernel
+title: Placid Meta-Atlas Domain-Agnostic Kernel
+description: >-
+  Domain-agnostic LinkML meta-kernel uniting gUFO/BFO ontological primitives
+  (Holons, Relators, Stocks, Flows), Knowledge Atoms (D/P/C/N) with Rulings (R-/T-),
+  Work Breakdown Structure & Critical Path (WorkItem), Typed Impact Edges,
+  Staleness Tracking, and PROV-O Provenance.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  pmk: https://w3id.org/polymath/meta-kernel#
+  prov: http://www.w3.org/ns/prov#
+  skos: http://www.w3.org/2004/02/skos/core#
+default_prefix: pmk
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  AtomKind:
+    permissible_values:
+      D:
+        description: Definition atom (classes, kinds, primitives)
+      P:
+        description: Proposition atom (rules, invariants, dynamics laws)
+      C:
+        description: Corollary atom (entailed from D and P atoms)
+      N:
+        description: Note atom (explanatory annotation, not reasoned over)
+
+  RulingStatus:
+    permissible_values:
+      R:
+        description: Canonical ruling (binding)
+      T:
+        description: Tentative ruling (defeasible default)
+
+  ImpactEdgeType:
+    permissible_values:
+      DEFINES:
+        description: Conceptual definition dependency
+      CONSTRAINS:
+        description: Rule, SHACL, CUE, or Alloy constraint governing target
+      DERIVES:
+        description: Logical derivation (D/P -> C atom)
+      DEPENDS_ON:
+        description: WBS / Critical Path predecessor dependency
+      PART_OF:
+        description: Structural / holonic containment
+      COARSE_GRAINS_TO:
+        description: Micro-rung state maps onto macro-rung unit
+      GOVERNS:
+        description: Policy or ruling governs operational node or rule
+      SIMULATES:
+        description: Layer 8 stock-flow or statechart simulates node/system
+      VERIFIED_BY:
+        description: Verification receipt or test evidence attached to target
+
+  PropagationPolicy:
+    permissible_values:
+      invalidate:
+        description: Mark target stale and require re-verification
+      recompute:
+        description: Immediately recompute target (e.g. CPM schedule, rollup)
+      warn:
+        description: Emit impact warning without blocking
+
+  StalenessState:
+    permissible_values:
+      clean:
+      stale:
+      revalidating:
+      failed:
+
+  ImpactSeverity:
+    permissible_values:
+      breaking:
+      stale:
+      warning:
+
+  WorkStatus:
+    permissible_values:
+      pending:
+      running:
+      blocked:
+      completed:
+      failed:
+
+classes:
+  AtlasDocument:
+    tree_root: true
+    attributes:
+      schema_version:
+        required: true
+      generated_at:
+        required: true
+      pack_id:
+        required: true
+      holons:
+        range: Holon
+        multivalued: true
+        inlined_as_list: true
+      relators:
+        range: Relator
+        multivalued: true
+        inlined_as_list: true
+      stocks:
+        range: Stock
+        multivalued: true
+        inlined_as_list: true
+      flows:
+        range: Flow
+        multivalued: true
+        inlined_as_list: true
+      atoms:
+        range: KnowledgeAtom
+        multivalued: true
+        inlined_as_list: true
+      rulings:
+        range: Ruling
+        multivalued: true
+        inlined_as_list: true
+      work_items:
+        range: WorkItem
+        multivalued: true
+        inlined_as_list: true
+      impact_edges:
+        range: ImpactEdge
+        multivalued: true
+        inlined_as_list: true
+
+  Holon:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      label:
+        required: true
+      rung_id:
+        required: true
+      parent_id:
+        description: Optional enclosing parent holon ID
+      description:
+      skos_match:
+        description: Optional SKOS alignment URI
+
+  Relator:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      label:
+        required: true
+      relator_kind:
+        required: true
+      participant_ids:
+        multivalued: true
+        required: true
+      polarity:
+        description: Optional directional or informational polarity
+      state:
+
+  Stock:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      label:
+        required: true
+      bearer_id:
+        required: true
+      unit:
+        required: true
+      initial_value:
+        range: float
+
+  Flow:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      label:
+        required: true
+      from_stock_id:
+      to_stock_id:
+      rate_formula:
+        required: true
+
+  KnowledgeAtom:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      atom_kind:
+        range: AtomKind
+        required: true
+      statement:
+        required: true
+      formal_expr:
+      derived_from:
+        multivalued: true
+      ruling_status:
+        range: RulingStatus
+        required: true
+
+  Ruling:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      title:
+        required: true
+      status:
+        range: RulingStatus
+        required: true
+      proposer:
+        required: true
+      issued_at:
+        required: true
+      defeats_ruling_id:
+
+  WorkItem:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      title:
+        required: true
+      parent_id:
+      status:
+        range: WorkStatus
+        required: true
+      assigned_role:
+      duration_ms:
+        range: integer
+      early_start_ms:
+        range: integer
+      early_finish_ms:
+        range: integer
+      late_start_ms:
+        range: integer
+      late_finish_ms:
+        range: integer
+      total_float_ms:
+        range: integer
+      is_critical:
+        range: boolean
+      dependencies:
+        multivalued: true
+
+  ImpactEdge:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      source_id:
+        required: true
+      target_id:
+        required: true
+      edge_type:
+        range: ImpactEdgeType
+        required: true
+      propagation_policy:
+        range: PropagationPolicy
+        required: true
+      weight:
+        range: float
+      rationale:
+
+  StalenessRecord:
+    attributes:
+      target_id:
+        identifier: true
+        required: true
+      cause_change_id:
+        required: true
+      cause_node_id:
+        required: true
+      severity:
+        range: ImpactSeverity
+        required: true
+      status:
+        range: StalenessState
+        required: true
+      reason:
+        required: true
+      updated_at_utc:
+        required: true
+
+  ProvenanceRecord:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      actor:
+        required: true
+      source_uri:
+        required: true
+      digest_sha256:
+        required: true
+      timestamp_utc:
+        required: true

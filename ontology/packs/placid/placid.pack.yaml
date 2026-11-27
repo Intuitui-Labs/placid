@@ -1,0 +1,203 @@
+pack_id: placid
+pack_kind: codebase
+version: "1.1.0"
+title: "Placid Self-Hosting Codebase & Governance Ontology"
+description: >-
+  Ingests Placid's real extracted repository graph (.tmp/graph-output/graph-full.json)
+  into Meta-Atlas Holons (repository -> package -> module -> file) and real cross-file
+  symbol reference ImpactEdges, united with formal invariants and release WBS/CPM.
+
+rungs:
+  - id: repository
+    label: "Repository Root"
+    rank: 0
+  - id: package
+    label: "Workspace Package / Service"
+    rank: 1
+  - id: directory
+    label: "Module / Directory"
+    rank: 2
+  - id: file
+    label: "Source File"
+    rank: 3
+  - id: symbol
+    label: "Symbol / Contract"
+    rank: 4
+
+lane_lenses:
+  - id: system
+    label: "System Layers (Viewer -> API -> Domain -> Storage)"
+    lanes:
+      - id: sys:viewer
+        label: "Layer 1 · Viewer & Perspectives UI"
+        rank: 0
+        match_prefixes: ["src/viewer", "src/perspectives"]
+      - id: sys:api
+        label: "Layer 2 · Bun Spine & Vite Gateway"
+        rank: 1
+        match_prefixes: ["src/server-bun", "server"]
+      - id: sys:pipeline
+        label: "Layer 3 · Ontology, CPM & Impact Kernel"
+        rank: 2
+        match_prefixes: ["src/pipeline"]
+      - id: sys:workers
+        label: "Layer 4 · Python Verifier Worker & Schemas"
+        rank: 3
+        match_prefixes: ["services/engine-py", "ontology"]
+
+holons:
+  - id: repo_placid
+    label: "Placid Meta-Atlas Monorepo"
+    rung_id: repository
+  - id: pkg_pipeline
+    label: "src/pipeline (Ontology, CPM & Impact)"
+    rung_id: package
+    parent_id: repo_placid
+  - id: pkg_bun_spine
+    label: "src/server-bun (Bun SQLite + Oxigraph + SSE)"
+    rung_id: package
+    parent_id: repo_placid
+  - id: pkg_engine_py
+    label: "services/engine-py (LinkML + pySHACL + PySD Worker)"
+    rung_id: package
+    parent_id: repo_placid
+  - id: pkg_viewer
+    label: "src/viewer & src/perspectives"
+    rung_id: package
+    parent_id: repo_placid
+
+relators:
+  - id: rel_station_handoff
+    label: "Multi-Perspective Station Governance"
+    relator_kind: StationGovernance
+    participant_ids: ["pkg_bun_spine", "pkg_pipeline", "pkg_viewer"]
+    polarity: "schema->runtime->ui"
+    state: "active"
+
+stocks:
+  - id: stk_stale_artifacts
+    label: "Stale / Unverified Artifacts"
+    bearer_id: repo_placid
+    unit: "artifacts"
+    initial_value: 0
+
+flows:
+  - id: flw_reverification_rate
+    label: "Verification Clearance Flow"
+    from_stock_id: stk_stale_artifacts
+    to_stock_id: null
+    rate_formula: "MIN(Verifier_Capacity, Stale_Artifacts)"
+
+atoms:
+  - id: atom_d_canonical_node
+    atom_kind: D
+    statement: "Every canonical node owns role-scoped facets with independent FNV-1a ETags."
+    ruling_status: R
+  - id: atom_p_rbac_etag
+    atom_kind: P
+    statement: "Mutating a facet requires matching actor_role == facet and current ETag."
+    derived_from: ["atom_d_canonical_node"]
+    ruling_status: R
+  - id: atom_p_change_propagates
+    atom_kind: P
+    statement: "Any node or rule mutation marks downstream ImpactEdge targets stale and emits an SSE event."
+    derived_from: ["atom_d_canonical_node"]
+    ruling_status: R
+  - id: atom_c_no_silent_drift
+    atom_kind: C
+    statement: "No UI perspective or verification receipt may appear clean while an upstream dependency is stale."
+    derived_from: ["atom_p_rbac_etag", "atom_p_change_propagates"]
+    ruling_status: R
+
+rulings:
+  - id: rul_placid_m11
+    title: "Single Canonical LinkML Source & Reactive Staleness Invariant"
+    status: R
+    proposer: "Neev"
+    issued_at: "2026-11-27T00:00:00Z"
+
+work_items:
+  - id: wbs_placid_release
+    title: "Placid Self-Verification Pipeline"
+    parent_id: null
+    status: running
+    assigned_role: projm
+    duration_ms: 0
+    dependencies: []
+  - id: wbs_compile_linkml
+    title: "1. Compile LinkML Meta-Kernel & Packs"
+    parent_id: wbs_placid_release
+    status: running
+    assigned_role: architect
+    duration_ms: 4000
+    dependencies: []
+  - id: wbs_rust_tests
+    title: "2. Run Rust Deterministic Kernel Tests"
+    parent_id: wbs_placid_release
+    status: pending
+    assigned_role: runtime
+    duration_ms: 5000
+    dependencies: ["wbs_compile_linkml"]
+  - id: wbs_bun_spine_tests
+    title: "3. Verify Bun Spine, CPM & Propagation"
+    parent_id: wbs_placid_release
+    status: pending
+    assigned_role: runtime
+    duration_ms: 6000
+    dependencies: ["wbs_compile_linkml"]
+  - id: wbs_ui_build
+    title: "4. Typecheck & Bundle Viewer + Perspectives"
+    parent_id: wbs_placid_release
+    status: pending
+    assigned_role: ux
+    duration_ms: 8000
+    dependencies: ["wbs_rust_tests", "wbs_bun_spine_tests"]
+
+impact_edges:
+  - id: imp_linkml_to_ts
+    source_id: atom_d_canonical_node
+    target_id: pkg_pipeline
+    edge_type: DEFINES
+    propagation_policy: invalidate
+    weight: 1.0
+  - id: imp_pipeline_to_viewer
+    source_id: pkg_pipeline
+    target_id: pkg_viewer
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+  - id: imp_bun_to_viewer
+    source_id: pkg_bun_spine
+    target_id: pkg_viewer
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+  - id: imp_wbs_compile_rust
+    source_id: wbs_compile_linkml
+    target_id: wbs_rust_tests
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+  - id: imp_wbs_compile_bun
+    source_id: wbs_compile_linkml
+    target_id: wbs_bun_spine_tests
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+  - id: imp_wbs_rust_ui
+    source_id: wbs_rust_tests
+    target_id: wbs_ui_build
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+  - id: imp_wbs_bun_ui
+    source_id: wbs_bun_spine_tests
+    target_id: wbs_ui_build
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+
+verifiers:
+  cue: "ontology/packs/placid/rules.cue"
+  alloy: "ontology/packs/placid/invariants.als"
+  shacl: "ontology/meta-constraints.shacl.ttl"

@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>code_graph_ontology</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC40lEQVRYhe2UT0hUQRzHp6Iss1B3VZKIDbbdfW9mnoi4f3zzjkJQeOgS0SEIb1EWBGGlLLu460zQPQM1unUIIjA6rfpm6ZAhHjoIRVQUFUlEbG+euTsdXG1d3VL3bVD4g+9h+L35fT/8fvN7ADgY9aHY5fpIvK82HO9ysu66wxWOzbkjcekKx0a2ALYA/n2AGi3a6ArFezcidziecQygNhhrcUficjP6PwBqtGijKxy/thnVBePHywYoDsFhl53GV8SEcsTx4usCMLUewTVpc23BNvEzm6Neyf1+KcG2vwqwUjgrOJq2JmHftwmkVBRGTvncFodnbI7vChO/FRznCmHsNM7aHM9Yk7Df5iqsLMw9sMNOK2g+jS4IEz0UJv4iuJZb2RltWnB4UZqH6ioGAgAAGe5vtiZhtzDx7OoRadLmeM7m6IRjhnLMW2Vx1bA5GhAmnhIcz6/xNj4Ujsky8UspwfayjDPjsF2Y6L7N8Vzx/BfP+KPg6LbgSqd8DnfJW2CnbaLhfH5ephpqygJYvQU4Z3P82TLRsDDhUTnmrSq+Y3N0Mg+Xldy/zwEAnLMWZ3pHpNExmfLs/t0dOdVcbT0JeKxUwFP2VljjqiE47Jp53LTXNxhsUZjerTByXWX6VZWRs/4bIQ2ACv+UAomgDzLCISNZxAxZKMhIDjLy1JfsaK+I+eGBUBNk5E2x8RogX/PdcDZUqieWTSh5D6nOVKqfhoycUmlHFFIyu5RXqf7AcQDISCpv/tqbMBqK883RtmpISRoxQyJKPgGn3wNk5NEigDFa6hslqV/Kj+FdBQD0bshIDlKSLlVcoWQo36UhR80BAMB73lulMn0EMpJTqD6qJiOt3mho/8GbkT2BZNgDB/V+RI0fkOrT3kRIVQbaDizJm2hdNbINBxwk5xAj3yEjuV9rZ1iIkgxixkLBA83mz8uCjLwoGwAx0vOnFSy5mtR4VTaAQvVORMnwZgSpzkrV/QmdE2tKe46+MQAAAABJRU5ErkJggg==">
+    <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVQ4jbWPzStEURjG3yQLirlGKUnKFO45Z+SjmXvnnmthQcpCoVhYmD/AwmJiI3OvZuZc2U3UlKU0/gAslMw9JgvhHxAr2fko7r0jHSsl+TgbTz2Lt5731/MASEiJW9ONml2QyX6rsGalmnT74v8BDf12hxJfpV8d1uwNKUBYszabdFv84L8B9X0rESVmmUup2fme0cVhJWaZHw4NWL1Sew
+EAfDe6H3Dy6Ll456WEJsRZS630MwCAOI20ei5OBpxse5zcBZw8eS4uPpfIuDiCainIg9umBCU0GZzgLZ9Hn31OgoATL+CkLDGB5H1OKj4nFd/FBxUXJ0UZNb4edw/6nLyJXaj5FeCVyPLNIVmYK8TG1IwWb16L1gEACAFV90ftoT8bdOX0EeyY99gxBXZMgRz6qGb1KantAACI0UvE6F5XJqEjpsdURouI0Vt5gGOUkUNnPu7ObGIIMfNaGqDmjDRi9FZldF1lRgYzeqUyeoiY4ag5Iy3RgOYRM8+/M2bG8efsO4hGrpmJseyMAAAAAElFTkSuQmCC">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    
+    <style>
+        #pylode {
+            position: fixed;
+            top: 130px;
+            left: -60px;
+            font-size: small;
+            transform: rotate(-90deg);
+            color: grey;
+        }
+        #pylode a {
+            font-size: 2em;
+            font-weight: bold;
+            text-decoration: none;
+            color: #005A9C;
+        }
+        #pylode a:hover {
+            color: #333;
+        }
+
+        .cardinality {
+            font-style: italic;
+            color: #aa00aa;
+        }
+
+        dt {
+            font-weight: bold;
+            padding: 5px 0 5px 0;
+        }
+
+        ul.hlist {
+            list-style-type: none;
+            border: 1px solid navy;
+            padding:5px;
+            background-color: #F4FFFF;
+        }
+
+        ul.hierarchy {
+            border: 1px solid navy;
+            padding: 5px 25px 5px 25px;
+            background-color: #F4FFFF;
+        }
+
+
+        ul.hlist li {
+            display: inline;
+            margin-right: 10px;
+        }
+
+        .entity {
+            border: 1px solid navy;
+            margin:5px 0 5px 0;
+            padding: 5px;
+        }
+
+        .entity th {
+            width: 150px;
+            vertical-align: top;
+        }
+
+        .entity th,
+        .entity td {
+            padding-bottom: 20px;
+        }
+
+        .entity table th {
+            text-align: left;
+        }
+
+        section#overview img {
+            max-width: 1000px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            text-align: left
+        }
+        h1, h2, h3 {
+            color: #005A9C; background: white
+        }
+        h1 {
+            font: 170% sans-serif;
+            line-height: 110%;
+        }
+        h2 {
+            font: 140% sans-serif;
+            margin-top:40px;
+        }
+        h3 {
+            font: 120% sans-serif;
+            margin-top: 3px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid navy;
+        }
+        h4 { font: bold 100% sans-serif }
+        h5 { font: italic 100% sans-serif }
+        h6 { font: small-caps 100% sans-serif }
+
+
+        body {
+            padding: 2em 70px 2em 70px;
+            margin: 0;
+            font-family: sans-serif;
+            color: black;
+            background: white;
+            background-position: top left;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            text-align: justify;
+        }
+
+        section {
+            max-width: 1500px;
+        }
+
+        .figure {
+            margin-bottom: 20px;
+        }
+
+        :link { color: #00C; background: transparent }
+        :visited { color: #609; background: transparent }
+        a:active { color: #C00; background: transparent }
+
+        .sup-c,
+        .sup-op,
+        .sup-fp,
+        .sup-dp,
+        .sup-ap,
+        .sup-p,
+        .sup-ni,
+        .sup-con,
+        .sup-col {
+            cursor:help;
+            margin-left: 3px;
+        }
+
+        .sup-c {
+            color:orange;
+        }
+
+        .sup-op {
+            color:navy;
+        }
+
+        .sup-fp {
+            color:lightskyblue;
+        }
+
+        .sup-dp {
+            color:green;
+        }
+
+        .sup-ap {
+            color:darkred;
+        }
+
+        .sup-p {
+            color:black;
+        }
+
+        .sup-ni {
+            color:brown;
+        }
+
+        .sup-con {
+            color:orange;
+        }
+
+        .sup-col {
+            color:darkred;
+        }
+
+        code {
+            font-size: large;
+            color: darkred;
+        }
+
+        /* less prominent links for properties */
+        .proplink {
+            color: #336;
+            text-decoration: none;
+        }
+    </style>
+    
+    <script type="application/ld+json">
+      [
+  {
+    "@id": "https://w3id.org/polymath/code-graph-ontology.owl.ttl",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/description": [
+      {
+        "@value": "<p>Canonical LinkML ontology uniting Repository Analysis (files, imports, symbols, calls, data-flow, DB tables) with Engineering &amp; Workflow Governance (projects, tasks, requirements, agents, verification results, approvals, and decisions).</p>"
+      }
+    ],
+    "https://schema.org/name": [
+      {
+        "@value": "code_graph_ontology"
+      }
+    ]
+  }
+]
+    </script>
+</head>
+<body>
+  <div id="pylode">made by <a href="http://github.com/rdflib/pyLODE">
+    <span style="color:#329545;">p</span><span style="color:#f9cb33;">y</span>LODE</a>
+    <span style="font-size:smaller;">2.13.2</span>
+  </div>
+  <h1>code_graph_ontology</h1>
+<section id="metadata">
+    <h2 style="display:none;">Metadata</h2>
+    <dl>
+        <dt>URI</dt>
+        <dd><code>https://w3id.org/polymath/code-graph-ontology.owl.ttl</code></dd>
+        <dt>Ontology RDF</dt>
+        <dd><a href="code-graph.owl.ttl">RDF (turtle)</a></dd>
+    </dl>
+    <h2>Description</h2>
+    <div id="description">
+        <p>Canonical LinkML ontology uniting Repository Analysis (files, imports, symbols, calls, data-flow, DB tables) with Engineering &amp; Workflow Governance (projects, tasks, requirements, agents, verification results, approvals, and decisions).</p>
+    </div>
+</section>
+<section id="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#objectproperties">Object Properties</a></li>
+        <li><a href="#datatypeproperties">Datatype Properties</a></li>
+        <li><a href="#namespaces">Namespaces</a></li>
+        <li><a href="#legend">Legend</a></li>
+    </ol>
+</section>
+<section id="overview">
+    <h2>Overview</h2>
+    <div class="figure">
+        <div style="width:500px; height:50px; background-color: lightgrey; border:solid 2px grey; padding:10px;margin-bottom:5px; text-align:center;">Pictures say 1,000 words</div>
+        <div class="caption"><strong>Figure 1:</strong> Ontology overview</div>
+    </div>
+</section>
+  <section id="classes">
+    <h2>Classes <span style="float:right; font-size:smaller;"><a href="">&uparrow;</a></span></h2>
+    <ul class="hlist">
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#Agent">cgo:Agent</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#Approval">cgo:Approval</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#CodeGraphDocument">cgo:CodeGraphDocument</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome">cgo:DecisionOutcome</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#approved">https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#approved</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#needs_changes">https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#needs_changes</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#rejected">https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#rejected</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence">cgo:EdgeConfidence</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified">https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact">https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred">https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphEdge">cgo:GraphEdge</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer">cgo:GraphLayer</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow">https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow">https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#import">https://w3id.org/polymath/code-graph-ontology#GraphLayer#import</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic">https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol">https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#GraphNode">cgo:GraphNode</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table">https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#directory">https://w3id.org/polymath/code-graph-ontology#NodeKind#directory</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint">https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#file">https://w3id.org/polymath/code-graph-ontology#NodeKind#file</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#package">https://w3id.org/polymath/code-graph-ontology#NodeKind#package</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#repository">https://w3id.org/polymath/code-graph-ontology#NodeKind#repository</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol">https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#Project">cgo:Project</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO">https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS">https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS">https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES">https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO">https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS">https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT">https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE">https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES">https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE">https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#Requirement">cgo:Requirement</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#SoftwareTask">cgo:SoftwareTask</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus">cgo:TaskStatus</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#blocked">https://w3id.org/polymath/code-graph-ontology#TaskStatus#blocked</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#completed">https://w3id.org/polymath/code-graph-ontology#TaskStatus#completed</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#failed">https://w3id.org/polymath/code-graph-ontology#TaskStatus#failed</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#pending">https://w3id.org/polymath/code-graph-ontology#TaskStatus#pending</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#running">https://w3id.org/polymath/code-graph-ontology#TaskStatus#running</a></li>
+      <li><a href="https://w3id.org/polymath/code-graph-ontology#VerificationResult">cgo:VerificationResult</a></li>
+    </ul>
+    <div class="entity class" id="Agent">
+        <h3>
+          Agent<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#Agent" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#Agent</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#capabilities">cgo:capabilities</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#capabilities">cgo:capabilities</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#name">cgo:name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#name">cgo:name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#name">cgo:name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="AnalyzerSource">
+        <h3>
+          AnalyzerSource<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#AnalyzerSource" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#AnalyzerSource</code></td>
+            </tr>
+            <tr>
+                <th>Sub-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip">https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="codeql">
+        <h3>
+          codeql<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#codeql" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#codeql</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Queryable code database via CodeQL</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="dependency-cruiser">
+        <h3>
+          dependency-cruiser<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#dependency-cruiser" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#dependency-cruiser</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Static module dependency graph via dependency-cruiser</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="joern">
+        <h3>
+          joern<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#joern" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#joern</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Code Property Graph via Joern</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="nvidia-auto-ontology">
+        <h3>
+          nvidia-auto-ontology<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#nvidia-auto-ontology" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#nvidia-auto-ontology</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Certified enterprise/database semantics via NVIDIA Auto Ontology</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="scip">
+        <h3>
+          scip<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#scip" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#scip</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Compiler-accurate symbol index via SCIP</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="tree-sitter">
+        <h3>
+          tree-sitter<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#tree-sitter" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#AnalyzerSource#tree-sitter</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Incremental AST parsing via Tree-sitter</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="Approval">
+        <h3>
+          Approval<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#Approval" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#Approval</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#approver">cgo:approver</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#Agent">cgo:Agent</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#subject">cgo:subject</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#SoftwareTask">cgo:SoftwareTask</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#subject">cgo:subject</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#decision">cgo:decision</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome">cgo:DecisionOutcome</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#approver">cgo:approver</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#approver">cgo:approver</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#decision">cgo:decision</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#subject">cgo:subject</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#decision">cgo:decision</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="CodeGraphDocument">
+        <h3>
+          CodeGraphDocument<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#CodeGraphDocument" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#CodeGraphDocument</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#generated_at">cgo:generated_at</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#edges">cgo:edges</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#GraphEdge">cgo:GraphEdge</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#target_id">cgo:target_id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#schema_version">cgo:schema_version</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#nodes">cgo:nodes</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#schema_version">cgo:schema_version</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#target_id">cgo:target_id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#target_id">cgo:target_id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#schema_version">cgo:schema_version</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#generated_at">cgo:generated_at</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#generated_at">cgo:generated_at</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#tasks">cgo:tasks</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#analyzers_used">cgo:analyzers_used</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#edges">cgo:edges</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#tasks">cgo:tasks</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#SoftwareTask">cgo:SoftwareTask</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#analyzers_used">cgo:analyzers_used</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#nodes">cgo:nodes</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#GraphNode">cgo:GraphNode</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="DecisionOutcome">
+        <h3>
+          DecisionOutcome<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#DecisionOutcome" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#DecisionOutcome</code></td>
+            </tr>
+            <tr>
+                <th>Sub-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#rejected">https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#rejected</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#needs_changes">https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#needs_changes</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#approved">https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#approved</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="approved">
+        <h3>
+          approved<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#approved" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#approved</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome">cgo:DecisionOutcome</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="needs_changes">
+        <h3>
+          needs_changes<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#needs_changes" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#needs_changes</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome">cgo:DecisionOutcome</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="rejected">
+        <h3>
+          rejected<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#rejected" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#DecisionOutcome#rejected</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#DecisionOutcome">cgo:DecisionOutcome</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="EdgeConfidence">
+        <h3>
+          EdgeConfidence<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#EdgeConfidence" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#EdgeConfidence</code></td>
+            </tr>
+            <tr>
+                <th>Sub-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact">https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred">https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified">https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="certified">
+        <h3>
+          certified<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#certified" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#certified</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Human-validated semantic link (e.g. NVIDIA Auto Ontology)</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence">cgo:EdgeConfidence</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="exact">
+        <h3>
+          exact<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#exact" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#exact</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Deterministic compiler/module-resolution fact</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence">cgo:EdgeConfidence</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="static-inferred">
+        <h3>
+          static-inferred<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#static-inferred" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#EdgeConfidence#static-inferred</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Static heuristic or control/data-flow approximation</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence">cgo:EdgeConfidence</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="GraphEdge">
+        <h3>
+          GraphEdge<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#GraphEdge" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphEdge</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#layer">cgo:layer</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#confidence">cgo:confidence</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#confidence">cgo:confidence</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#to">cgo:to</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#relation">cgo:relation</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#relation">cgo:relation</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#circular">cgo:circular</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#rule_violation">cgo:rule_violation</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#source">cgo:source</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#rule_violation">cgo:rule_violation</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#source">cgo:source</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#to">cgo:to</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#from">cgo:from</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#layer">cgo:layer</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#confidence">cgo:confidence</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#EdgeConfidence">cgo:EdgeConfidence</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#relation">cgo:relation</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#to">cgo:to</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#circular">cgo:circular</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#from">cgo:from</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#layer">cgo:layer</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer">cgo:GraphLayer</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#circular">cgo:circular</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#boolean">xsd:boolean</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#source">cgo:source</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#from">cgo:from</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#rule_violation">cgo:rule_violation</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="GraphLayer">
+        <h3>
+          GraphLayer<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#GraphLayer" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphLayer</code></td>
+            </tr>
+            <tr>
+                <th>Sub-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic">https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow">https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol">https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#import">https://w3id.org/polymath/code-graph-ontology#GraphLayer#import</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow">https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="controlflow">
+        <h3>
+          controlflow<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#controlflow" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphLayer#controlflow</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Layer 4 — Conditional execution paths</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer">cgo:GraphLayer</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="dataflow">
+        <h3>
+          dataflow<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#dataflow" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphLayer#dataflow</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Layer 3 — Value/data propagation paths</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer">cgo:GraphLayer</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="import">
+        <h3>
+          import<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#import" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphLayer#import</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Layer 1 — File and module import dependencies</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer">cgo:GraphLayer</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="semantic">
+        <h3>
+          semantic<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#semantic" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphLayer#semantic</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Domain/DB semantic bindings (e.g. NVIDIA Auto Ontology)</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer">cgo:GraphLayer</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="symbol">
+        <h3>
+          symbol<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#symbol" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphLayer#symbol</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Layer 2 — Symbol definitions, references, and call relationships</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#GraphLayer">cgo:GraphLayer</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="GraphNode">
+        <h3>
+          GraphNode<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#GraphNode" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#GraphNode</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#kind">cgo:kind</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#line">cgo:line</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#kind">cgo:kind</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#label">cgo:label</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#package_name">cgo:package_name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#line">cgo:line</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#package_name">cgo:package_name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#source">cgo:source</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#kind">cgo:kind</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#label">cgo:label</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#semantic_uri">cgo:semantic_uri</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#path">cgo:path</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#label">cgo:label</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#parent_id">cgo:parent_id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#path">cgo:path</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#path">cgo:path</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#package_name">cgo:package_name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#parent_id">cgo:parent_id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#semantic_uri">cgo:semantic_uri</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#semantic_uri">cgo:semantic_uri</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#line">cgo:line</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#integer">xsd:integer</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#source">cgo:source</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#source">cgo:source</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#AnalyzerSource">cgo:AnalyzerSource</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#parent_id">cgo:parent_id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="NodeKind">
+        <h3>
+          NodeKind<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#NodeKind" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind</code></td>
+            </tr>
+            <tr>
+                <th>Sub-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#file">https://w3id.org/polymath/code-graph-ontology#NodeKind#file</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#directory">https://w3id.org/polymath/code-graph-ontology#NodeKind#directory</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#package">https://w3id.org/polymath/code-graph-ontology#NodeKind#package</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table">https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol">https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint">https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind#repository">https://w3id.org/polymath/code-graph-ontology#NodeKind#repository</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="database_table">
+        <h3>
+          database_table<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#database_table" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind#database_table</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Database table or certified domain entity (e.g. from NVIDIA Auto Ontology)</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="directory">
+        <h3>
+          directory<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#directory" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind#directory</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Folder or module group</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="endpoint">
+        <h3>
+          endpoint<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#endpoint" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind#endpoint</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>API procedure or route</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="file">
+        <h3>
+          file<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#file" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind#file</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Source file</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="package">
+        <h3>
+          package<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#package" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind#package</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Workspace package or app boundary</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="repository">
+        <h3>
+          repository<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#repository" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind#repository</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Root monorepo or repository</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="symbol1">
+        <h3>
+          symbol<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#symbol1" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#NodeKind#symbol</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Function, class, interface, hook, component, or variable</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#NodeKind">cgo:NodeKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="Project">
+        <h3>
+          Project<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#Project" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#Project</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#name">cgo:name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#name">cgo:name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#name">cgo:name</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="RelationKind">
+        <h3>
+          RelationKind<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#RelationKind" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind</code></td>
+            </tr>
+            <tr>
+                <th>Sub-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE">https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS">https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE">https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT">https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS">https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES">https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES">https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO">https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO">https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS">https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="BRANCHES_TO">
+        <h3>
+          BRANCHES_TO<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#BRANCHES_TO" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#BRANCHES_TO</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Control-flow branch</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="CALLS">
+        <h3>
+          CALLS<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#CALLS" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#CALLS</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Function/method invocation</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="CONTAINS">
+        <h3>
+          CONTAINS<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#CONTAINS" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#CONTAINS</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Structural containment (package -&gt; file -&gt; symbol)</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="DEFINES">
+        <h3>
+          DEFINES<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#DEFINES" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#DEFINES</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>File defines a symbol</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="FLOWS_DATA_TO">
+        <h3>
+          FLOWS_DATA_TO<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#FLOWS_DATA_TO" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#FLOWS_DATA_TO</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Data-flow propagation</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="IMPORTS">
+        <h3>
+          IMPORTS<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#IMPORTS" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#IMPORTS</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>File-to-file or module import dependency</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="MAPS_TO_CONCEPT">
+        <h3>
+          MAPS_TO_CONCEPT<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#MAPS_TO_CONCEPT" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#MAPS_TO_CONCEPT</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Maps code entity to certified domain concept</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="READS_TABLE">
+        <h3>
+          READS_TABLE<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#READS_TABLE" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#READS_TABLE</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Reads from a database table / domain entity</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="REFERENCES">
+        <h3>
+          REFERENCES<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#REFERENCES" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#REFERENCES</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>File or symbol references another symbol</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="WRITES_TABLE">
+        <h3>
+          WRITES_TABLE<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#WRITES_TABLE" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#RelationKind#WRITES_TABLE</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Mutates a database table / domain entity</p>
+                </td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#RelationKind">cgo:RelationKind</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="Requirement">
+        <h3>
+          Requirement<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#Requirement" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#Requirement</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#description">cgo:description</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#affected_nodes">cgo:affected_nodes</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#description">cgo:description</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#affected_nodes">cgo:affected_nodes</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#GraphNode">cgo:GraphNode</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#description">cgo:description</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="SoftwareTask">
+        <h3>
+          SoftwareTask<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#SoftwareTask" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#SoftwareTask</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#title">cgo:title</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#requirement">cgo:requirement</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#Requirement">cgo:Requirement</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#touched_nodes">cgo:touched_nodes</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#GraphNode">cgo:GraphNode</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#touched_nodes">cgo:touched_nodes</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#title">cgo:title</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#status">cgo:status</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus">cgo:TaskStatus</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#status">cgo:status</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#assigned_agent">cgo:assigned_agent</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#Agent">cgo:Agent</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#assigned_agent">cgo:assigned_agent</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#status">cgo:status</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#assigned_agent">cgo:assigned_agent</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#title">cgo:title</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#requirement">cgo:requirement</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#requirement">cgo:requirement</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 0<br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="TaskStatus">
+        <h3>
+          TaskStatus<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#TaskStatus" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#TaskStatus</code></td>
+            </tr>
+            <tr>
+                <th>Sub-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#pending">https://w3id.org/polymath/code-graph-ontology#TaskStatus#pending</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#blocked">https://w3id.org/polymath/code-graph-ontology#TaskStatus#blocked</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#completed">https://w3id.org/polymath/code-graph-ontology#TaskStatus#completed</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#failed">https://w3id.org/polymath/code-graph-ontology#TaskStatus#failed</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus#running">https://w3id.org/polymath/code-graph-ontology#TaskStatus#running</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="blocked">
+        <h3>
+          blocked<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#blocked" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#TaskStatus#blocked</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus">cgo:TaskStatus</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="completed">
+        <h3>
+          completed<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#completed" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#TaskStatus#completed</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus">cgo:TaskStatus</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="failed">
+        <h3>
+          failed<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#failed" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#TaskStatus#failed</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus">cgo:TaskStatus</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="pending">
+        <h3>
+          pending<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#pending" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#TaskStatus#pending</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus">cgo:TaskStatus</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="running">
+        <h3>
+          running<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#running" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#TaskStatus#running</code></td>
+            </tr>
+            <tr>
+                <th>Super-classes</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#TaskStatus">cgo:TaskStatus</a><sup class="sup-c" title="class">c</sup><br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity class" id="VerificationResult">
+        <h3>
+          VerificationResult<sup title="class" class="sup-c">c</sup>
+          <span style="float:right; margin-right:10px; font-size:smaller;"><a href="#VerificationResult" title="fragment link to here">#</a> <a href="#classes" title="Classes Index">Classes</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#VerificationResult</code></td>
+            </tr>
+            <tr>
+                <th>Restrictions</th>
+                <td>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#passed">cgo:passed</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#evidence_uri">cgo:evidence_uri</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#evidence_uri">cgo:evidence_uri</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#evidence_uri">cgo:evidence_uri</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#passed">cgo:passed</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#boolean">xsd:boolean</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#task">cgo:task</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">max</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#passed">cgo:passed</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#task">cgo:task</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">only</span> <a href="https://w3id.org/polymath/code-graph-ontology#SoftwareTask">cgo:SoftwareTask</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#task">cgo:task</a><sup class="sup-op" title="object property">op</sup> <span class="cardinality">min</span> 1<br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">only</span> <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a><sup class="sup-c" title="class">c</sup><br/>
+                    <a href="https://w3id.org/polymath/code-graph-ontology#id">cgo:id</a><sup class="sup-dp" title="datatype property">dp</sup> <span class="cardinality">min</span> 1<br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>
+<section id="objectproperties">
+    <h2>Object Properties <span style="float:right; font-size:smaller;"><a href="">&uparrow;</a></span></h2>
+    <ul class="hlist">
+        <li><a href="#affected_nodes">affected_nodes</a></li>
+        <li><a href="#analyzers_used">analyzers_used</a></li>
+        <li><a href="#approver">approver</a></li>
+        <li><a href="#assigned_agent">assigned_agent</a></li>
+        <li><a href="#confidence">confidence</a></li>
+        <li><a href="#decision">decision</a></li>
+        <li><a href="#edges">edges</a></li>
+        <li><a href="#kind">kind</a></li>
+        <li><a href="#layer">layer</a></li>
+        <li><a href="#nodes">nodes</a></li>
+        <li><a href="#relation">relation</a></li>
+        <li><a href="#requirement">requirement</a></li>
+        <li><a href="#source">source</a></li>
+        <li><a href="#status">status</a></li>
+        <li><a href="#subject">subject</a></li>
+        <li><a href="#task">task</a></li>
+        <li><a href="#tasks">tasks</a></li>
+        <li><a href="#touched_nodes">touched_nodes</a></li>
+    </ul>
+    <div class="entity property" id="affected_nodes">
+        <h3>affected_nodes<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#affected_nodes" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#affected_nodes</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="analyzers_used">
+        <h3>analyzers_used<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#analyzers_used" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#analyzers_used</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="approver">
+        <h3>approver<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#approver" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#approver</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="assigned_agent">
+        <h3>assigned_agent<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#assigned_agent" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#assigned_agent</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="confidence">
+        <h3>confidence<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#confidence" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#confidence</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="decision">
+        <h3>decision<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#decision" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#decision</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="edges">
+        <h3>edges<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#edges" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#edges</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="kind">
+        <h3>kind<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#kind" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#kind</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="layer">
+        <h3>layer<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#layer" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#layer</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="nodes">
+        <h3>nodes<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#nodes" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#nodes</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="relation">
+        <h3>relation<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#relation" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#relation</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="requirement">
+        <h3>requirement<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#requirement" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#requirement</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="source">
+        <h3>source<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#source" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#source</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="status">
+        <h3>status<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#status" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#status</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="subject">
+        <h3>subject<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#subject" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#subject</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="task">
+        <h3>task<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#task" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#task</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="tasks">
+        <h3>tasks<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#tasks" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#tasks</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="touched_nodes">
+        <h3>touched_nodes<sup title="object property" class="sup-op">op</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#touched_nodes" title="fragment link to here">#</a>&nbsp;<a href="#objectproperties" title="Object Properties Index">OPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#touched_nodes</code></td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section id="datatypeproperties">
+    <h2>Datatype Properties <span style="float:right; font-size:smaller;"><a href="">&uparrow;</a></span></h2>
+    <ul class="hlist">
+        <li><a href="#capabilities">capabilities</a></li>
+        <li><a href="#circular">circular</a></li>
+        <li><a href="#description">description</a></li>
+        <li><a href="#evidence_uri">evidence_uri</a></li>
+        <li><a href="#from">from</a></li>
+        <li><a href="#generated_at">generated_at</a></li>
+        <li><a href="#id">id</a></li>
+        <li><a href="#label">label</a></li>
+        <li><a href="#line">line</a></li>
+        <li><a href="#name">name</a></li>
+        <li><a href="#package_name">package_name</a></li>
+        <li><a href="#parent_id">parent_id</a></li>
+        <li><a href="#passed">passed</a></li>
+        <li><a href="#path">path</a></li>
+        <li><a href="#rule_violation">rule_violation</a></li>
+        <li><a href="#schema_version">schema_version</a></li>
+        <li><a href="#semantic_uri">semantic_uri</a></li>
+        <li><a href="#target_id">target_id</a></li>
+        <li><a href="#title">title</a></li>
+        <li><a href="#to">to</a></li>
+    </ul>
+    <div class="entity property" id="capabilities">
+        <h3>capabilities<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#capabilities" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#capabilities</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="circular">
+        <h3>circular<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#circular" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#circular</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="description">
+        <h3>description<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#description" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#description</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="evidence_uri">
+        <h3>evidence_uri<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#evidence_uri" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#evidence_uri</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="from">
+        <h3>from<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#from" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#from</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="generated_at">
+        <h3>generated_at<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#generated_at" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#generated_at</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="id">
+        <h3>id<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#id" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#id</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="label">
+        <h3>label<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#label" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#label</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="line">
+        <h3>line<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#line" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#line</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="name">
+        <h3>name<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#name" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#name</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="package_name">
+        <h3>package_name<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#package_name" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#package_name</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Owning workspace package or app</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="parent_id">
+        <h3>parent_id<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#parent_id" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#parent_id</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Optional parent node ID for hierarchical grouping (ELK / G6 combos / Cytoscape compound nodes)</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="passed">
+        <h3>passed<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#passed" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#passed</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="path">
+        <h3>path<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#path" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#path</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Workspace-relative file path</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="rule_violation">
+        <h3>rule_violation<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#rule_violation" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#rule_violation</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Optional architectural rule name (e.g. from dependency-cruiser)</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="schema_version">
+        <h3>schema_version<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#schema_version" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#schema_version</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="semantic_uri">
+        <h3>semantic_uri<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#semantic_uri" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#semantic_uri</code></td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <p>Optional URI linking to NVIDIA Auto Ontology certified entity</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="target_id">
+        <h3>target_id<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#target_id" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#target_id</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="title">
+        <h3>title<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#title" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#title</code></td>
+            </tr>
+        </table>
+    </div>
+    <div class="entity property" id="to">
+        <h3>to<sup title="datatype property" class="sup-dp">dp</sup><span style="float:right; margin-right:10px; font-size:smaller;">
+            <a href="#to" title="fragment link to here">#</a>&nbsp;<a href="#datatypeproperties" title="Datatype Properties Index">DPs</a></span>
+        </h3>
+        <table>
+            <tr>
+                <th>URI</th>
+                <td><code>https://w3id.org/polymath/code-graph-ontology#to</code></td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+  
+  <section id="namespaces">
+    <h2>Namespaces <span style="float:right; font-size:smaller;"><a href="">&uparrow;</a></span></h2>
+    <dl>
+        <dt>default (:)</dt>
+        <dd><code>https://w3id.org/polymath/code-graph-ontology.owl.ttl</code></dd>
+        <dt>brick</dt>
+        <dd><code>https://brickschema.org/schema/Brick#</code></dd>
+        <dt>cgo</dt>
+        <dd><code>https://w3id.org/polymath/code-graph-ontology#</code></dd>
+        <dt>csvw</dt>
+        <dd><code>http://www.w3.org/ns/csvw#</code></dd>
+        <dt>dc</dt>
+        <dd><code>http://purl.org/dc/elements/1.1/</code></dd>
+        <dt>dcam</dt>
+        <dd><code>http://purl.org/dc/dcam/</code></dd>
+        <dt>dcat</dt>
+        <dd><code>http://www.w3.org/ns/dcat#</code></dd>
+        <dt>dcmitype</dt>
+        <dd><code>http://purl.org/dc/dcmitype/</code></dd>
+        <dt>dcterms</dt>
+        <dd><code>http://purl.org/dc/terms/</code></dd>
+        <dt>doap</dt>
+        <dd><code>http://usefulinc.com/ns/doap#</code></dd>
+        <dt>foaf</dt>
+        <dd><code>http://xmlns.com/foaf/0.1/</code></dd>
+        <dt>geo</dt>
+        <dd><code>http://www.opengis.net/ont/geosparql#</code></dd>
+        <dt>linkml</dt>
+        <dd><code>https://w3id.org/linkml/</code></dd>
+        <dt>odrl</dt>
+        <dd><code>http://www.w3.org/ns/odrl/2/</code></dd>
+        <dt>org</dt>
+        <dd><code>http://www.w3.org/ns/org#</code></dd>
+        <dt>owl</dt>
+        <dd><code>http://www.w3.org/2002/07/owl#</code></dd>
+        <dt>prof</dt>
+        <dd><code>http://www.w3.org/ns/dx/prof/</code></dd>
+        <dt>prov</dt>
+        <dd><code>http://www.w3.org/ns/prov#</code></dd>
+        <dt>qb</dt>
+        <dd><code>http://purl.org/linked-data/cube#</code></dd>
+        <dt>rdf</dt>
+        <dd><code>http://www.w3.org/1999/02/22-rdf-syntax-ns#</code></dd>
+        <dt>rdfs</dt>
+        <dd><code>http://www.w3.org/2000/01/rdf-schema#</code></dd>
+        <dt>sdo</dt>
+        <dd><code>https://schema.org/</code></dd>
+        <dt>sh</dt>
+        <dd><code>http://www.w3.org/ns/shacl#</code></dd>
+        <dt>skos</dt>
+        <dd><code>http://www.w3.org/2004/02/skos/core#</code></dd>
+        <dt>sosa</dt>
+        <dd><code>http://www.w3.org/ns/sosa/</code></dd>
+        <dt>ssn</dt>
+        <dd><code>http://www.w3.org/ns/ssn/</code></dd>
+        <dt>time</dt>
+        <dd><code>http://www.w3.org/2006/time#</code></dd>
+        <dt>vann</dt>
+        <dd><code>http://purl.org/vocab/vann/</code></dd>
+        <dt>void</dt>
+        <dd><code>http://rdfs.org/ns/void#</code></dd>
+        <dt>wgs</dt>
+        <dd><code>https://www.w3.org/2003/01/geo/wgs84_pos#</code></dd>
+        <dt>xsd</dt>
+        <dd><code>http://www.w3.org/2001/XMLSchema#</code></dd>
+    </dl>
+</section>
+  <section id="legend">
+      <h2>Legend</h2>
+      <table class="entity">
+          <tr><td><sup class="sup-c" title="Classes">c</sup></td><td>Classes</td></tr>
+          <tr><td><sup class="sup-op" title="Object Properties">op</sup></td><td>Object Properties</td></tr>
+          <tr><td><sup class="sup-fp" title="Functional Properties">fp</sup></td><td>Functional Properties</td></tr>
+          <tr><td><sup class="sup-dp" title="Data Properties">dp</sup></td><td>Data Properties</td></tr>
+          <tr><td><sup class="sup-ap" title="Annotation Properties">ap</sup></td><td>Annotation Properties</td></tr>
+          <tr><td><sup class="sup-p" title="Properties">p</sup></td><td>Properties</td></tr>
+          <tr><td><sup class="sup-ni" title="Named Individuals">ni</sup></td><td>Named Individuals</td></tr>
+      </table>
+  </section>
+</body>
+</html>

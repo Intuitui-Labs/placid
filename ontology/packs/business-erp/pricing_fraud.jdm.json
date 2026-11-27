@@ -1,0 +1,83 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "input_order",
+      "type": "inputNode",
+      "name": "Order & Risk Payload",
+      "position": { "x": 80, "y": 160 }
+    },
+    {
+      "id": "dt_erp_policy",
+      "type": "decisionTableNode",
+      "name": "ERP Pricing, Discount & Fraud Gate",
+      "position": { "x": 360, "y": 160 },
+      "content": {
+        "hitPolicy": "first",
+        "inputs": [
+          { "id": "i_amt", "name": "Order Total USD", "field": "order_total_usd", "type": "expression" },
+          { "id": "i_disc", "name": "Combined Discount", "field": "combined_discount", "type": "expression" },
+          { "id": "i_avail", "name": "Available Stock", "field": "available_stock", "type": "expression" },
+          { "id": "i_qty", "name": "Order Qty", "field": "qty", "type": "expression" }
+        ],
+        "outputs": [
+          { "id": "o_dec", "name": "Decision", "field": "decision", "type": "expression" },
+          { "id": "o_tier", "name": "Router Tier", "field": "router_tier", "type": "expression" },
+          { "id": "o_reason", "name": "Reason", "field": "reason", "type": "expression" }
+        ],
+        "rules": [
+          {
+            "_id": "r_reject_discount_cap",
+            "i_amt": "",
+            "i_disc": "> 0.30",
+            "i_avail": "",
+            "i_qty": "",
+            "o_dec": "'reject'",
+            "o_tier": "'tier0_jdm'",
+            "o_reason": "'Exceeds 30% combined discount floor'"
+          },
+          {
+            "_id": "r_backorder_replenish",
+            "i_amt": "",
+            "i_disc": "<= 0.30",
+            "i_avail": "",
+            "i_qty": "> available_stock",
+            "o_dec": "'backorder_replenish'",
+            "o_tier": "'tier0_jdm'",
+            "o_reason": "'Insufficient available stock; trigger supplier replenishment'"
+          },
+          {
+            "_id": "r_auto_approve_standard",
+            "i_amt": "<= 5000",
+            "i_disc": "<= 0.30",
+            "i_avail": ">= qty",
+            "i_qty": "> 0",
+            "o_dec": "'auto_approve'",
+            "o_tier": "'tier0_jdm'",
+            "o_reason": "'Within automated credit and stock limits'"
+          },
+          {
+            "_id": "r_escalate_hitl",
+            "i_amt": "> 5000",
+            "i_disc": "<= 0.30",
+            "i_avail": "",
+            "i_qty": "",
+            "o_dec": "'escalate_hitl'",
+            "o_tier": "'tier3_frontier_hitl'",
+            "o_reason": "'High-value order requires finance approval'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output_decision",
+      "type": "outputNode",
+      "name": "Fulfillment Decision",
+      "position": { "x": 700, "y": 160 }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "sourceId": "input_order", "targetId": "dt_erp_policy" },
+    { "id": "e2", "sourceId": "dt_erp_policy", "targetId": "output_decision" }
+  ]
+}

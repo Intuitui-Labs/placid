@@ -1,0 +1,326 @@
+{
+    "$defs": {
+        "AssumptionRulingBridge": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "raid_entry_id": {
+                    "type": "string"
+                },
+                "ruling_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "raid_entry_id",
+                "ruling_id"
+            ],
+            "title": "AssumptionRulingBridge",
+            "type": "object"
+        },
+        "ChangeImpactBridge": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "cr_id": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "impact_edge_ids": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "schedule_delta_ms": {
+                    "type": "integer"
+                },
+                "staleness_target_ids": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "cr_id",
+                "schedule_delta_ms"
+            ],
+            "title": "ChangeImpactBridge",
+            "type": "object"
+        },
+        "DeliverableRealization": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "code_node_refs": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "project_deliverable_id": {
+                    "type": "string"
+                },
+                "sdlc_artifact_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "project_deliverable_id",
+                "sdlc_artifact_id"
+            ],
+            "title": "DeliverableRealization",
+            "type": "object"
+        },
+        "SoftwareProjectBridgeDocument": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "assumption_ruling_bridges": {
+                    "items": {
+                        "$ref": "#/$defs/AssumptionRulingBridge"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "change_impact_bridges": {
+                    "items": {
+                        "$ref": "#/$defs/ChangeImpactBridge"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "deliverable_realizations": {
+                    "items": {
+                        "$ref": "#/$defs/DeliverableRealization"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "generated_at": {
+                    "type": "string"
+                },
+                "schema_version": {
+                    "type": "string"
+                },
+                "stage_airlock_bridges": {
+                    "items": {
+                        "$ref": "#/$defs/StageAirlockBridge"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "verified_ev_claims": {
+                    "items": {
+                        "$ref": "#/$defs/VerifiedEarnedValueClaim"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "work_assignment_bridges": {
+                    "items": {
+                        "$ref": "#/$defs/WorkAssignmentBridge"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "schema_version",
+                "generated_at"
+            ],
+            "title": "SoftwareProjectBridgeDocument",
+            "type": "object"
+        },
+        "StageAirlockBridge": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "handoff_gate_id": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "stage_gate_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "stage_gate_id",
+                "handoff_gate_id"
+            ],
+            "title": "StageAirlockBridge",
+            "type": "object"
+        },
+        "VerifiedEarnedValueClaim": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "author_neq_verifier": {
+                    "type": "boolean"
+                },
+                "earned_value_usd": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "provenance_id": {
+                    "type": "string"
+                },
+                "verification_claim_id": {
+                    "type": "string"
+                },
+                "work_package_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "work_package_id",
+                "verification_claim_id",
+                "provenance_id",
+                "earned_value_usd",
+                "author_neq_verifier"
+            ],
+            "title": "VerifiedEarnedValueClaim",
+            "type": "object"
+        },
+        "WorkAssignmentBridge": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "assignment_binding_id": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "placid_work_item_id": {
+                    "type": "string"
+                },
+                "work_package_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "work_package_id",
+                "assignment_binding_id",
+                "placid_work_item_id"
+            ],
+            "title": "WorkAssignmentBridge",
+            "type": "object"
+        }
+    },
+    "$id": "https://w3id.org/polymath/sdlc-project-bridge",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "assumption_ruling_bridges": {
+            "items": {
+                "$ref": "#/$defs/AssumptionRulingBridge"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "change_impact_bridges": {
+            "items": {
+                "$ref": "#/$defs/ChangeImpactBridge"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "deliverable_realizations": {
+            "items": {
+                "$ref": "#/$defs/DeliverableRealization"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "generated_at": {
+            "type": "string"
+        },
+        "schema_version": {
+            "type": "string"
+        },
+        "stage_airlock_bridges": {
+            "items": {
+                "$ref": "#/$defs/StageAirlockBridge"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "verified_ev_claims": {
+            "items": {
+                "$ref": "#/$defs/VerifiedEarnedValueClaim"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "work_assignment_bridges": {
+            "items": {
+                "$ref": "#/$defs/WorkAssignmentBridge"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "required": [
+        "schema_version",
+        "generated_at"
+    ],
+    "title": "sdlc_project_bridge",
+    "type": "object",
+    "version": null
+}
+

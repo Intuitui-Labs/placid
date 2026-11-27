@@ -1,0 +1,582 @@
+pack_id: sdlc
+pack_kind: domain
+version: "1.0.0"
+title: "SDLC Causal Lifecycle & Authority Ontology (gUFO + Rules + Verification)"
+description: >-
+  Models the real ontology of an SDLC: Endurant Artifacts across Lifecycle Phases,
+  Anti-Rigid Authority Roles vs Workers, Abstract Capability Slots, Separation-of-Duties
+  Relators, Staleness/Rework Dynamics, and Tier-0 GoRules JDM Dynamic Role Composition.
+
+rungs:
+  - id: sdlc_lifecycle
+    label: "SDLC Workspace (System)"
+    rank: 0
+  - id: artifact_kind
+    label: "Endurant SDLC Artifact Kind"
+    rank: 1
+  - id: authority_role
+    label: "Anti-Rigid Authority Role"
+    rank: 2
+  - id: capability_slot
+    label: "Executable Capability Slot"
+    rank: 3
+
+lane_lenses:
+  - id: causal_lifecycle
+    label: "Causal SDLC Lifecycle (Intent -> Spec -> Contract -> Code -> Verify -> Ops)"
+    lanes:
+      - id: sdlc:intent_spec
+        label: "1. Intent & Specification"
+        rank: 0
+        match_rungs: ["sdlc_lifecycle", "artifact_kind"]
+      - id: sdlc:authority
+        label: "2. Authority Boundaries"
+        rank: 1
+        match_rungs: ["authority_role"]
+      - id: sdlc:capabilities
+        label: "3. Capability Slots & Gates"
+        rank: 2
+        match_rungs: ["capability_slot"]
+  - id: authority_separation
+    label: "Separation of Duties (Definition -> Implementation -> Independent Verification)"
+    lanes:
+      - id: auth:definition
+        label: "Scope, Rules & Contracts"
+        rank: 0
+        match_kinds: ["scoper", "specifier", "contractor"]
+      - id: auth:realization
+        label: "Scoped Implementation"
+        rank: 1
+        match_kinds: ["implementer", "operator"]
+      - id: auth:assurance
+        label: "Independent Verification & Approval"
+        rank: 2
+        match_kinds: ["independent_verifier", "risk_approver"]
+
+holons:
+  - id: sdlc_system
+    label: "Deterministic SDLC Workspace"
+    rung_id: sdlc_lifecycle
+    category: kind
+    description: "Causal system transforming Human Intent into Verified, Running Software Behavior."
+
+  # Endurant SDLC Artifact Kinds
+  - id: art_intent_charter
+    label: "Intent & Scope Charter"
+    rung_id: artifact_kind
+    parent_id: sdlc_system
+    category: artifact
+    description: "Problem statement, falsifiable KPIs, budget/risk ceiling, and negative scope."
+  - id: art_specification_rule
+    label: "Specification & Rule Model"
+    rung_id: artifact_kind
+    parent_id: sdlc_system
+    category: artifact
+    description: "EARS requirements, GoRules JDM truth tables, and compliance obligations."
+  - id: art_architecture_contract
+    label: "Architecture & Interface Contract"
+    rung_id: artifact_kind
+    parent_id: sdlc_system
+    category: artifact
+    description: "Bounded contexts, LinkML/OpenAPI/DB schemas, XState flows, and ADRs."
+  - id: art_implementation_code
+    label: "Implementation & Build Artifact"
+    rung_id: artifact_kind
+    parent_id: sdlc_system
+    category: artifact
+    description: "Executable source files, UI components, migrations, and IaC grounded in L3 CodeGraph."
+  - id: art_verification_evidence
+    label: "Independent Verification Evidence"
+    rung_id: artifact_kind
+    parent_id: sdlc_system
+    category: artifact
+    description: "Clean-snapshot test runs, SAST/SCA scans, SHACL/CUE/Alloy proofs, and SHA-256 provenance."
+  - id: art_runtime_release
+    label: "Runtime Deployment & Release"
+    rung_id: artifact_kind
+    parent_id: sdlc_system
+    category: artifact
+    description: "Signed build artifact, SBOM attestation, progressive rollout, and live SLO state."
+  - id: art_operational_signal
+    label: "Operational Telemetry & Field Signal"
+    rung_id: artifact_kind
+    parent_id: sdlc_system
+    category: artifact
+    description: "SLO burn alerts, distributed traces, incidents, and reproducible customer bug intake."
+
+  # Anti-Rigid Authority Roles (gUFO Role vs Worker)
+  - id: auth_scoper
+    label: "Scoper Authority (PM / ProjM)"
+    rung_id: authority_role
+    parent_id: art_intent_charter
+    category: scoper
+    description: "Owns intent, KPIs, budget ceilings, and WBS/CPM scheduling; cannot write schemas or certify code."
+  - id: auth_specifier
+    label: "Specifier Authority (BA / GRC)"
+    rung_id: authority_role
+    parent_id: art_specification_rule
+    category: specifier
+    description: "Owns EARS specs, JDM decision tables, and compliance rules; zero unhandled branches."
+  - id: auth_contractor
+    label: "Contractor Authority (Architect / DBA / UX / UI-A11y / TechWriter)"
+    rung_id: authority_role
+    parent_id: art_architecture_contract
+    category: contractor
+    description: "Owns bounded contexts, schemas, migrations, statecharts, and canonical docs."
+  - id: auth_implementer
+    label: "Implementer Authority (Backend / Frontend / Mobile / AI / Data Dev)"
+    rung_id: authority_role
+    parent_id: art_implementation_code
+    category: implementer
+    description: "Mutates code inside scoped MutationLease; forbidden from modifying verification policies or self-certifying."
+  - id: auth_independent_verifier
+    label: "Independent Verifier Authority (QA / SecEng / PerfEng)"
+    rung_id: authority_role
+    parent_id: art_verification_evidence
+    category: independent_verifier
+    description: "Verifies clean snapshots independently; rejects self-certification and emits typed ReworkContext."
+  - id: auth_risk_approver
+    label: "Risk Approver Authority (Human HITL / Release Gate)"
+    rung_id: authority_role
+    parent_id: art_runtime_release
+    category: risk_approver
+    description: "Explicit human authorization for high-blast-radius changes, waivers, and bounded rework escalation."
+  - id: auth_operator
+    label: "Operator & Field Sensor Authority (DevOps / SRE / SupportEng)"
+    rung_id: authority_role
+    parent_id: art_operational_signal
+    category: operator
+    description: "Operates progressive rollouts, SLOs, incident recovery, and field feedback intake."
+
+  # Abstract Capability Slots (Executable Affordances)
+  - id: cap_scope_intake
+    label: "WorkItem & Scope Intake"
+    rung_id: capability_slot
+    parent_id: auth_scoper
+    category: core
+    description: "Registers bounded WorkItems, CPM dependencies, and budget limits."
+  - id: cap_ears_lint
+    label: "EARS Requirement Lint"
+    rung_id: capability_slot
+    parent_id: auth_specifier
+    category: core
+    description: "Parses and validates verifiable trigger-response requirement syntax."
+  - id: cap_jdm_eval
+    label: "GoRules JDM Rule Eval"
+    rung_id: capability_slot
+    parent_id: auth_specifier
+    category: core
+    description: "Sub-ms deterministic decision table evaluation via zen-engine."
+  - id: cap_shacl_verify
+    label: "Ontology & SHACL Check"
+    rung_id: capability_slot
+    parent_id: auth_contractor
+    category: core
+    description: "Validates LinkML/RDF structural and semantic invariants via pyshacl."
+  - id: cap_blast_radius
+    label: "L3 Blast-Radius Query"
+    rung_id: capability_slot
+    parent_id: auth_contractor
+    category: core
+    description: "Queries N-hop upstream/downstream code impact before editing."
+  - id: cap_static_typecheck
+    label: "Static Type & Lint Gate"
+    rung_id: capability_slot
+    parent_id: auth_implementer
+    category: core
+    description: "Runs compiler typecheck, schema check, and static linting inside worktree."
+  - id: cap_unit_test
+    label: "Unit & Integration Suite"
+    rung_id: capability_slot
+    parent_id: auth_implementer
+    category: core
+    description: "Executes deterministic test suites with parsed tests_executed > 0."
+  - id: cap_e2e_a11y
+    label: "E2E & Accessibility Audit"
+    rung_id: capability_slot
+    parent_id: auth_independent_verifier
+    category: core
+    description: "Verifies browser journeys, route reachability, and WCAG/axe compliance."
+  - id: cap_sast_sca
+    label: "SAST, Secrets & SBOM Scan"
+    rung_id: capability_slot
+    parent_id: auth_independent_verifier
+    category: core
+    description: "Audits vulnerabilities, leaked secrets, path containment, and license compliance."
+  - id: cap_perf_bench
+    label: "Scale & Latency Benchmark"
+    rung_id: capability_slot
+    parent_id: auth_independent_verifier
+    category: cli_ondemand
+    description: "Measures P95/P99 latency, memory growth, and renderer FPS on scale fixtures."
+  - id: cap_docs_lint
+    label: "Docs & Link Verification"
+    rung_id: capability_slot
+    parent_id: auth_contractor
+    category: cli_ondemand
+    description: "Verifies relative links, frontmatter SOP, and CLI/path accuracy."
+  - id: cap_release_sign
+    label: "Signed Release & Rollout"
+    rung_id: capability_slot
+    parent_id: auth_operator
+    category: core
+    description: "Builds reproducible artifacts, attaches provenance digests, and promotes release."
+  - id: cap_slo_probe
+    label: "SLO, Trace & Repro Intake"
+    rung_id: capability_slot
+    parent_id: auth_operator
+    category: core
+    description: "Monitors SLO burn, correlates traces, and files reproducible field WorkItems."
+  - id: cap_hitl_decision
+    label: "HITL Approval & Waiver Sign-Off"
+    rung_id: capability_slot
+    parent_id: auth_risk_approver
+    category: core
+    description: "Executes explicit human authorization, release sign-off, or bounded rework escalation."
+
+relators:
+  - id: rel_scope_commitment
+    label: "Scope Commitment (Intent -> Spec)"
+    relator_kind: ScopeCommitment
+    participant_ids: ["auth_scoper", "art_intent_charter", "art_specification_rule"]
+    polarity: "intent->spec"
+    state: "active"
+  - id: rel_contract_realization
+    label: "Contract Realization (Contract -> Code)"
+    relator_kind: ContractRealization
+    participant_ids: ["auth_contractor", "art_architecture_contract", "art_implementation_code"]
+    polarity: "contract->code"
+    state: "active"
+  - id: rel_assignment_lease
+    label: "Scoped Assignment & MutationLease"
+    relator_kind: AssignmentBinding
+    participant_ids: ["auth_implementer", "art_implementation_code", "cap_static_typecheck"]
+    polarity: "lease->worktree"
+    state: "enforced"
+  - id: rel_independent_verification
+    label: "Independent Verification Claim"
+    relator_kind: VerificationClaim
+    participant_ids: ["auth_independent_verifier", "art_implementation_code", "art_verification_evidence"]
+    polarity: "clean_snapshot->evidence"
+    state: "enforced"
+  - id: rel_release_approval
+    label: "HITL Release Approval"
+    relator_kind: ReleaseApproval
+    participant_ids: ["auth_risk_approver", "art_verification_evidence", "art_runtime_release"]
+    polarity: "evidence->release"
+    state: "gated"
+  - id: rel_operational_feedback
+    label: "Operational Feedback Loop"
+    relator_kind: OperationalFeedback
+    participant_ids: ["auth_operator", "art_runtime_release", "art_operational_signal", "art_intent_charter"]
+    polarity: "telemetry->intent"
+    state: "continuous"
+
+stocks:
+  - id: stk_unverified_artifacts
+    label: "Unverified Implementation Changes"
+    bearer_id: art_implementation_code
+    unit: "changes"
+    initial_value: 2
+  - id: stk_stale_evidence
+    label: "Stale Verification Evidence"
+    bearer_id: art_verification_evidence
+    unit: "claims"
+    initial_value: 0
+  - id: stk_rework_backlog
+    label: "Active Rework Loops"
+    bearer_id: sdlc_system
+    unit: "loops"
+    initial_value: 0
+
+flows:
+  - id: flw_verification_clearance
+    label: "Independent Verification Throughput"
+    from_stock_id: stk_unverified_artifacts
+    to_stock_id: null
+    rate_formula: "MIN(Verifier_Capacity, Unverified_Changes)"
+  - id: flw_staleness_invalidation
+    label: "Upstream Change Staleness Flow"
+    from_stock_id: null
+    to_stock_id: stk_stale_evidence
+    rate_formula: "Upstream_Contract_Edits * Downstream_Fanout"
+
+atoms:
+  - id: atom_d_endurant_artifact
+    atom_kind: D
+    statement: "An SDLC Artifact is an endurant record with explicit kind, lifecycle phase, validity state, and optional L3 code_node_refs."
+    ruling_status: R
+  - id: atom_d_authority_role
+    atom_kind: D
+    statement: "An SDLC Role is an anti-rigid gUFO Role projecting owned artifacts, forbidden mutations, and <= 5 core capability slots onto a Worker."
+    ruling_status: R
+  - id: atom_p_no_self_certification
+    atom_kind: P
+    statement: "An Implementer Worker cannot certify its own Implementation Artifact; VerificationClaim requires an independent verifier on a clean snapshot."
+    derived_from: ["atom_d_authority_role"]
+    ruling_status: R
+  - id: atom_p_stale_on_upstream_mutation
+    atom_kind: P
+    statement: "Mutating an upstream Intent, Spec, Contract, or shared Code artifact marks downstream Verification Evidence stale."
+    derived_from: ["atom_d_endurant_artifact"]
+    ruling_status: R
+  - id: atom_p_capability_slot_budget
+    atom_kind: P
+    statement: "Every active role projection exposes between 1 and 5 core capability slots to prevent AI tool overload."
+    derived_from: ["atom_d_authority_role"]
+    ruling_status: R
+  - id: atom_p_bounded_rework
+    atom_kind: P
+    statement: "Backward rework routing uses typed DefectClass payloads and escalates to human risk_approver after at most 2 rework hops."
+    derived_from: ["atom_d_authority_role"]
+    ruling_status: R
+  - id: atom_c_airlock_determinism
+    atom_kind: C
+    statement: "No software change reaches Verified or Released phase unless deterministic airlock checks pass with tests_executed > 0 and zero stale upstream dependencies."
+    derived_from: ["atom_p_no_self_certification", "atom_p_stale_on_upstream_mutation", "atom_p_bounded_rework"]
+    ruling_status: R
+
+rulings:
+  - id: rul_sdlc_separation
+    title: "Enforce Separation of Duties & Clean-Snapshot Verification"
+    status: R
+    proposer: "Naveen"
+    issued_at: "2026-11-27T16:35:00Z"
+  - id: rul_sdlc_staleness
+    title: "Enforce Causal Staleness Propagation & Tool Budget Cap (<= 5 Core)"
+    status: R
+    proposer: "Naveen"
+    issued_at: "2026-11-27T16:35:00Z"
+  - id: rul_sdlc_api_latency_assumption
+    title: "Assume downstream verifier worker stays within 3s per pack check"
+    status: T
+    proposer: "Architect"
+    issued_at: "2026-11-27T16:45:00Z"
+
+project_envelope:
+  project_id: "proj_sdlc_delivery_01"
+  title: "Governed Brownfield Feature Delivery"
+  business_case_summary: "Deliver scoped feature slice with zero unverified regressions and deterministic audit provenance."
+  target_roi_pct: 140
+  budget_at_completion_usd: 12000
+  schedule_tolerance_pct: 15
+  cost_tolerance_pct: 15
+  target_finish_ms: 14400000
+  stage_gates:
+    - "Initiation & Scope Freeze"
+    - "Contract & Schema Baseline"
+    - "Independent QA & Security Gate"
+    - "Release Approval & Benefits Handover"
+  stakeholders:
+    - id: stk_sponsor
+      name: "Product Sponsor"
+      role_id: pm
+      power_level: high
+      interest_level: high
+      raci_default: A
+    - id: stk_arch
+      name: "Systems Architect"
+      role_id: architect
+      power_level: high
+      interest_level: high
+      raci_default: C
+    - id: stk_qa_lead
+      name: "Independent QA Lead"
+      role_id: qa
+      power_level: high
+      interest_level: high
+      raci_default: A
+    - id: stk_sec_lead
+      name: "AppSec Officer"
+      role_id: sec_eng
+      power_level: high
+      interest_level: medium
+      raci_default: C
+
+work_items:
+  - id: wbs_intent_charter
+    title: "Scope Intent, KPIs & Budget Ceiling"
+    status: completed
+    assigned_role: pm
+    duration_ms: 1200000
+    optimistic_ms: 900000
+    most_likely_ms: 1200000
+    pessimistic_ms: 1800000
+    planned_cost_usd: 1000
+    actual_cost_usd: 950
+    owner_mode: hybrid
+    gate_mode: auto
+  - id: wbs_ears_jdm_spec
+    title: "Author EARS Spec & GoRules JDM Truth Table"
+    status: completed
+    assigned_role: ba
+    duration_ms: 1800000
+    optimistic_ms: 1200000
+    most_likely_ms: 1800000
+    pessimistic_ms: 2700000
+    planned_cost_usd: 1500
+    actual_cost_usd: 1400
+    dependencies: ["wbs_intent_charter"]
+    owner_mode: hybrid
+    gate_mode: auto
+  - id: wbs_arch_contract
+    title: "Lock LinkML/API Contracts & Blast Radius"
+    status: pending
+    assigned_role: architect
+    duration_ms: 2400000
+    optimistic_ms: 1800000
+    most_likely_ms: 2400000
+    pessimistic_ms: 3600000
+    planned_cost_usd: 2000
+    actual_cost_usd: 400
+    dependencies: ["wbs_ears_jdm_spec"]
+    owner_mode: hybrid
+    gate_mode: auto
+  - id: wbs_impl_worktree
+    title: "Implement Slice in Isolated Worktree & Lease"
+    status: pending
+    assigned_role: backend_dev
+    duration_ms: 3600000
+    optimistic_ms: 2400000
+    most_likely_ms: 3600000
+    pessimistic_ms: 5400000
+    planned_cost_usd: 3200
+    actual_cost_usd: 0
+    dependencies: ["wbs_arch_contract"]
+    owner_mode: agent
+    gate_mode: auto
+  - id: wbs_qa_clean_verify
+    title: "Execute Independent Clean-Snapshot QA Suite"
+    status: pending
+    assigned_role: qa
+    duration_ms: 1800000
+    optimistic_ms: 1200000
+    most_likely_ms: 1800000
+    pessimistic_ms: 3000000
+    planned_cost_usd: 1500
+    actual_cost_usd: 0
+    dependencies: ["wbs_impl_worktree"]
+    owner_mode: agent
+    gate_mode: auto
+  - id: wbs_sec_gate
+    title: "Run SAST, Secrets & Boundary Audit"
+    status: pending
+    assigned_role: sec_eng
+    duration_ms: 1200000
+    optimistic_ms: 900000
+    most_likely_ms: 1200000
+    pessimistic_ms: 2100000
+    planned_cost_usd: 1000
+    actual_cost_usd: 0
+    dependencies: ["wbs_impl_worktree"]
+    owner_mode: agent
+    gate_mode: auto
+  - id: wbs_release_gate
+    title: "Human Release Approval & Provenance Sign-Off"
+    status: pending
+    assigned_role: grc
+    duration_ms: 900000
+    optimistic_ms: 600000
+    most_likely_ms: 900000
+    pessimistic_ms: 1800000
+    planned_cost_usd: 800
+    actual_cost_usd: 0
+    dependencies: ["wbs_qa_clean_verify", "wbs_sec_gate"]
+    owner_mode: human
+    gate_mode: human_approval
+  - id: wbs_slo_observe
+    title: "Deploy Canary, Observe SLOs & Feed Signals"
+    status: pending
+    assigned_role: sre
+    duration_ms: 1500000
+    optimistic_ms: 1200000
+    most_likely_ms: 1500000
+    pessimistic_ms: 2400000
+    planned_cost_usd: 1000
+    actual_cost_usd: 0
+    dependencies: ["wbs_release_gate"]
+    owner_mode: hybrid
+    gate_mode: auto
+
+impact_edges:
+  - id: imp_intent_to_spec
+    source_id: art_intent_charter
+    target_id: art_specification_rule
+    edge_type: DEFINES
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Intent/KPI changes invalidate downstream specifications."
+  - id: imp_spec_to_contract
+    source_id: art_specification_rule
+    target_id: art_architecture_contract
+    edge_type: CONSTRAINS
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Rule/EARS changes require contract re-alignment."
+  - id: imp_contract_to_impl
+    source_id: art_architecture_contract
+    target_id: art_implementation_code
+    edge_type: CONSTRAINS
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Schema or interface changes invalidate existing code."
+  - id: imp_impl_to_evidence
+    source_id: art_implementation_code
+    target_id: art_verification_evidence
+    edge_type: VERIFIED_BY
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Any code mutation marks prior verification evidence stale."
+  - id: imp_evidence_to_release
+    source_id: art_verification_evidence
+    target_id: art_runtime_release
+    edge_type: GOVERNS
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Release readiness depends on clean verification evidence."
+  - id: imp_signal_to_intent
+    source_id: art_operational_signal
+    target_id: art_intent_charter
+    edge_type: DEPENDS_ON
+    propagation_policy: warn
+    weight: 0.7
+    rationale: "Production incidents and field repros feed new intent."
+  - id: imp_wbs_spec_to_arch
+    source_id: wbs_ears_jdm_spec
+    target_id: wbs_arch_contract
+    edge_type: DEPENDS_ON
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Contract locking depends on EARS/JDM rule completeness."
+  - id: imp_wbs_arch_to_impl
+    source_id: wbs_arch_contract
+    target_id: wbs_impl_worktree
+    edge_type: DEPENDS_ON
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Worktree implementation depends on locked contracts."
+  - id: imp_wbs_impl_to_qa
+    source_id: wbs_impl_worktree
+    target_id: wbs_qa_clean_verify
+    edge_type: VERIFIED_BY
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "QA verification must re-run whenever implementation changes."
+  - id: imp_wbs_impl_to_sec
+    source_id: wbs_impl_worktree
+    target_id: wbs_sec_gate
+    edge_type: VERIFIED_BY
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Security audit must re-run whenever implementation changes."
+
+verifiers:
+  cue: "ontology/packs/sdlc/rules.cue"
+  alloy: "ontology/packs/sdlc/invariants.als"
+  shacl: "ontology/packs/sdlc/sdlc-constraints.shacl.ttl"
+  jdm: "ontology/packs/sdlc/role_router.jdm.json"
+  jdm_default_payload:
+    change_kind: "feature"
+    blast_radius: 12
+    touches_auth_or_schema: false
+    severity: "medium"

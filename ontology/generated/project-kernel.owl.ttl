@@ -1,0 +1,773 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prj: <https://w3id.org/polymath/project-kernel#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+prj:ProjectDomainDocument a owl:Class ;
+    rdfs:label "ProjectDomainDocument" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:work_packages ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:envelope ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:baselines ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:ProjectBaseline ;
+            owl:onProperty prj:baselines ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:WorkPackageMetrics ;
+            owl:onProperty prj:work_packages ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:envelope ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:change_requests ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:schema_version ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:schema_version ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:schema_version ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:ProjectEnvelope ;
+            owl:onProperty prj:envelope ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:raid_entries ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:ChangeRequest ;
+            owl:onProperty prj:change_requests ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:generated_at ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:generated_at ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:generated_at ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:RaidEntry ;
+            owl:onProperty prj:raid_entries ] ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+<https://w3id.org/polymath/project-kernel.owl.ttl> a owl:Ontology ;
+    rdfs:label "project_kernel" ;
+    dcterms:title "Placid Project Management Ontology" ;
+    skos:definition "Domain-independent Project Management ontology (PMBOK / PRINCE2 / EVM / PERT / RAID) modeling bounded undertakings, stakeholders, RACI, work package estimates, baselines, change requests, stage gates, and risk/assumption/issue/dependency registers." .
+
+prj:ChangeRequest a owl:Class ;
+    rdfs:label "ChangeRequest" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:status ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:reason ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:reason ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:requested_by_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:requested_by_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:schedule_delta_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:ChangeRequestStatus ;
+            owl:onProperty prj:status ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:status ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:stale_impact_count ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:reason ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:decision_note ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:pack_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:requested_by_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:schedule_delta_ms ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:pack_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty prj:schedule_delta_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:stale_impact_count ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty prj:stale_impact_count ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:decision_note ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:decision_note ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:pack_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:cr_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:cr_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:cost_delta_usd ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:cost_delta_usd ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:cr_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:cost_delta_usd ] ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:ProjectBaseline a owl:Class ;
+    rdfs:label "ProjectBaseline" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:work_item_ids ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:work_item_ids ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:snapshot_hash ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:baseline_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:baseline_bac_usd ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:snapshot_hash ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:baseline_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:baseline_bac_usd ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:baseline_bac_usd ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:snapshot_hash ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:baseline_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:pack_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:pack_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:pack_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:frozen_at_utc ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:frozen_at_utc ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:baseline_duration_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:frozen_at_utc ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:baseline_duration_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty prj:baseline_duration_ms ] ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:ProjectEnvelope a owl:Class ;
+    rdfs:label "ProjectEnvelope" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:business_case_summary ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:business_case_summary ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:cost_tolerance_pct ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:cost_tolerance_pct ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:business_case_summary ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:cost_tolerance_pct ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:StakeholderEntry ;
+            owl:onProperty prj:stakeholders ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:schedule_tolerance_pct ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:schedule_tolerance_pct ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:target_roi_pct ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:budget_at_completion_usd ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:budget_at_completion_usd ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:target_finish_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:stakeholders ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:schedule_tolerance_pct ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:budget_at_completion_usd ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:target_roi_pct ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:project_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:stage_gates ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:target_roi_pct ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:project_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:target_finish_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:stage_gates ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:project_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty prj:target_finish_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:title ] ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:RaidEntry a owl:Class ;
+    rdfs:label "RaidEntry" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:owner_role ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:source_ref ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:owner_role ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:source_ref ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom prj:RaidCategory ;
+            owl:onProperty prj:category ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:severity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:severity ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:owner_role ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:source_ref ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:category ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:severity ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:mitigation ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:category ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:mitigation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:mitigation ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:title ] ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:StakeholderEntry a owl:Class ;
+    rdfs:label "StakeholderEntry" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom prj:RaciRole ;
+            owl:onProperty prj:raci_default ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:role_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:role_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:raci_default ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:power_level ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:power_level ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:role_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:name ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:raci_default ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:power_level ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:interest_level ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:interest_level ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:interest_level ] ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:WorkPackageMetrics a owl:Class ;
+    rdfs:label "WorkPackageMetrics" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:most_likely_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:planned_cost_usd ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:optimistic_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:actual_cost_usd ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:work_package_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:work_package_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:most_likely_ms ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:planned_cost_usd ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:optimistic_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:planned_cost_usd ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:actual_cost_usd ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty prj:pessimistic_ms ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:work_package_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:float ;
+            owl:onProperty prj:actual_cost_usd ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty prj:most_likely_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty prj:optimistic_ms ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:pessimistic_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:integer ;
+            owl:onProperty prj:pessimistic_ms ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty prj:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty prj:title ] ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+<https://w3id.org/polymath/project-kernel#ChangeRequestStatus#approved> a owl:Class ;
+    rdfs:label "approved" ;
+    rdfs:subClassOf prj:ChangeRequestStatus .
+
+<https://w3id.org/polymath/project-kernel#ChangeRequestStatus#proposed> a owl:Class ;
+    rdfs:label "proposed" ;
+    rdfs:subClassOf prj:ChangeRequestStatus .
+
+<https://w3id.org/polymath/project-kernel#ChangeRequestStatus#rejected> a owl:Class ;
+    rdfs:label "rejected" ;
+    rdfs:subClassOf prj:ChangeRequestStatus .
+
+<https://w3id.org/polymath/project-kernel#ChangeRequestStatus#under_review> a owl:Class ;
+    rdfs:label "under_review" ;
+    rdfs:subClassOf prj:ChangeRequestStatus .
+
+<https://w3id.org/polymath/project-kernel#RaciRole#A> a owl:Class ;
+    rdfs:label "A" ;
+    rdfs:subClassOf prj:RaciRole .
+
+<https://w3id.org/polymath/project-kernel#RaciRole#C> a owl:Class ;
+    rdfs:label "C" ;
+    rdfs:subClassOf prj:RaciRole .
+
+<https://w3id.org/polymath/project-kernel#RaciRole#I> a owl:Class ;
+    rdfs:label "I" ;
+    rdfs:subClassOf prj:RaciRole .
+
+<https://w3id.org/polymath/project-kernel#RaciRole#R> a owl:Class ;
+    rdfs:label "R" ;
+    rdfs:subClassOf prj:RaciRole .
+
+<https://w3id.org/polymath/project-kernel#RaidCategory#assumption> a owl:Class ;
+    rdfs:label "assumption" ;
+    rdfs:subClassOf prj:RaidCategory .
+
+<https://w3id.org/polymath/project-kernel#RaidCategory#dependency> a owl:Class ;
+    rdfs:label "dependency" ;
+    rdfs:subClassOf prj:RaidCategory .
+
+<https://w3id.org/polymath/project-kernel#RaidCategory#issue> a owl:Class ;
+    rdfs:label "issue" ;
+    rdfs:subClassOf prj:RaidCategory .
+
+<https://w3id.org/polymath/project-kernel#RaidCategory#risk> a owl:Class ;
+    rdfs:label "risk" ;
+    rdfs:subClassOf prj:RaidCategory .
+
+prj:baselines a owl:ObjectProperty ;
+    rdfs:label "baselines" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:change_requests a owl:ObjectProperty ;
+    rdfs:label "change_requests" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:raid_entries a owl:ObjectProperty ;
+    rdfs:label "raid_entries" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:stage_gates a owl:DatatypeProperty ;
+    rdfs:label "stage_gates" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:stakeholders a owl:ObjectProperty ;
+    rdfs:label "stakeholders" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:work_item_ids a owl:DatatypeProperty ;
+    rdfs:label "work_item_ids" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:work_packages a owl:ObjectProperty ;
+    rdfs:label "work_packages" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:actual_cost_usd a owl:DatatypeProperty ;
+    rdfs:label "actual_cost_usd" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:baseline_bac_usd a owl:DatatypeProperty ;
+    rdfs:label "baseline_bac_usd" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:baseline_duration_ms a owl:DatatypeProperty ;
+    rdfs:label "baseline_duration_ms" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:baseline_id a owl:DatatypeProperty ;
+    rdfs:label "baseline_id" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:budget_at_completion_usd a owl:DatatypeProperty ;
+    rdfs:label "budget_at_completion_usd" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:business_case_summary a owl:DatatypeProperty ;
+    rdfs:label "business_case_summary" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:category a owl:ObjectProperty ;
+    rdfs:label "category" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:cost_delta_usd a owl:DatatypeProperty ;
+    rdfs:label "cost_delta_usd" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:cost_tolerance_pct a owl:DatatypeProperty ;
+    rdfs:label "cost_tolerance_pct" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:cr_id a owl:DatatypeProperty ;
+    rdfs:label "cr_id" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:decision_note a owl:DatatypeProperty ;
+    rdfs:label "decision_note" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:envelope a owl:ObjectProperty ;
+    rdfs:label "envelope" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:frozen_at_utc a owl:DatatypeProperty ;
+    rdfs:label "frozen_at_utc" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:generated_at a owl:DatatypeProperty ;
+    rdfs:label "generated_at" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:interest_level a owl:DatatypeProperty ;
+    rdfs:label "interest_level" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:mitigation a owl:DatatypeProperty ;
+    rdfs:label "mitigation" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:most_likely_ms a owl:DatatypeProperty ;
+    rdfs:label "most_likely_ms" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:optimistic_ms a owl:DatatypeProperty ;
+    rdfs:label "optimistic_ms" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:owner_role a owl:DatatypeProperty ;
+    rdfs:label "owner_role" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:pessimistic_ms a owl:DatatypeProperty ;
+    rdfs:label "pessimistic_ms" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:planned_cost_usd a owl:DatatypeProperty ;
+    rdfs:label "planned_cost_usd" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:power_level a owl:DatatypeProperty ;
+    rdfs:label "power_level" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:project_id a owl:DatatypeProperty ;
+    rdfs:label "project_id" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:raci_default a owl:ObjectProperty ;
+    rdfs:label "raci_default" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:reason a owl:DatatypeProperty ;
+    rdfs:label "reason" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:requested_by_role a owl:DatatypeProperty ;
+    rdfs:label "requested_by_role" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:role_id a owl:DatatypeProperty ;
+    rdfs:label "role_id" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:schedule_delta_ms a owl:DatatypeProperty ;
+    rdfs:label "schedule_delta_ms" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:schedule_tolerance_pct a owl:DatatypeProperty ;
+    rdfs:label "schedule_tolerance_pct" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:schema_version a owl:DatatypeProperty ;
+    rdfs:label "schema_version" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:severity a owl:DatatypeProperty ;
+    rdfs:label "severity" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:snapshot_hash a owl:DatatypeProperty ;
+    rdfs:label "snapshot_hash" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:source_ref a owl:DatatypeProperty ;
+    rdfs:label "source_ref" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:stale_impact_count a owl:DatatypeProperty ;
+    rdfs:label "stale_impact_count" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:status a owl:ObjectProperty ;
+    rdfs:label "status" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:target_finish_ms a owl:DatatypeProperty ;
+    rdfs:label "target_finish_ms" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:target_roi_pct a owl:DatatypeProperty ;
+    rdfs:label "target_roi_pct" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:work_package_id a owl:DatatypeProperty ;
+    rdfs:label "work_package_id" ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> .
+
+prj:ChangeRequestStatus a owl:Class ;
+    rdfs:label "ChangeRequestStatus" ;
+    owl:unionOf ( <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#proposed> <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#under_review> <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#approved> <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#rejected> ) ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#approved>,
+        <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#proposed>,
+        <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#rejected>,
+        <https://w3id.org/polymath/project-kernel#ChangeRequestStatus#under_review> .
+
+prj:RaciRole a owl:Class ;
+    rdfs:label "RaciRole" ;
+    owl:unionOf ( <https://w3id.org/polymath/project-kernel#RaciRole#R> <https://w3id.org/polymath/project-kernel#RaciRole#A> <https://w3id.org/polymath/project-kernel#RaciRole#C> <https://w3id.org/polymath/project-kernel#RaciRole#I> ) ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/project-kernel#RaciRole#A>,
+        <https://w3id.org/polymath/project-kernel#RaciRole#C>,
+        <https://w3id.org/polymath/project-kernel#RaciRole#I>,
+        <https://w3id.org/polymath/project-kernel#RaciRole#R> .
+
+prj:RaidCategory a owl:Class ;
+    rdfs:label "RaidCategory" ;
+    owl:unionOf ( <https://w3id.org/polymath/project-kernel#RaidCategory#risk> <https://w3id.org/polymath/project-kernel#RaidCategory#assumption> <https://w3id.org/polymath/project-kernel#RaidCategory#issue> <https://w3id.org/polymath/project-kernel#RaidCategory#dependency> ) ;
+    skos:inScheme <https://w3id.org/polymath/project-kernel> ;
+    linkml:permissible_values <https://w3id.org/polymath/project-kernel#RaidCategory#assumption>,
+        <https://w3id.org/polymath/project-kernel#RaidCategory#dependency>,
+        <https://w3id.org/polymath/project-kernel#RaidCategory#issue>,
+        <https://w3id.org/polymath/project-kernel#RaidCategory#risk> .
+
+prj:id a owl:DatatypeProperty .
+
+prj:pack_id a owl:DatatypeProperty .
+
+prj:title a owl:DatatypeProperty .
+
+

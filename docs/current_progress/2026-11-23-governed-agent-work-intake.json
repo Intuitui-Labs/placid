@@ -1,0 +1,2126 @@
+{
+  "authorization": "Current user request authorizes implementation and repair of the recorded blocker; no discretionary spend authorized.",
+  "node_request": {
+    "node_id": "placid_workflow_correction_20261123",
+    "title": "Unify canonical agent work and repair zero-spend applicability",
+    "parent_node_id": "placid_agent_workflow_audit_20261123",
+    "layer_depth": 1,
+    "pm": {
+      "goal": "Implement the audited authoritative agent workflow with persistent intake, canonical task binding, compact next actions and explicit zero-spend applicability.",
+      "raw_requirement": "Do rhe implemntation as suh and what needed for the blocked thing?",
+      "scope_approved": true,
+      "budget_cap_usd": 0,
+      "kpis": [
+        "No caller-supplied verified status accepted",
+        "No bound work completes before canonical and QA prerequisites",
+        "Fresh process and subdirectory recover the same work",
+        "Next-action output is bounded and preserves blockers"
+      ],
+      "recorded_items": [
+        "User authorizes implementation and repair of the blocker",
+        "Zero discretionary spending; no purchase authority",
+        "Preserve original incident and failed gate receipts"
+      ]
+    },
+    "ba": {
+      "rule_version": "correction-criteria-1",
+      "acceptance_criteria": [
+        "Zero budget explicitly means no discretionary spending; negative budgets remain invalid; rationale is required.",
+        "Canonical node creation rejects supplied advancement; default intake persists and does not auto-verify.",
+        "Bound work references an existing canonical node and canonical gates constrain execution and completion.",
+        "Root detection works from subdirectories; compact next responses expose current prerequisites and artifact handles.",
+        "Versioned submissions reject stale work; retries do not duplicate intake.",
+        "Regression checks and scoped validation are necessary before runtime acceptance."
+      ],
+      "spec_clauses": [
+        "Use existing canonical store and APIs; change ledger is subordinate execution/evidence state.",
+        "Keep existing demo helpers clearly separate from real work.",
+        "Enforce local workflow prerequisites; do not claim protection against arbitrary filesystem access."
+      ]
+    },
+    "projm": {
+      "owner_role": "Agent workflow implementation",
+      "sla_ms": 0,
+      "dependencies": [
+        "placid_agent_workflow_audit_20261123"
+      ],
+      "escalation_target": "Project owner"
+    },
+    "architect": {
+      "allowed_input_fields": [
+        "canonical_work_id",
+        "expected_version",
+        "intent",
+        "facet_artifact",
+        "qa_evidence"
+      ],
+      "allowed_tools": [
+        "canonical_api",
+        "change_control",
+        "registered_verification"
+      ],
+      "output_fields": [
+        "canonical_status",
+        "next_action",
+        "evidence",
+        "acceptance"
+      ],
+      "tech_stack": {
+        "controller": "Python and FastAPI",
+        "storage": "Existing canonical SQLite plus linked execution ledger",
+        "interface": "CLI and existing audit API"
+      },
+      "c4_components": [
+        "CanonicalGraphStore",
+        "Change Control linked by canonical node ID",
+        "Agent Work facade",
+        "QA policy evaluator"
+      ]
+    },
+    "ux": {
+      "initial_screen_id": "change_audit",
+      "screens": [
+        {
+          "screen_id": "change_audit",
+          "route_path": "/changes",
+          "back_target": null,
+          "error_fallback": "change_audit",
+          "a11y_landmark": "main",
+          "transitions": []
+        }
+      ]
+    },
+    "router": {
+      "enabled_tiers": []
+    },
+    "qa_audit": {
+      "test_assertions": [
+        "Test caller-controlled status rejection",
+        "Test zero-spend applicability",
+        "Test canonical binding and stale transition rejection",
+        "Test fresh-process recovery and bounded next context"
+      ],
+      "receipts": []
+    }
+  },
+  "policy_before": {
+    "condition_id": "fc_pm_budget_positive",
+    "station": "pm",
+    "role": "pm",
+    "name": "budget_cap_usd > 0",
+    "description": "PM budget_cap_usd must be > 0",
+    "operator": "gt",
+    "field_path": "pm.budget_cap_usd",
+    "expected_value": 0.0,
+    "error_message": "PM budget_cap_usd must be > 0",
+    "severity": "blocking",
+    "is_enabled": true,
+    "created_at_utc": "2026-11-22T22:22:10.916474+00:00",
+    "updated_at_utc": "2026-11-22T22:22:10.922254+00:00"
+  },
+  "checklist_before": {
+    "item_id": "chk_pm_2_budget",
+    "station": "pm",
+    "layer_id": "layer_pm_2",
+    "order_index": 2,
+    "title": "Budget allocation cap",
+    "description": "Budget cap USD must be positive",
+    "field_path": "pm.budget_cap_usd",
+    "operator": "gt",
+    "expected_value": 0.0,
+    "is_mandatory": true,
+    "role": "pm"
+  },
+  "policy_after": {
+    "condition_id": "fc_pm_budget_positive",
+    "station": "pm",
+    "role": "pm",
+    "name": "Budget cap is nonnegative (zero prohibits discretionary spending)",
+    "description": "User-authorized zero-spend work is valid; negative allocations are invalid.",
+    "operator": "gte",
+    "field_path": "pm.budget_cap_usd",
+    "expected_value": 0,
+    "error_message": "Budget cap must be nonnegative; zero grants no discretionary spending.",
+    "severity": "blocking",
+    "is_enabled": true,
+    "created_at_utc": "2026-11-22T22:22:10.916474+00:00",
+    "updated_at_utc": "2026-11-22T23:04:16.130657+00:00"
+  },
+  "checklist_after": {
+    "item_id": "chk_pm_2_budget",
+    "station": "pm",
+    "layer_id": "layer_pm_2",
+    "order_index": 2,
+    "title": "Nonnegative discretionary-spend ceiling",
+    "description": "Zero means no discretionary spending; no fictional positive budget is required.",
+    "field_path": "pm.budget_cap_usd",
+    "operator": "gte",
+    "expected_value": 0,
+    "is_mandatory": true,
+    "role": "pm"
+  },
+  "preimplementation_gate_receipts": [
+    {
+      "advanced": true,
+      "previous_station": "pm",
+      "current_station": "ba",
+      "gate_receipt": {
+        "station": "pm",
+        "passed": true,
+        "checked_at_utc": "2026-11-22T23:04:16.140846+00:00",
+        "checks": [
+          "Budget cap is nonnegative (zero prohibits discretionary spending)",
+          "goal non-empty",
+          "kpis >= 1",
+          "scope_approved == true",
+          "Checklist:Scope & Intent:Goal definition",
+          "Checklist:Scope & Intent:Requirement capture",
+          "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+          "Checklist:Budget & SLA Guardrails:Nonnegative discretionary-spend ceiling",
+          "Checklist:Product Sign-off:Scope approval boolean"
+        ],
+        "errors": [],
+        "layers": [
+          {
+            "layer_id": "layer_pm_1",
+            "layer_num": 1,
+            "name": "Scope & Intent",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_pm_1_goal",
+                "title": "Goal definition",
+                "field_path": "pm.goal",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              },
+              {
+                "item_id": "chk_pm_1_recorded_items",
+                "title": "Requirement capture",
+                "field_path": "pm.recorded_items",
+                "is_mandatory": false,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_pm_2",
+            "layer_num": 2,
+            "name": "Budget & SLA Guardrails",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_pm_2_kpis",
+                "title": "Measurable KPIs defined",
+                "field_path": "pm.kpis",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              },
+              {
+                "item_id": "chk_pm_2_budget",
+                "title": "Nonnegative discretionary-spend ceiling",
+                "field_path": "pm.budget_cap_usd",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_pm_3",
+            "layer_num": 3,
+            "name": "Product Sign-off",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_pm_3_approval",
+                "title": "Scope approval boolean",
+                "field_path": "pm.scope_approved",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          }
+        ]
+      },
+      "facet_etags": {
+        "pm": "fnv1a64:cb4366b666186e7c",
+        "ba": "fnv1a64:491b8429d0705731",
+        "projm": "fnv1a64:0b227d6797f37c3f",
+        "architect": "fnv1a64:6e8dccfdcee917a6",
+        "ux": "fnv1a64:4a94ff45f9241ccd",
+        "router": "fnv1a64:af6082e103ab30e1",
+        "qa_audit": "fnv1a64:e654383cc9949a94"
+      },
+      "node": {
+        "node_id": "placid_workflow_correction_20261123",
+        "title": "Unify canonical agent work and repair zero-spend applicability",
+        "parent_node_id": "placid_agent_workflow_audit_20261123",
+        "layer_depth": 1,
+        "pm": {
+          "goal": "Implement the audited authoritative agent workflow with persistent intake, canonical task binding, compact next actions and explicit zero-spend applicability.",
+          "kpis": [
+            "No caller-supplied verified status accepted",
+            "No bound work completes before canonical and QA prerequisites",
+            "Fresh process and subdirectory recover the same work",
+            "Next-action output is bounded and preserves blockers"
+          ],
+          "budget_cap_usd": 0.0,
+          "scope_approved": true,
+          "raw_requirement": "Do rhe implemntation as suh and what needed for the blocked thing?",
+          "recorded_items": [
+            "User authorizes implementation and repair of the blocker",
+            "Zero discretionary spending; no purchase authority",
+            "Preserve original incident and failed gate receipts"
+          ]
+        },
+        "ba": {
+          "rule_version": "correction-criteria-1",
+          "acceptance_criteria": [
+            "Zero budget explicitly means no discretionary spending; negative budgets remain invalid; rationale is required.",
+            "Canonical node creation rejects supplied advancement; default intake persists and does not auto-verify.",
+            "Bound work references an existing canonical node and canonical gates constrain execution and completion.",
+            "Root detection works from subdirectories; compact next responses expose current prerequisites and artifact handles.",
+            "Versioned submissions reject stale work; retries do not duplicate intake.",
+            "Regression checks and scoped validation are necessary before runtime acceptance."
+          ],
+          "spec_clauses": [
+            "Use existing canonical store and APIs; change ledger is subordinate execution/evidence state.",
+            "Keep existing demo helpers clearly separate from real work.",
+            "Enforce local workflow prerequisites; do not claim protection against arbitrary filesystem access."
+          ],
+          "jdm_decision_model": null
+        },
+        "projm": {
+          "owner_role": "Agent workflow implementation",
+          "sla_ms": 0,
+          "dependencies": [
+            "placid_agent_workflow_audit_20261123"
+          ],
+          "escalation_target": "Project owner"
+        },
+        "architect": {
+          "allowed_input_fields": [
+            "canonical_work_id",
+            "expected_version",
+            "intent",
+            "facet_artifact",
+            "qa_evidence"
+          ],
+          "allowed_tools": [
+            "canonical_api",
+            "change_control",
+            "registered_verification"
+          ],
+          "output_fields": [
+            "canonical_status",
+            "next_action",
+            "evidence",
+            "acceptance"
+          ],
+          "tech_stack": {
+            "controller": "Python and FastAPI",
+            "storage": "Existing canonical SQLite plus linked execution ledger",
+            "interface": "CLI and existing audit API"
+          },
+          "c4_components": [
+            "CanonicalGraphStore",
+            "Change Control linked by canonical node ID",
+            "Agent Work facade",
+            "QA policy evaluator"
+          ]
+        },
+        "ux": {
+          "initial_screen_id": "change_audit",
+          "screens": [
+            {
+              "screen_id": "change_audit",
+              "route_path": "/changes",
+              "back_target": null,
+              "error_fallback": "change_audit",
+              "a11y_landmark": "main",
+              "transitions": []
+            }
+          ]
+        },
+        "router": {
+          "enabled_tiers": [],
+          "slm_confidence_threshold": 0.85,
+          "hitl_blast_radius_usd": 25000.0
+        },
+        "qa_audit": {
+          "test_assertions": [
+            "Test caller-controlled status rejection",
+            "Test zero-spend applicability",
+            "Test canonical binding and stale transition rejection",
+            "Test fresh-process recovery and bounded next context"
+          ],
+          "receipts": []
+        },
+        "station_status": {
+          "current_station": "ba",
+          "gate_history": [
+            {
+              "station": "pm",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.140846+00:00",
+              "checks": [
+                "Budget cap is nonnegative (zero prohibits discretionary spending)",
+                "goal non-empty",
+                "kpis >= 1",
+                "scope_approved == true",
+                "Checklist:Scope & Intent:Goal definition",
+                "Checklist:Scope & Intent:Requirement capture",
+                "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+                "Checklist:Budget & SLA Guardrails:Nonnegative discretionary-spend ceiling",
+                "Checklist:Product Sign-off:Scope approval boolean"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_pm_1",
+                  "layer_num": 1,
+                  "name": "Scope & Intent",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_1_goal",
+                      "title": "Goal definition",
+                      "field_path": "pm.goal",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_1_recorded_items",
+                      "title": "Requirement capture",
+                      "field_path": "pm.recorded_items",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_2",
+                  "layer_num": 2,
+                  "name": "Budget & SLA Guardrails",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_2_kpis",
+                      "title": "Measurable KPIs defined",
+                      "field_path": "pm.kpis",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_2_budget",
+                      "title": "Nonnegative discretionary-spend ceiling",
+                      "field_path": "pm.budget_cap_usd",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_3",
+                  "layer_num": 3,
+                  "name": "Product Sign-off",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_3_approval",
+                      "title": "Scope approval boolean",
+                      "field_path": "pm.scope_approved",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "advanced": true,
+      "previous_station": "ba",
+      "current_station": "architect",
+      "gate_receipt": {
+        "station": "ba",
+        "passed": true,
+        "checked_at_utc": "2026-11-22T23:04:16.153108+00:00",
+        "checks": [
+          "acceptance_criteria >= 1",
+          "Checklist:Functional Criteria:Acceptance criteria declared",
+          "Checklist:Specification Detail:Spec clauses detailed",
+          "Checklist:Decision Logic & Invariants:JDM Decision model structured",
+          "JDM validates in Rust zen-engine",
+          "r_fallback_router last"
+        ],
+        "errors": [],
+        "layers": [
+          {
+            "layer_id": "layer_ba_1",
+            "layer_num": 1,
+            "name": "Functional Criteria",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_ba_1_criteria",
+                "title": "Acceptance criteria declared",
+                "field_path": "ba.acceptance_criteria",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_ba_2",
+            "layer_num": 2,
+            "name": "Specification Detail",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_ba_2_specs",
+                "title": "Spec clauses detailed",
+                "field_path": "ba.spec_clauses",
+                "is_mandatory": false,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_ba_3",
+            "layer_num": 3,
+            "name": "Decision Logic & Invariants",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_ba_3_jdm",
+                "title": "JDM Decision model structured",
+                "field_path": "ba.jdm_decision_model",
+                "is_mandatory": false,
+                "passed": false,
+                "message": "Checklist item 'JDM Decision model structured' failed on path 'ba.jdm_decision_model'"
+              }
+            ]
+          }
+        ]
+      },
+      "facet_etags": {
+        "pm": "fnv1a64:cb4366b666186e7c",
+        "ba": "fnv1a64:491b8429d0705731",
+        "projm": "fnv1a64:0b227d6797f37c3f",
+        "architect": "fnv1a64:6e8dccfdcee917a6",
+        "ux": "fnv1a64:4a94ff45f9241ccd",
+        "router": "fnv1a64:af6082e103ab30e1",
+        "qa_audit": "fnv1a64:e654383cc9949a94"
+      },
+      "node": {
+        "node_id": "placid_workflow_correction_20261123",
+        "title": "Unify canonical agent work and repair zero-spend applicability",
+        "parent_node_id": "placid_agent_workflow_audit_20261123",
+        "layer_depth": 1,
+        "pm": {
+          "goal": "Implement the audited authoritative agent workflow with persistent intake, canonical task binding, compact next actions and explicit zero-spend applicability.",
+          "kpis": [
+            "No caller-supplied verified status accepted",
+            "No bound work completes before canonical and QA prerequisites",
+            "Fresh process and subdirectory recover the same work",
+            "Next-action output is bounded and preserves blockers"
+          ],
+          "budget_cap_usd": 0.0,
+          "scope_approved": true,
+          "raw_requirement": "Do rhe implemntation as suh and what needed for the blocked thing?",
+          "recorded_items": [
+            "User authorizes implementation and repair of the blocker",
+            "Zero discretionary spending; no purchase authority",
+            "Preserve original incident and failed gate receipts"
+          ]
+        },
+        "ba": {
+          "rule_version": "correction-criteria-1",
+          "acceptance_criteria": [
+            "Zero budget explicitly means no discretionary spending; negative budgets remain invalid; rationale is required.",
+            "Canonical node creation rejects supplied advancement; default intake persists and does not auto-verify.",
+            "Bound work references an existing canonical node and canonical gates constrain execution and completion.",
+            "Root detection works from subdirectories; compact next responses expose current prerequisites and artifact handles.",
+            "Versioned submissions reject stale work; retries do not duplicate intake.",
+            "Regression checks and scoped validation are necessary before runtime acceptance."
+          ],
+          "spec_clauses": [
+            "Use existing canonical store and APIs; change ledger is subordinate execution/evidence state.",
+            "Keep existing demo helpers clearly separate from real work.",
+            "Enforce local workflow prerequisites; do not claim protection against arbitrary filesystem access."
+          ],
+          "jdm_decision_model": null
+        },
+        "projm": {
+          "owner_role": "Agent workflow implementation",
+          "sla_ms": 0,
+          "dependencies": [
+            "placid_agent_workflow_audit_20261123"
+          ],
+          "escalation_target": "Project owner"
+        },
+        "architect": {
+          "allowed_input_fields": [
+            "canonical_work_id",
+            "expected_version",
+            "intent",
+            "facet_artifact",
+            "qa_evidence"
+          ],
+          "allowed_tools": [
+            "canonical_api",
+            "change_control",
+            "registered_verification"
+          ],
+          "output_fields": [
+            "canonical_status",
+            "next_action",
+            "evidence",
+            "acceptance"
+          ],
+          "tech_stack": {
+            "controller": "Python and FastAPI",
+            "storage": "Existing canonical SQLite plus linked execution ledger",
+            "interface": "CLI and existing audit API"
+          },
+          "c4_components": [
+            "CanonicalGraphStore",
+            "Change Control linked by canonical node ID",
+            "Agent Work facade",
+            "QA policy evaluator"
+          ]
+        },
+        "ux": {
+          "initial_screen_id": "change_audit",
+          "screens": [
+            {
+              "screen_id": "change_audit",
+              "route_path": "/changes",
+              "back_target": null,
+              "error_fallback": "change_audit",
+              "a11y_landmark": "main",
+              "transitions": []
+            }
+          ]
+        },
+        "router": {
+          "enabled_tiers": [],
+          "slm_confidence_threshold": 0.85,
+          "hitl_blast_radius_usd": 25000.0
+        },
+        "qa_audit": {
+          "test_assertions": [
+            "Test caller-controlled status rejection",
+            "Test zero-spend applicability",
+            "Test canonical binding and stale transition rejection",
+            "Test fresh-process recovery and bounded next context"
+          ],
+          "receipts": []
+        },
+        "station_status": {
+          "current_station": "architect",
+          "gate_history": [
+            {
+              "station": "pm",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.140846+00:00",
+              "checks": [
+                "Budget cap is nonnegative (zero prohibits discretionary spending)",
+                "goal non-empty",
+                "kpis >= 1",
+                "scope_approved == true",
+                "Checklist:Scope & Intent:Goal definition",
+                "Checklist:Scope & Intent:Requirement capture",
+                "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+                "Checklist:Budget & SLA Guardrails:Nonnegative discretionary-spend ceiling",
+                "Checklist:Product Sign-off:Scope approval boolean"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_pm_1",
+                  "layer_num": 1,
+                  "name": "Scope & Intent",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_1_goal",
+                      "title": "Goal definition",
+                      "field_path": "pm.goal",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_1_recorded_items",
+                      "title": "Requirement capture",
+                      "field_path": "pm.recorded_items",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_2",
+                  "layer_num": 2,
+                  "name": "Budget & SLA Guardrails",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_2_kpis",
+                      "title": "Measurable KPIs defined",
+                      "field_path": "pm.kpis",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_2_budget",
+                      "title": "Nonnegative discretionary-spend ceiling",
+                      "field_path": "pm.budget_cap_usd",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_3",
+                  "layer_num": 3,
+                  "name": "Product Sign-off",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_3_approval",
+                      "title": "Scope approval boolean",
+                      "field_path": "pm.scope_approved",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "station": "ba",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.153108+00:00",
+              "checks": [
+                "acceptance_criteria >= 1",
+                "Checklist:Functional Criteria:Acceptance criteria declared",
+                "Checklist:Specification Detail:Spec clauses detailed",
+                "Checklist:Decision Logic & Invariants:JDM Decision model structured",
+                "JDM validates in Rust zen-engine",
+                "r_fallback_router last"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_ba_1",
+                  "layer_num": 1,
+                  "name": "Functional Criteria",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_1_criteria",
+                      "title": "Acceptance criteria declared",
+                      "field_path": "ba.acceptance_criteria",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ba_2",
+                  "layer_num": 2,
+                  "name": "Specification Detail",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_2_specs",
+                      "title": "Spec clauses detailed",
+                      "field_path": "ba.spec_clauses",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ba_3",
+                  "layer_num": 3,
+                  "name": "Decision Logic & Invariants",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_3_jdm",
+                      "title": "JDM Decision model structured",
+                      "field_path": "ba.jdm_decision_model",
+                      "is_mandatory": false,
+                      "passed": false,
+                      "message": "Checklist item 'JDM Decision model structured' failed on path 'ba.jdm_decision_model'"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "advanced": true,
+      "previous_station": "architect",
+      "current_station": "ux",
+      "gate_receipt": {
+        "station": "architect",
+        "passed": true,
+        "checked_at_utc": "2026-11-22T23:04:16.160930+00:00",
+        "checks": [
+          "allowed_input_fields >= 1",
+          "output_fields >= 1",
+          "tech_stack declared",
+          "allowed_tools >= 1",
+          "Checklist:Boundary & Zero-Trust Contracts:Allowed input fields",
+          "Checklist:Boundary & Zero-Trust Contracts:Output fields contract",
+          "Checklist:Tooling & Capabilities:Allowed tools declared",
+          "Checklist:Tech Stack & Architecture:Tech stack declared",
+          "Checklist:Tech Stack & Architecture:C4 components declared"
+        ],
+        "errors": [],
+        "layers": [
+          {
+            "layer_id": "layer_arch_1",
+            "layer_num": 1,
+            "name": "Boundary & Zero-Trust Contracts",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_arch_1_inputs",
+                "title": "Allowed input fields",
+                "field_path": "architect.allowed_input_fields",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              },
+              {
+                "item_id": "chk_arch_1_outputs",
+                "title": "Output fields contract",
+                "field_path": "architect.output_fields",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_arch_2",
+            "layer_num": 2,
+            "name": "Tooling & Capabilities",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_arch_2_tools",
+                "title": "Allowed tools declared",
+                "field_path": "architect.allowed_tools",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_arch_3",
+            "layer_num": 3,
+            "name": "Tech Stack & Architecture",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_arch_3_stack",
+                "title": "Tech stack declared",
+                "field_path": "architect.tech_stack",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              },
+              {
+                "item_id": "chk_arch_3_c4",
+                "title": "C4 components declared",
+                "field_path": "architect.c4_components",
+                "is_mandatory": false,
+                "passed": true,
+                "message": null
+              }
+            ]
+          }
+        ]
+      },
+      "facet_etags": {
+        "pm": "fnv1a64:cb4366b666186e7c",
+        "ba": "fnv1a64:491b8429d0705731",
+        "projm": "fnv1a64:0b227d6797f37c3f",
+        "architect": "fnv1a64:6e8dccfdcee917a6",
+        "ux": "fnv1a64:4a94ff45f9241ccd",
+        "router": "fnv1a64:af6082e103ab30e1",
+        "qa_audit": "fnv1a64:e654383cc9949a94"
+      },
+      "node": {
+        "node_id": "placid_workflow_correction_20261123",
+        "title": "Unify canonical agent work and repair zero-spend applicability",
+        "parent_node_id": "placid_agent_workflow_audit_20261123",
+        "layer_depth": 1,
+        "pm": {
+          "goal": "Implement the audited authoritative agent workflow with persistent intake, canonical task binding, compact next actions and explicit zero-spend applicability.",
+          "kpis": [
+            "No caller-supplied verified status accepted",
+            "No bound work completes before canonical and QA prerequisites",
+            "Fresh process and subdirectory recover the same work",
+            "Next-action output is bounded and preserves blockers"
+          ],
+          "budget_cap_usd": 0.0,
+          "scope_approved": true,
+          "raw_requirement": "Do rhe implemntation as suh and what needed for the blocked thing?",
+          "recorded_items": [
+            "User authorizes implementation and repair of the blocker",
+            "Zero discretionary spending; no purchase authority",
+            "Preserve original incident and failed gate receipts"
+          ]
+        },
+        "ba": {
+          "rule_version": "correction-criteria-1",
+          "acceptance_criteria": [
+            "Zero budget explicitly means no discretionary spending; negative budgets remain invalid; rationale is required.",
+            "Canonical node creation rejects supplied advancement; default intake persists and does not auto-verify.",
+            "Bound work references an existing canonical node and canonical gates constrain execution and completion.",
+            "Root detection works from subdirectories; compact next responses expose current prerequisites and artifact handles.",
+            "Versioned submissions reject stale work; retries do not duplicate intake.",
+            "Regression checks and scoped validation are necessary before runtime acceptance."
+          ],
+          "spec_clauses": [
+            "Use existing canonical store and APIs; change ledger is subordinate execution/evidence state.",
+            "Keep existing demo helpers clearly separate from real work.",
+            "Enforce local workflow prerequisites; do not claim protection against arbitrary filesystem access."
+          ],
+          "jdm_decision_model": null
+        },
+        "projm": {
+          "owner_role": "Agent workflow implementation",
+          "sla_ms": 0,
+          "dependencies": [
+            "placid_agent_workflow_audit_20261123"
+          ],
+          "escalation_target": "Project owner"
+        },
+        "architect": {
+          "allowed_input_fields": [
+            "canonical_work_id",
+            "expected_version",
+            "intent",
+            "facet_artifact",
+            "qa_evidence"
+          ],
+          "allowed_tools": [
+            "canonical_api",
+            "change_control",
+            "registered_verification"
+          ],
+          "output_fields": [
+            "canonical_status",
+            "next_action",
+            "evidence",
+            "acceptance"
+          ],
+          "tech_stack": {
+            "controller": "Python and FastAPI",
+            "storage": "Existing canonical SQLite plus linked execution ledger",
+            "interface": "CLI and existing audit API"
+          },
+          "c4_components": [
+            "CanonicalGraphStore",
+            "Change Control linked by canonical node ID",
+            "Agent Work facade",
+            "QA policy evaluator"
+          ]
+        },
+        "ux": {
+          "initial_screen_id": "change_audit",
+          "screens": [
+            {
+              "screen_id": "change_audit",
+              "route_path": "/changes",
+              "back_target": null,
+              "error_fallback": "change_audit",
+              "a11y_landmark": "main",
+              "transitions": []
+            }
+          ]
+        },
+        "router": {
+          "enabled_tiers": [],
+          "slm_confidence_threshold": 0.85,
+          "hitl_blast_radius_usd": 25000.0
+        },
+        "qa_audit": {
+          "test_assertions": [
+            "Test caller-controlled status rejection",
+            "Test zero-spend applicability",
+            "Test canonical binding and stale transition rejection",
+            "Test fresh-process recovery and bounded next context"
+          ],
+          "receipts": []
+        },
+        "station_status": {
+          "current_station": "ux",
+          "gate_history": [
+            {
+              "station": "pm",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.140846+00:00",
+              "checks": [
+                "Budget cap is nonnegative (zero prohibits discretionary spending)",
+                "goal non-empty",
+                "kpis >= 1",
+                "scope_approved == true",
+                "Checklist:Scope & Intent:Goal definition",
+                "Checklist:Scope & Intent:Requirement capture",
+                "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+                "Checklist:Budget & SLA Guardrails:Nonnegative discretionary-spend ceiling",
+                "Checklist:Product Sign-off:Scope approval boolean"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_pm_1",
+                  "layer_num": 1,
+                  "name": "Scope & Intent",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_1_goal",
+                      "title": "Goal definition",
+                      "field_path": "pm.goal",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_1_recorded_items",
+                      "title": "Requirement capture",
+                      "field_path": "pm.recorded_items",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_2",
+                  "layer_num": 2,
+                  "name": "Budget & SLA Guardrails",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_2_kpis",
+                      "title": "Measurable KPIs defined",
+                      "field_path": "pm.kpis",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_2_budget",
+                      "title": "Nonnegative discretionary-spend ceiling",
+                      "field_path": "pm.budget_cap_usd",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_3",
+                  "layer_num": 3,
+                  "name": "Product Sign-off",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_3_approval",
+                      "title": "Scope approval boolean",
+                      "field_path": "pm.scope_approved",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "station": "ba",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.153108+00:00",
+              "checks": [
+                "acceptance_criteria >= 1",
+                "Checklist:Functional Criteria:Acceptance criteria declared",
+                "Checklist:Specification Detail:Spec clauses detailed",
+                "Checklist:Decision Logic & Invariants:JDM Decision model structured",
+                "JDM validates in Rust zen-engine",
+                "r_fallback_router last"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_ba_1",
+                  "layer_num": 1,
+                  "name": "Functional Criteria",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_1_criteria",
+                      "title": "Acceptance criteria declared",
+                      "field_path": "ba.acceptance_criteria",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ba_2",
+                  "layer_num": 2,
+                  "name": "Specification Detail",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_2_specs",
+                      "title": "Spec clauses detailed",
+                      "field_path": "ba.spec_clauses",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ba_3",
+                  "layer_num": 3,
+                  "name": "Decision Logic & Invariants",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_3_jdm",
+                      "title": "JDM Decision model structured",
+                      "field_path": "ba.jdm_decision_model",
+                      "is_mandatory": false,
+                      "passed": false,
+                      "message": "Checklist item 'JDM Decision model structured' failed on path 'ba.jdm_decision_model'"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "station": "architect",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.160930+00:00",
+              "checks": [
+                "allowed_input_fields >= 1",
+                "output_fields >= 1",
+                "tech_stack declared",
+                "allowed_tools >= 1",
+                "Checklist:Boundary & Zero-Trust Contracts:Allowed input fields",
+                "Checklist:Boundary & Zero-Trust Contracts:Output fields contract",
+                "Checklist:Tooling & Capabilities:Allowed tools declared",
+                "Checklist:Tech Stack & Architecture:Tech stack declared",
+                "Checklist:Tech Stack & Architecture:C4 components declared"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_arch_1",
+                  "layer_num": 1,
+                  "name": "Boundary & Zero-Trust Contracts",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_arch_1_inputs",
+                      "title": "Allowed input fields",
+                      "field_path": "architect.allowed_input_fields",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_arch_1_outputs",
+                      "title": "Output fields contract",
+                      "field_path": "architect.output_fields",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_arch_2",
+                  "layer_num": 2,
+                  "name": "Tooling & Capabilities",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_arch_2_tools",
+                      "title": "Allowed tools declared",
+                      "field_path": "architect.allowed_tools",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_arch_3",
+                  "layer_num": 3,
+                  "name": "Tech Stack & Architecture",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_arch_3_stack",
+                      "title": "Tech stack declared",
+                      "field_path": "architect.tech_stack",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_arch_3_c4",
+                      "title": "C4 components declared",
+                      "field_path": "architect.c4_components",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "advanced": true,
+      "previous_station": "ux",
+      "current_station": "runtime",
+      "gate_receipt": {
+        "station": "ux",
+        "passed": true,
+        "checked_at_utc": "2026-11-22T23:04:16.168875+00:00",
+        "checks": [
+          "Checklist:Screen Layouts & Routes:Screens defined",
+          "Checklist:Interaction & Transitions:Initial screen declared",
+          "Checklist:Accessibility & Resilience:Accessibility landmark defined",
+          "screens reachable",
+          "non-initial back_target valid",
+          "a11y_landmark present"
+        ],
+        "errors": [],
+        "layers": [
+          {
+            "layer_id": "layer_ux_1",
+            "layer_num": 1,
+            "name": "Screen Layouts & Routes",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_ux_1_screens",
+                "title": "Screens defined",
+                "field_path": "ux.screens",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_ux_2",
+            "layer_num": 2,
+            "name": "Interaction & Transitions",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_ux_2_initial",
+                "title": "Initial screen declared",
+                "field_path": "ux.initial_screen_id",
+                "is_mandatory": true,
+                "passed": true,
+                "message": null
+              }
+            ]
+          },
+          {
+            "layer_id": "layer_ux_3",
+            "layer_num": 3,
+            "name": "Accessibility & Resilience",
+            "passed": true,
+            "items": [
+              {
+                "item_id": "chk_ux_3_a11y",
+                "title": "Accessibility landmark defined",
+                "field_path": "ux.screens",
+                "is_mandatory": false,
+                "passed": true,
+                "message": null
+              }
+            ]
+          }
+        ]
+      },
+      "facet_etags": {
+        "pm": "fnv1a64:cb4366b666186e7c",
+        "ba": "fnv1a64:491b8429d0705731",
+        "projm": "fnv1a64:0b227d6797f37c3f",
+        "architect": "fnv1a64:6e8dccfdcee917a6",
+        "ux": "fnv1a64:4a94ff45f9241ccd",
+        "router": "fnv1a64:af6082e103ab30e1",
+        "qa_audit": "fnv1a64:e654383cc9949a94"
+      },
+      "node": {
+        "node_id": "placid_workflow_correction_20261123",
+        "title": "Unify canonical agent work and repair zero-spend applicability",
+        "parent_node_id": "placid_agent_workflow_audit_20261123",
+        "layer_depth": 1,
+        "pm": {
+          "goal": "Implement the audited authoritative agent workflow with persistent intake, canonical task binding, compact next actions and explicit zero-spend applicability.",
+          "kpis": [
+            "No caller-supplied verified status accepted",
+            "No bound work completes before canonical and QA prerequisites",
+            "Fresh process and subdirectory recover the same work",
+            "Next-action output is bounded and preserves blockers"
+          ],
+          "budget_cap_usd": 0.0,
+          "scope_approved": true,
+          "raw_requirement": "Do rhe implemntation as suh and what needed for the blocked thing?",
+          "recorded_items": [
+            "User authorizes implementation and repair of the blocker",
+            "Zero discretionary spending; no purchase authority",
+            "Preserve original incident and failed gate receipts"
+          ]
+        },
+        "ba": {
+          "rule_version": "correction-criteria-1",
+          "acceptance_criteria": [
+            "Zero budget explicitly means no discretionary spending; negative budgets remain invalid; rationale is required.",
+            "Canonical node creation rejects supplied advancement; default intake persists and does not auto-verify.",
+            "Bound work references an existing canonical node and canonical gates constrain execution and completion.",
+            "Root detection works from subdirectories; compact next responses expose current prerequisites and artifact handles.",
+            "Versioned submissions reject stale work; retries do not duplicate intake.",
+            "Regression checks and scoped validation are necessary before runtime acceptance."
+          ],
+          "spec_clauses": [
+            "Use existing canonical store and APIs; change ledger is subordinate execution/evidence state.",
+            "Keep existing demo helpers clearly separate from real work.",
+            "Enforce local workflow prerequisites; do not claim protection against arbitrary filesystem access."
+          ],
+          "jdm_decision_model": null
+        },
+        "projm": {
+          "owner_role": "Agent workflow implementation",
+          "sla_ms": 0,
+          "dependencies": [
+            "placid_agent_workflow_audit_20261123"
+          ],
+          "escalation_target": "Project owner"
+        },
+        "architect": {
+          "allowed_input_fields": [
+            "canonical_work_id",
+            "expected_version",
+            "intent",
+            "facet_artifact",
+            "qa_evidence"
+          ],
+          "allowed_tools": [
+            "canonical_api",
+            "change_control",
+            "registered_verification"
+          ],
+          "output_fields": [
+            "canonical_status",
+            "next_action",
+            "evidence",
+            "acceptance"
+          ],
+          "tech_stack": {
+            "controller": "Python and FastAPI",
+            "storage": "Existing canonical SQLite plus linked execution ledger",
+            "interface": "CLI and existing audit API"
+          },
+          "c4_components": [
+            "CanonicalGraphStore",
+            "Change Control linked by canonical node ID",
+            "Agent Work facade",
+            "QA policy evaluator"
+          ]
+        },
+        "ux": {
+          "initial_screen_id": "change_audit",
+          "screens": [
+            {
+              "screen_id": "change_audit",
+              "route_path": "/changes",
+              "back_target": null,
+              "error_fallback": "change_audit",
+              "a11y_landmark": "main",
+              "transitions": []
+            }
+          ]
+        },
+        "router": {
+          "enabled_tiers": [],
+          "slm_confidence_threshold": 0.85,
+          "hitl_blast_radius_usd": 25000.0
+        },
+        "qa_audit": {
+          "test_assertions": [
+            "Test caller-controlled status rejection",
+            "Test zero-spend applicability",
+            "Test canonical binding and stale transition rejection",
+            "Test fresh-process recovery and bounded next context"
+          ],
+          "receipts": []
+        },
+        "station_status": {
+          "current_station": "runtime",
+          "gate_history": [
+            {
+              "station": "pm",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.140846+00:00",
+              "checks": [
+                "Budget cap is nonnegative (zero prohibits discretionary spending)",
+                "goal non-empty",
+                "kpis >= 1",
+                "scope_approved == true",
+                "Checklist:Scope & Intent:Goal definition",
+                "Checklist:Scope & Intent:Requirement capture",
+                "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+                "Checklist:Budget & SLA Guardrails:Nonnegative discretionary-spend ceiling",
+                "Checklist:Product Sign-off:Scope approval boolean"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_pm_1",
+                  "layer_num": 1,
+                  "name": "Scope & Intent",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_1_goal",
+                      "title": "Goal definition",
+                      "field_path": "pm.goal",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_1_recorded_items",
+                      "title": "Requirement capture",
+                      "field_path": "pm.recorded_items",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_2",
+                  "layer_num": 2,
+                  "name": "Budget & SLA Guardrails",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_2_kpis",
+                      "title": "Measurable KPIs defined",
+                      "field_path": "pm.kpis",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_pm_2_budget",
+                      "title": "Nonnegative discretionary-spend ceiling",
+                      "field_path": "pm.budget_cap_usd",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_pm_3",
+                  "layer_num": 3,
+                  "name": "Product Sign-off",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_pm_3_approval",
+                      "title": "Scope approval boolean",
+                      "field_path": "pm.scope_approved",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "station": "ba",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.153108+00:00",
+              "checks": [
+                "acceptance_criteria >= 1",
+                "Checklist:Functional Criteria:Acceptance criteria declared",
+                "Checklist:Specification Detail:Spec clauses detailed",
+                "Checklist:Decision Logic & Invariants:JDM Decision model structured",
+                "JDM validates in Rust zen-engine",
+                "r_fallback_router last"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_ba_1",
+                  "layer_num": 1,
+                  "name": "Functional Criteria",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_1_criteria",
+                      "title": "Acceptance criteria declared",
+                      "field_path": "ba.acceptance_criteria",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ba_2",
+                  "layer_num": 2,
+                  "name": "Specification Detail",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_2_specs",
+                      "title": "Spec clauses detailed",
+                      "field_path": "ba.spec_clauses",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ba_3",
+                  "layer_num": 3,
+                  "name": "Decision Logic & Invariants",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ba_3_jdm",
+                      "title": "JDM Decision model structured",
+                      "field_path": "ba.jdm_decision_model",
+                      "is_mandatory": false,
+                      "passed": false,
+                      "message": "Checklist item 'JDM Decision model structured' failed on path 'ba.jdm_decision_model'"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "station": "architect",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.160930+00:00",
+              "checks": [
+                "allowed_input_fields >= 1",
+                "output_fields >= 1",
+                "tech_stack declared",
+                "allowed_tools >= 1",
+                "Checklist:Boundary & Zero-Trust Contracts:Allowed input fields",
+                "Checklist:Boundary & Zero-Trust Contracts:Output fields contract",
+                "Checklist:Tooling & Capabilities:Allowed tools declared",
+                "Checklist:Tech Stack & Architecture:Tech stack declared",
+                "Checklist:Tech Stack & Architecture:C4 components declared"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_arch_1",
+                  "layer_num": 1,
+                  "name": "Boundary & Zero-Trust Contracts",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_arch_1_inputs",
+                      "title": "Allowed input fields",
+                      "field_path": "architect.allowed_input_fields",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_arch_1_outputs",
+                      "title": "Output fields contract",
+                      "field_path": "architect.output_fields",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_arch_2",
+                  "layer_num": 2,
+                  "name": "Tooling & Capabilities",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_arch_2_tools",
+                      "title": "Allowed tools declared",
+                      "field_path": "architect.allowed_tools",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_arch_3",
+                  "layer_num": 3,
+                  "name": "Tech Stack & Architecture",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_arch_3_stack",
+                      "title": "Tech stack declared",
+                      "field_path": "architect.tech_stack",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    },
+                    {
+                      "item_id": "chk_arch_3_c4",
+                      "title": "C4 components declared",
+                      "field_path": "architect.c4_components",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "station": "ux",
+              "passed": true,
+              "checked_at_utc": "2026-11-22T23:04:16.168875+00:00",
+              "checks": [
+                "Checklist:Screen Layouts & Routes:Screens defined",
+                "Checklist:Interaction & Transitions:Initial screen declared",
+                "Checklist:Accessibility & Resilience:Accessibility landmark defined",
+                "screens reachable",
+                "non-initial back_target valid",
+                "a11y_landmark present"
+              ],
+              "errors": [],
+              "layers": [
+                {
+                  "layer_id": "layer_ux_1",
+                  "layer_num": 1,
+                  "name": "Screen Layouts & Routes",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ux_1_screens",
+                      "title": "Screens defined",
+                      "field_path": "ux.screens",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ux_2",
+                  "layer_num": 2,
+                  "name": "Interaction & Transitions",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ux_2_initial",
+                      "title": "Initial screen declared",
+                      "field_path": "ux.initial_screen_id",
+                      "is_mandatory": true,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                },
+                {
+                  "layer_id": "layer_ux_3",
+                  "layer_num": 3,
+                  "name": "Accessibility & Resilience",
+                  "passed": true,
+                  "items": [
+                    {
+                      "item_id": "chk_ux_3_a11y",
+                      "title": "Accessibility landmark defined",
+                      "field_path": "ux.screens",
+                      "is_mandatory": false,
+                      "passed": true,
+                      "message": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "node_at_implementation_start": {
+    "node_id": "placid_workflow_correction_20261123",
+    "title": "Unify canonical agent work and repair zero-spend applicability",
+    "parent_node_id": "placid_agent_workflow_audit_20261123",
+    "layer_depth": 1,
+    "pm": {
+      "goal": "Implement the audited authoritative agent workflow with persistent intake, canonical task binding, compact next actions and explicit zero-spend applicability.",
+      "kpis": [
+        "No caller-supplied verified status accepted",
+        "No bound work completes before canonical and QA prerequisites",
+        "Fresh process and subdirectory recover the same work",
+        "Next-action output is bounded and preserves blockers"
+      ],
+      "budget_cap_usd": 0.0,
+      "scope_approved": true,
+      "raw_requirement": "Do rhe implemntation as suh and what needed for the blocked thing?",
+      "recorded_items": [
+        "User authorizes implementation and repair of the blocker",
+        "Zero discretionary spending; no purchase authority",
+        "Preserve original incident and failed gate receipts"
+      ]
+    },
+    "ba": {
+      "rule_version": "correction-criteria-1",
+      "acceptance_criteria": [
+        "Zero budget explicitly means no discretionary spending; negative budgets remain invalid; rationale is required.",
+        "Canonical node creation rejects supplied advancement; default intake persists and does not auto-verify.",
+        "Bound work references an existing canonical node and canonical gates constrain execution and completion.",
+        "Root detection works from subdirectories; compact next responses expose current prerequisites and artifact handles.",
+        "Versioned submissions reject stale work; retries do not duplicate intake.",
+        "Regression checks and scoped validation are necessary before runtime acceptance."
+      ],
+      "spec_clauses": [
+        "Use existing canonical store and APIs; change ledger is subordinate execution/evidence state.",
+        "Keep existing demo helpers clearly separate from real work.",
+        "Enforce local workflow prerequisites; do not claim protection against arbitrary filesystem access."
+      ],
+      "jdm_decision_model": null
+    },
+    "projm": {
+      "owner_role": "Agent workflow implementation",
+      "sla_ms": 0,
+      "dependencies": [
+        "placid_agent_workflow_audit_20261123"
+      ],
+      "escalation_target": "Project owner"
+    },
+    "architect": {
+      "allowed_input_fields": [
+        "canonical_work_id",
+        "expected_version",
+        "intent",
+        "facet_artifact",
+        "qa_evidence"
+      ],
+      "allowed_tools": [
+        "canonical_api",
+        "change_control",
+        "registered_verification"
+      ],
+      "output_fields": [
+        "canonical_status",
+        "next_action",
+        "evidence",
+        "acceptance"
+      ],
+      "tech_stack": {
+        "controller": "Python and FastAPI",
+        "storage": "Existing canonical SQLite plus linked execution ledger",
+        "interface": "CLI and existing audit API"
+      },
+      "c4_components": [
+        "CanonicalGraphStore",
+        "Change Control linked by canonical node ID",
+        "Agent Work facade",
+        "QA policy evaluator"
+      ]
+    },
+    "ux": {
+      "initial_screen_id": "change_audit",
+      "screens": [
+        {
+          "screen_id": "change_audit",
+          "route_path": "/changes",
+          "back_target": null,
+          "error_fallback": "change_audit",
+          "a11y_landmark": "main",
+          "transitions": []
+        }
+      ]
+    },
+    "router": {
+      "enabled_tiers": [],
+      "slm_confidence_threshold": 0.85,
+      "hitl_blast_radius_usd": 25000.0
+    },
+    "qa_audit": {
+      "test_assertions": [
+        "Test caller-controlled status rejection",
+        "Test zero-spend applicability",
+        "Test canonical binding and stale transition rejection",
+        "Test fresh-process recovery and bounded next context"
+      ],
+      "receipts": []
+    },
+    "station_status": {
+      "current_station": "runtime",
+      "gate_history": [
+        {
+          "station": "pm",
+          "passed": true,
+          "checked_at_utc": "2026-11-22T23:04:16.140846+00:00",
+          "checks": [
+            "Budget cap is nonnegative (zero prohibits discretionary spending)",
+            "goal non-empty",
+            "kpis >= 1",
+            "scope_approved == true",
+            "Checklist:Scope & Intent:Goal definition",
+            "Checklist:Scope & Intent:Requirement capture",
+            "Checklist:Budget & SLA Guardrails:Measurable KPIs defined",
+            "Checklist:Budget & SLA Guardrails:Nonnegative discretionary-spend ceiling",
+            "Checklist:Product Sign-off:Scope approval boolean"
+          ],
+          "errors": [],
+          "layers": [
+            {
+              "layer_id": "layer_pm_1",
+              "layer_num": 1,
+              "name": "Scope & Intent",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_pm_1_goal",
+                  "title": "Goal definition",
+                  "field_path": "pm.goal",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                },
+                {
+                  "item_id": "chk_pm_1_recorded_items",
+                  "title": "Requirement capture",
+                  "field_path": "pm.recorded_items",
+                  "is_mandatory": false,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_pm_2",
+              "layer_num": 2,
+              "name": "Budget & SLA Guardrails",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_pm_2_kpis",
+                  "title": "Measurable KPIs defined",
+                  "field_path": "pm.kpis",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                },
+                {
+                  "item_id": "chk_pm_2_budget",
+                  "title": "Nonnegative discretionary-spend ceiling",
+                  "field_path": "pm.budget_cap_usd",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_pm_3",
+              "layer_num": 3,
+              "name": "Product Sign-off",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_pm_3_approval",
+                  "title": "Scope approval boolean",
+                  "field_path": "pm.scope_approved",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "station": "ba",
+          "passed": true,
+          "checked_at_utc": "2026-11-22T23:04:16.153108+00:00",
+          "checks": [
+            "acceptance_criteria >= 1",
+            "Checklist:Functional Criteria:Acceptance criteria declared",
+            "Checklist:Specification Detail:Spec clauses detailed",
+            "Checklist:Decision Logic & Invariants:JDM Decision model structured",
+            "JDM validates in Rust zen-engine",
+            "r_fallback_router last"
+          ],
+          "errors": [],
+          "layers": [
+            {
+              "layer_id": "layer_ba_1",
+              "layer_num": 1,
+              "name": "Functional Criteria",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_ba_1_criteria",
+                  "title": "Acceptance criteria declared",
+                  "field_path": "ba.acceptance_criteria",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_ba_2",
+              "layer_num": 2,
+              "name": "Specification Detail",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_ba_2_specs",
+                  "title": "Spec clauses detailed",
+                  "field_path": "ba.spec_clauses",
+                  "is_mandatory": false,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_ba_3",
+              "layer_num": 3,
+              "name": "Decision Logic & Invariants",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_ba_3_jdm",
+                  "title": "JDM Decision model structured",
+                  "field_path": "ba.jdm_decision_model",
+                  "is_mandatory": false,
+                  "passed": false,
+                  "message": "Checklist item 'JDM Decision model structured' failed on path 'ba.jdm_decision_model'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "station": "architect",
+          "passed": true,
+          "checked_at_utc": "2026-11-22T23:04:16.160930+00:00",
+          "checks": [
+            "allowed_input_fields >= 1",
+            "output_fields >= 1",
+            "tech_stack declared",
+            "allowed_tools >= 1",
+            "Checklist:Boundary & Zero-Trust Contracts:Allowed input fields",
+            "Checklist:Boundary & Zero-Trust Contracts:Output fields contract",
+            "Checklist:Tooling & Capabilities:Allowed tools declared",
+            "Checklist:Tech Stack & Architecture:Tech stack declared",
+            "Checklist:Tech Stack & Architecture:C4 components declared"
+          ],
+          "errors": [],
+          "layers": [
+            {
+              "layer_id": "layer_arch_1",
+              "layer_num": 1,
+              "name": "Boundary & Zero-Trust Contracts",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_arch_1_inputs",
+                  "title": "Allowed input fields",
+                  "field_path": "architect.allowed_input_fields",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                },
+                {
+                  "item_id": "chk_arch_1_outputs",
+                  "title": "Output fields contract",
+                  "field_path": "architect.output_fields",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_arch_2",
+              "layer_num": 2,
+              "name": "Tooling & Capabilities",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_arch_2_tools",
+                  "title": "Allowed tools declared",
+                  "field_path": "architect.allowed_tools",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_arch_3",
+              "layer_num": 3,
+              "name": "Tech Stack & Architecture",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_arch_3_stack",
+                  "title": "Tech stack declared",
+                  "field_path": "architect.tech_stack",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                },
+                {
+                  "item_id": "chk_arch_3_c4",
+                  "title": "C4 components declared",
+                  "field_path": "architect.c4_components",
+                  "is_mandatory": false,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "station": "ux",
+          "passed": true,
+          "checked_at_utc": "2026-11-22T23:04:16.168875+00:00",
+          "checks": [
+            "Checklist:Screen Layouts & Routes:Screens defined",
+            "Checklist:Interaction & Transitions:Initial screen declared",
+            "Checklist:Accessibility & Resilience:Accessibility landmark defined",
+            "screens reachable",
+            "non-initial back_target valid",
+            "a11y_landmark present"
+          ],
+          "errors": [],
+          "layers": [
+            {
+              "layer_id": "layer_ux_1",
+              "layer_num": 1,
+              "name": "Screen Layouts & Routes",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_ux_1_screens",
+                  "title": "Screens defined",
+                  "field_path": "ux.screens",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_ux_2",
+              "layer_num": 2,
+              "name": "Interaction & Transitions",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_ux_2_initial",
+                  "title": "Initial screen declared",
+                  "field_path": "ux.initial_screen_id",
+                  "is_mandatory": true,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            },
+            {
+              "layer_id": "layer_ux_3",
+              "layer_num": 3,
+              "name": "Accessibility & Resilience",
+              "passed": true,
+              "items": [
+                {
+                  "item_id": "chk_ux_3_a11y",
+                  "title": "Accessibility landmark defined",
+                  "field_path": "ux.screens",
+                  "is_mandatory": false,
+                  "passed": true,
+                  "message": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facet_etags": {
+      "pm": "fnv1a64:cb4366b666186e7c",
+      "ba": "fnv1a64:491b8429d0705731",
+      "projm": "fnv1a64:0b227d6797f37c3f",
+      "architect": "fnv1a64:6e8dccfdcee917a6",
+      "ux": "fnv1a64:4a94ff45f9241ccd",
+      "router": "fnv1a64:af6082e103ab30e1",
+      "qa_audit": "fnv1a64:e654383cc9949a94"
+    }
+  }
+}

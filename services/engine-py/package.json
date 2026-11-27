@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": ".venv\\Scripts\\python.exe -m pytest test_api.py -q",
-    "dev": ".venv\\Scripts\\python.exe -m http.server 8000 --directory static"
+    "test": ".venv\\Scripts\\python.exe -m pytest -q"
   }
 }

@@ -1,0 +1,343 @@
+{
+  "sources": [
+    {
+      "id": "R01",
+      "title": "CrewAI Flows",
+      "url": "https://docs.crewai.com/v1.15.45/en/concepts/flows",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": "v1.15.45",
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R02",
+      "title": "n8n human review for tools",
+      "url": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools.md",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R03",
+      "title": "n8n press facts",
+      "url": "https://n8n.io/press/",
+      "evidence_type": "vendor-market-statement",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Self-reported funding, licensing and audience; not independent demand or reliability evidence."
+    },
+    {
+      "id": "R04",
+      "title": "n8n Series C",
+      "url": "https://blog.n8n.io/series-c/",
+      "evidence_type": "vendor-announcement",
+      "published_or_updated": "2025-10-09",
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R05",
+      "title": "Dify Human Input node",
+      "url": "https://docs.dify.ai/en/cloud/use-dify/nodes/human-input",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": "Cloud docs",
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R06",
+      "title": "Restate multi-agent orchestration",
+      "url": "https://docs.restate.dev/ai/patterns/multi-agent",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R07",
+      "title": "Flowable AI capabilities",
+      "url": "https://documentation.flowable.com/latest/ai/ai-introduction",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": "Enterprise latest",
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R08",
+      "title": "Workato orchestration",
+      "url": "https://docs.workato.com/agentic/agent-studio/agent-orchestration.html",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R09",
+      "title": "Workato Agent Studio FAQ",
+      "url": "https://docs.workato.com/en/agentic/agent-studio/faqs",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R10",
+      "title": "Appian agents in a process",
+      "url": "https://docs.appian.com/suite/help/26.9/use-agents-in-a-process.html",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": "26.9",
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R11",
+      "title": "Pega Agentic Process Fabric",
+      "url": "https://academy.pega.com/topic/orchestrating-enterprise-agents-pega-agentic-process-fabric/v1/in/111086",
+      "evidence_type": "official-technical-training",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R12",
+      "title": "Pega Case Fabric",
+      "url": "https://academy.pega.com/topic/federating-work-pega-case-fabric/v1/in/110131/111086",
+      "evidence_type": "official-technical-training",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R13",
+      "title": "Celonis Context Model announcement",
+      "url": "https://www.celonis.com/news/article/finally-enterprise-ai-gets-the-context-it-needs-to-succeed-celonis-next-2026",
+      "evidence_type": "vendor-announcement",
+      "published_or_updated": "2026 event; exact publication date not established",
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Announcement describes product direction; implementation and general availability not independently established."
+    },
+    {
+      "id": "R14",
+      "title": "OPA overview",
+      "url": "https://www.openpolicyagent.org/docs",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R15",
+      "title": "OPA agent tool calling",
+      "url": "https://www.openpolicyagent.org/docs/agent-tool-calling",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R16",
+      "title": "Graphiti overview",
+      "url": "https://help.getzep.com/v4/graphiti/getting-started/overview",
+      "evidence_type": "technical-docs",
+      "published_or_updated": null,
+      "channel_or_version": "v4",
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R17",
+      "title": "OpenSpec repository",
+      "url": "https://github.com/Fission-AI/OpenSpec",
+      "evidence_type": "official-repository",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "R18",
+      "title": "OpenSpec schema",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml",
+      "evidence_type": "official-repository",
+      "published_or_updated": null,
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Documentation evidence; no hands-on validation."
+    },
+    {
+      "id": "M01",
+      "title": "Gartner BOAT Critical Capabilities abstract",
+      "url": "https://gcomdr.pdo.aws.gartner.com/en/documents/8384781",
+      "evidence_type": "analyst-public-abstract",
+      "published_or_updated": "2026-09-15",
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Public abstract only; paid rankings and full methods not reviewed."
+    },
+    {
+      "id": "M02",
+      "title": "Stack Overflow 2026 AI trust survey",
+      "url": "https://survey.stackoverflow.co/2026/ai/data/ai-trust",
+      "evidence_type": "primary-survey",
+      "published_or_updated": "2026",
+      "channel_or_version": null,
+      "retrieved": "2026-11-24",
+      "limits": "Self-selected developer survey; question n=14304. Not market share, willingness to pay or causal proof."
+    }
+  ],
+  "products": [
+    {
+      "name": "CrewAI",
+      "category": "Developer frameworks",
+      "mechanism": "Flows provide typed state, event-driven start/listen/router methods and persisted snapshots. Crews can run inside a surrounding flow; role-based delegation is only part of the framework.",
+      "limits": "Persisted state does not establish complete requirements or authoritative procedure knowledge; persistence configuration and recovery behaviour need testing.",
+      "access": "Developer SDK and commercial platform; commercial entitlement and total costs not assessed.",
+      "sources": [
+        "R01"
+      ],
+      "placid_priority": "Study as a worker/flow adapter, not a novel institution by itself."
+    },
+    {
+      "name": "n8n",
+      "category": "Workflow and integration",
+      "mechanism": "Workflow can pause before a selected AI tool call; approval executes the proposed parameters, denial cancels it. Supplies a practical integration surface around agent work.",
+      "limits": "Selective review covers configured tool paths, not arbitrary effects or completeness of reasoning.",
+      "access": "Fair-code Sustainable Use License with source available; cloud/self-managed options require plan/license review, not a blanket unrestricted-open-source assumption.",
+      "sources": [
+        "R02",
+        "R03"
+      ],
+      "placid_priority": "High integration relevance for existing SaaS tools; evaluate as an adapter."
+    },
+    {
+      "name": "Dify",
+      "category": "Workflow and integration",
+      "mechanism": "Visual workflow node pauses execution for a form and routes onward from predefined human decisions. The node palette combines model, code, branching and knowledge retrieval.",
+      "limits": "A human node and retrieval system do not automatically encode professional responsibilities or shared dependency obligations. Cloud documentation does not prove identical self-managed availability.",
+      "access": "Application platform; hosting, provider usage and feature entitlements need separate validation.",
+      "sources": [
+        "R05"
+      ],
+      "placid_priority": "Useful low-friction workflow UX reference; compare before building another canvas."
+    },
+    {
+      "name": "Restate",
+      "category": "Durable execution",
+      "mechanism": "Routing choices, calls and results are journaled so recovery can continue after a recorded agent choice without asking the model to choose again.",
+      "limits": "Durability is not semantic correctness or universal exactly-once external effects; an integration needs effect/idempotency design.",
+      "access": "Developer infrastructure; deployment and license economics not assessed.",
+      "sources": [
+        "R06"
+      ],
+      "placid_priority": "Potential durable backend; compare with Temporal against actual local-to-remote needs."
+    },
+    {
+      "name": "Flowable",
+      "category": "Process and case platforms",
+      "mechanism": "Combines agent models with BPMN/CMMN/DMN. Case lifecycle determines which plan items are currently available as agent tools.",
+      "limits": "Latest enterprise capabilities are not automatically present in every open-source engine or deployment; arbitrary code-obligation discovery not established.",
+      "access": "Enterprise documentation; distinguish commercial platform from community engines and verify entitlement.",
+      "sources": [
+        "R07"
+      ],
+      "placid_priority": "Very close institutional-process comparator; CMMN is important for flexible work."
+    },
+    {
+      "name": "Workato",
+      "category": "Workflow and integration",
+      "mechanism": "Recipes assign work to a genie, suspend the recipe job and resume with its response/metadata. Knowledge and recipe-backed skills connect business applications.",
+      "limits": "The documented Assign task to genie action cannot use verified-user-access skills or Business approvals confirmations. Capabilities that exist separately do not necessarily compose in every execution mode.",
+      "access": "Agent Studio requires specific plans/account enablement; verify the contract and region.",
+      "sources": [
+        "R08",
+        "R09"
+      ],
+      "placid_priority": "Strong SaaS integration comparator; study composability restrictions carefully."
+    },
+    {
+      "name": "Appian",
+      "category": "Process and case platforms",
+      "mechanism": "Process models invoke Execute AI Agent with typed inputs and outputs including success, error, summary, run ID and consumed AI actions.",
+      "limits": "Structured receipts are useful but do not establish correct reasoning. The page identifies advanced/premium tiers and usage limits.",
+      "access": "Commercial process platform with capability tiers; not a verified low-cost personal option.",
+      "sources": [
+        "R10"
+      ],
+      "placid_priority": "Useful process-to-agent contract reference."
+    },
+    {
+      "name": "Pega",
+      "category": "Process and case platforms",
+      "mechanism": "Case Fabric federates assignments while source applications retain authoritative state. Agentic Process Fabric registers capabilities and uses a control agent to delegate across agents/workflows, with A2A/MCP integrations.",
+      "limits": "The control agent itself uses AI reasoning; orchestration branding does not imply every route is deterministic. Exact installed version prerequisites must be checked.",
+      "access": "Enterprise platform and connected application configuration; no personal affordability or pricing validated.",
+      "sources": [
+        "R11",
+        "R12"
+      ],
+      "placid_priority": "Close precedent for responsibility, next work, federation and source ownership."
+    },
+    {
+      "name": "Celonis",
+      "category": "Knowledge and policy",
+      "mechanism": "Announced Context Model combines process data, business knowledge and decision intelligence on its Process Intelligence Graph.",
+      "limits": "This entry rests on a vendor announcement, not verified technical implementation or universal availability. Observed operations are not a complete statement of what ought to happen.",
+      "access": "Enterprise process-intelligence offering; cost, access and integration effort unverified.",
+      "sources": [
+        "R13"
+      ],
+      "placid_priority": "Direct challenge to claiming business context or institutional knowledge is an empty market."
+    },
+    {
+      "name": "Open Policy Agent",
+      "category": "Knowledge and policy",
+      "mechanism": "Policy-as-code evaluates tool requests before execution; the harness is the enforcement point. Bundles update policy and decision logs record input/result.",
+      "limits": "A decision service does not enforce itself: every relevant tool/effect path must actually ask and honour the decision. Policies must be authored and tested.",
+      "access": "Open-source policy engine; integration and operations still cost effort.",
+      "sources": [
+        "R14",
+        "R15"
+      ],
+      "placid_priority": "High reuse relevance for effect permissions; do not rebuild a policy language unnecessarily."
+    },
+    {
+      "name": "Zep / Graphiti",
+      "category": "Knowledge and policy",
+      "mechanism": "Temporal context graphs represent entities, relationships and changing facts; Graphiti is an open-source framework behind the wider Zep offering.",
+      "limits": "Extracted facts are not automatically verified obligations, procedures or complete code-impact edges. Memory quality and policy applicability require different validation.",
+      "access": "Distinguish self-operated Graphiti from managed Zep; model/database/operations costs remain.",
+      "sources": [
+        "R16"
+      ],
+      "placid_priority": "Context/relationship backend candidate rather than a complete workflow authority."
+    },
+    {
+      "name": "OpenSpec",
+      "category": "Software development",
+      "mechanism": "Repository-native proposal/spec/design/task artifacts and configurable schemas provide an agreement/workflow layer across coding assistants.",
+      "limits": "Artifact structure and skills are valuable; the reviewed schema does not establish an unbypassable effect boundary or complete semantic correctness.",
+      "access": "Public CLI/repository; adoption figures and integration economics not measured.",
+      "sources": [
+        "R17",
+        "R18"
+      ],
+      "placid_priority": "Close low-friction substitute or format adapter; avoid treating all file-based systems as useless."
+    }
+  ]
+}

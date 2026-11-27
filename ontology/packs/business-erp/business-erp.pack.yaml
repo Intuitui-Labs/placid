@@ -1,0 +1,313 @@
+pack_id: business-erp
+pack_kind: domain
+version: "1.1.0"
+title: "E-Commerce & ERP Domain Ontology (gUFO + Rules + CPM + PySD)"
+description: >-
+  Layered domain ontology separating gUFO Kinds, Roles, Order Phases, and Relators
+  from formal D/P/C invariants (CUE + Alloy + GoRules JDM), Order-to-Cash WBS/CPM,
+  and Layer 8 PySD inventory & cashflow dynamics.
+
+rungs:
+  - id: enterprise
+    label: "Enterprise (Substantial)"
+    rank: 0
+  - id: facility_channel
+    label: "Facility & Sales Channel"
+    rank: 1
+  - id: catalog_sku
+    label: "Product / SKU Kind"
+    rank: 2
+  - id: order_phase
+    label: "Order Lifecycle Phase"
+    rank: 3
+  - id: actor_role
+    label: "Party Role (Customer / Supplier)"
+    rank: 4
+
+lane_lenses:
+  - id: gufo_layers
+    label: "gUFO Categories (Substantials -> Roles -> Phases)"
+    lanes:
+      - id: gufo:kinds
+        label: "Kinds & Facilities"
+        rank: 0
+        match_rungs: ["enterprise", "facility_channel", "catalog_sku"]
+      - id: gufo:roles
+        label: "Social Roles (Parties)"
+        rank: 1
+        match_rungs: ["actor_role"]
+      - id: gufo:phases
+        label: "Order Phases"
+        rank: 2
+        match_rungs: ["order_phase"]
+
+holons:
+  - id: ent_commerce_org
+    label: "Commerce Enterprise"
+    rung_id: enterprise
+    category: kind
+    description: "gUFO Kind: Independent legal commercial organization bearing cash & contracts."
+  - id: ch_web_store
+    label: "Direct Web Storefront"
+    rung_id: facility_channel
+    parent_id: ent_commerce_org
+    category: kind
+    description: "gUFO Kind: Digital point-of-sale channel."
+  - id: wh_central_hub
+    label: "Central Fulfillment Warehouse"
+    rung_id: facility_channel
+    parent_id: ent_commerce_org
+    category: kind
+    description: "gUFO Kind: Physical facility bearing InventoryOnHand quality."
+  - id: sku_catalog_item
+    label: "Stock Keeping Unit (SKU)"
+    rung_id: catalog_sku
+    parent_id: wh_central_hub
+    category: kind
+    description: "gUFO Kind: Tradeable product specification with unit cost and price."
+  - id: role_customer
+    label: "Customer (Buyer Role)"
+    rung_id: actor_role
+    parent_id: ch_web_store
+    category: role
+    description: "gUFO Role: Anti-rigid role played by a Party while bound by SaleContract."
+  - id: role_supplier
+    label: "Supplier (Vendor Role)"
+    rung_id: actor_role
+    parent_id: wh_central_hub
+    category: role
+    description: "gUFO Role: Anti-rigid role played by a Party under SupplierContract."
+  - id: phase_order_confirmed
+    label: "Confirmed Order (Phase)"
+    rung_id: order_phase
+    parent_id: ch_web_store
+    category: phase
+    description: "gUFO Phase: SalesOrder contingent phase after checkout & fraud gate pass."
+  - id: phase_order_dispatched
+    label: "Dispatched Order (Phase)"
+    rung_id: order_phase
+    parent_id: wh_central_hub
+    category: phase
+    description: "gUFO Phase: SalesOrder phase once stock is allocated and handed to carrier."
+
+relators:
+  - id: rel_sale_contract
+    label: "Sale Contract (Relator)"
+    relator_kind: SaleContract
+    participant_ids: ["role_customer", "ch_web_store", "sku_catalog_item"]
+    polarity: "sku->customer|payment->enterprise"
+    state: "active"
+  - id: rel_order_fulfillment
+    label: "Order Fulfillment (Relator)"
+    relator_kind: OrderFulfillment
+    participant_ids: ["phase_order_confirmed", "wh_central_hub", "phase_order_dispatched"]
+    polarity: "inventory->shipment"
+    state: "active"
+  - id: rel_supplier_contract
+    label: "Supplier Replenishment Contract (Relator)"
+    relator_kind: SupplierContract
+    participant_ids: ["role_supplier", "wh_central_hub", "sku_catalog_item"]
+    polarity: "replenishment->warehouse|payables->supplier"
+    state: "lead_time_days=5"
+
+stocks:
+  - id: stk_inventory_on_hand
+    label: "Inventory On Hand (Quality)"
+    bearer_id: wh_central_hub
+    unit: "units"
+    initial_value: 250
+  - id: stk_backorder_queue
+    label: "Backorder Queue (Quality)"
+    bearer_id: phase_order_confirmed
+    unit: "orders"
+    initial_value: 5
+  - id: stk_cash_reserve
+    label: "Operating Cash Reserve (Quality)"
+    bearer_id: ent_commerce_org
+    unit: "USD"
+    initial_value: 50000
+
+flows:
+  - id: flw_fulfillment_rate
+    label: "Fulfillment Flow (Occurrent)"
+    from_stock_id: stk_inventory_on_hand
+    to_stock_id: null
+    rate_formula: "MIN(Demand_Rate + Backorder_Queue, Inventory_On_Hand)"
+  - id: flw_replenishment_rate
+    label: "Replenishment Flow (Occurrent)"
+    from_stock_id: null
+    to_stock_id: stk_inventory_on_hand
+    rate_formula: "MAX(0, (Target_Stock - Inventory_On_Hand) / Supplier_Lead_Time)"
+
+atoms:
+  - id: atom_d_available_stock
+    atom_kind: D
+    statement: "AvailableStock = OnHand - Reserved, borne jointly by Warehouse and SKU."
+    formal_expr: "AvailableStock = OnHand - Reserved"
+    ruling_status: R
+  - id: atom_d_sale_relator
+    atom_kind: D
+    statement: "SaleContract is a gUFO Relator mediating Customer (role) and Enterprise (kind)."
+    ruling_status: R
+  - id: atom_p_non_negative_stock
+    atom_kind: P
+    statement: "No order may transition to Dispatched phase when AvailableStock < OrderedQty."
+    formal_expr: "all o: ConfirmedOrder | o.qty <= o.sku.onHand - o.sku.reserved"
+    derived_from: ["atom_d_available_stock"]
+    ruling_status: R
+  - id: atom_p_discount_cap
+    atom_kind: P
+    statement: "Combined promotional and loyalty discount may not exceed 30% margin floor."
+    formal_expr: "promoDiscount + loyaltyDiscount <= 0.30"
+    ruling_status: T
+  - id: atom_c_sla_bound
+    atom_kind: C
+    statement: "Order-to-Cash SLA is bounded below by SupplierLeadTime whenever backorders occur."
+    derived_from: ["atom_d_available_stock", "atom_p_non_negative_stock"]
+    ruling_status: R
+
+rulings:
+  - id: rul_erp_base_policy
+    title: "Baseline ERP Margin & Non-Negative Stock Policy"
+    status: R
+    proposer: "Neev"
+    issued_at: "2026-11-27T00:00:00Z"
+
+work_items:
+  - id: wbs_order_to_cash
+    title: "Order-to-Cash Execution Flow"
+    parent_id: null
+    status: running
+    assigned_role: projm
+    duration_ms: 0
+    dependencies: []
+  - id: wbs_order_intake
+    title: "1. Checkout & SaleContract Binding"
+    parent_id: wbs_order_to_cash
+    status: completed
+    assigned_role: ux
+    duration_ms: 1200
+    dependencies: []
+  - id: wbs_fraud_credit_gate
+    title: "2. Margin, Discount & Fraud Gate (JDM)"
+    parent_id: wbs_order_to_cash
+    status: running
+    assigned_role: ba
+    duration_ms: 1800
+    dependencies: ["wbs_order_intake"]
+  - id: wbs_inventory_reserve
+    title: "3. Stock Allocation & Pick/Pack"
+    parent_id: wbs_order_to_cash
+    status: pending
+    assigned_role: architect
+    duration_ms: 14400000
+    dependencies: ["wbs_fraud_credit_gate"]
+  - id: wbs_supplier_replenish
+    title: "3b. Supplier Replenishment Lead Window"
+    parent_id: wbs_order_to_cash
+    status: pending
+    assigned_role: pm
+    duration_ms: 43200000
+    dependencies: ["wbs_fraud_credit_gate"]
+  - id: wbs_carrier_dispatch
+    title: "4. Carrier Dispatch (Dispatched Phase)"
+    parent_id: wbs_order_to_cash
+    status: pending
+    assigned_role: runtime
+    duration_ms: 7200000
+    dependencies: ["wbs_inventory_reserve", "wbs_supplier_replenish"]
+  - id: wbs_invoice_settle
+    title: "5. Payment Settlement & Ledger Post"
+    parent_id: wbs_order_to_cash
+    status: pending
+    assigned_role: qa_audit
+    duration_ms: 3600000
+    dependencies: ["wbs_carrier_dispatch"]
+
+impact_edges:
+  - id: imp_d_to_p_stock
+    source_id: atom_d_available_stock
+    target_id: atom_p_non_negative_stock
+    edge_type: DERIVES
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Non-negative stock law derives from AvailableStock definition"
+  - id: imp_p_to_c_sla
+    source_id: atom_p_non_negative_stock
+    target_id: atom_c_sla_bound
+    edge_type: DERIVES
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "SLA corollary derives from non-negative stock invariant"
+  - id: imp_sale_to_intake
+    source_id: rel_sale_contract
+    target_id: wbs_order_intake
+    edge_type: GOVERNS
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "SaleContract relator schema governs checkout capture"
+  - id: imp_supplier_to_replenish
+    source_id: rel_supplier_contract
+    target_id: wbs_supplier_replenish
+    edge_type: GOVERNS
+    propagation_policy: recompute
+    weight: 1.0
+    rationale: "Supplier contract lead time sets replenishment window"
+  - id: imp_supplier_to_sim
+    source_id: rel_supplier_contract
+    target_id: stk_inventory_on_hand
+    edge_type: SIMULATES
+    propagation_policy: recompute
+    weight: 1.0
+    rationale: "Lead time parameter drives inventory & backorder trajectory"
+  - id: imp_policy_to_fraud_gate
+    source_id: atom_p_discount_cap
+    target_id: wbs_fraud_credit_gate
+    edge_type: CONSTRAINS
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Discount cap constrains Tier-0 JDM pricing/fraud gate"
+  - id: imp_stock_to_reserve
+    source_id: stk_inventory_on_hand
+    target_id: wbs_inventory_reserve
+    edge_type: CONSTRAINS
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "Warehouse InventoryOnHand quality gates allocation"
+  - id: imp_fulfill_to_dispatch
+    source_id: rel_order_fulfillment
+    target_id: phase_order_dispatched
+    edge_type: DEFINES
+    propagation_policy: invalidate
+    weight: 1.0
+    rationale: "OrderFulfillment relator grounds the Dispatched order phase"
+  - id: imp_reserve_to_dispatch
+    source_id: wbs_inventory_reserve
+    target_id: wbs_carrier_dispatch
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+  - id: imp_replenish_to_dispatch
+    source_id: wbs_supplier_replenish
+    target_id: wbs_carrier_dispatch
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+  - id: imp_dispatch_to_settle
+    source_id: wbs_carrier_dispatch
+    target_id: wbs_invoice_settle
+    edge_type: DEPENDS_ON
+    propagation_policy: recompute
+    weight: 1.0
+
+verifiers:
+  cue: "ontology/packs/business-erp/rules.cue"
+  alloy: "ontology/packs/business-erp/invariants.als"
+  shacl: "ontology/meta-constraints.shacl.ttl"
+  jdm: "ontology/packs/business-erp/pricing_fraud.jdm.json"
+
+dynamics:
+  engine: pysd
+  model_file: "ontology/packs/business-erp/erp_dynamics.xmile"
+  stop_time: 30
+  time_step: 1

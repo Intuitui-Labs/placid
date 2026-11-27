@@ -1,0 +1,169 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix pmk: <https://w3id.org/polymath/meta-kernel#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pmk:HolonShape
+  a sh:NodeShape ;
+  sh:targetClass pmk:Holon ;
+  sh:property [
+    sh:path pmk:id ;
+    sh:name "ID" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:label ;
+    sh:name "Label" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:rung_id ;
+    sh:name "Rung ID" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:description ;
+    sh:name "Description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+  ] .
+
+pmk:RelatorShape
+  a sh:NodeShape ;
+  sh:targetClass pmk:Relator ;
+  sh:property [
+    sh:path pmk:label ;
+    sh:name "Label" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:relator_kind ;
+    sh:name "Relator Kind" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:state ;
+    sh:name "State / Parameters" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:polarity ;
+    sh:name "Polarity" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:participant_ids ;
+    sh:name "Participants" ;
+    sh:datatype xsd:string ;
+    sh:minCount 2 ;
+    sh:message "A Relator must connect at least two participants." ;
+  ] .
+
+pmk:KnowledgeAtomShape
+  a sh:NodeShape ;
+  sh:targetClass pmk:KnowledgeAtom ;
+  sh:property [
+    sh:path pmk:atom_kind ;
+    sh:name "Atom Kind" ;
+    sh:datatype xsd:string ;
+    sh:in ( "D" "P" "C" "N" ) ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:ruling_status ;
+    sh:name "Ruling Status" ;
+    sh:datatype xsd:string ;
+    sh:in ( "R" "T" ) ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:statement ;
+    sh:name "Statement" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:formal_expr ;
+    sh:name "Formal Expression" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+  ] .
+
+pmk:CorollaryAtomDerivationShape
+  a sh:NodeShape ;
+  sh:targetClass pmk:KnowledgeAtom ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "Corollary (C) KnowledgeAtom must declare at least one derived_from source atom." ;
+    sh:select """
+      PREFIX pmk: <https://w3id.org/polymath/meta-kernel#>
+      SELECT $this WHERE {
+        $this pmk:atom_kind "C" .
+        FILTER NOT EXISTS { $this pmk:derived_from ?src . }
+      }
+    """ ;
+  ] .
+
+pmk:ImpactEdgeShape
+  a sh:NodeShape ;
+  sh:targetClass pmk:ImpactEdge ;
+  sh:property [
+    sh:path pmk:source_id ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:target_id ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:edge_type ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:propagation_policy ;
+    sh:minCount 1 ;
+  ] .
+
+pmk:WorkItemShape
+  a sh:NodeShape ;
+  sh:targetClass pmk:WorkItem ;
+  sh:property [
+    sh:path pmk:title ;
+    sh:name "Title" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:status ;
+    sh:name "Status" ;
+    sh:datatype xsd:string ;
+    sh:in ( "pending" "running" "blocked" "completed" "failed" ) ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path pmk:duration_ms ;
+    sh:name "Duration (ms)" ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] .

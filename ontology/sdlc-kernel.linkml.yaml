@@ -1,0 +1,257 @@
+id: https://w3id.org/polymath/sdlc-kernel
+name: sdlc_kernel
+title: Placid SDLC Domain Ontology
+description: >-
+  Formal SDLC ontology modeling endurant software artifacts, lifecycle phases,
+  anti-rigid authority roles (gUFO Role vs WorkerKind), capability slots,
+  assignment bindings, verification claims, handoff airlocks, and bounded rework
+  routes anchored to Placid's L3 CodeGraph nodes.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  sdlc: https://w3id.org/polymath/sdlc-kernel#
+  pmk: https://w3id.org/polymath/meta-kernel#
+  cgo: https://w3id.org/polymath/code-graph-ontology#
+default_prefix: sdlc
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  SdlcArtifactKind:
+    permissible_values:
+      intent_charter:
+        description: Business problem, KPIs, budget ceiling, and negative scope
+      specification_rule:
+        description: Verifiable EARS requirements, JDM decision tables, and compliance obligations
+      architecture_contract:
+        description: Bounded contexts, API/LinkML/DB schemas, statecharts, and ADRs
+      implementation_code:
+        description: Executable source files, UI components, migrations, and IaC
+      verification_evidence:
+        description: Independent test results, SAST/SCA scans, SHACL/CUE/Alloy proofs, and provenance
+      runtime_release:
+        description: Deployed build, SBOM attestation, and progressive rollout state
+      operational_signal:
+        description: Production SLO alerts, OTel traces, incidents, and customer bug reproductions
+
+  SdlcPhase:
+    permissible_values:
+      proposed:
+      scoped:
+      specified:
+      contracted:
+      implemented:
+      verified:
+      released:
+      observed:
+      degraded:
+      superseded:
+
+  SdlcValidity:
+    permissible_values:
+      clean:
+      stale:
+      revalidating:
+      failed:
+
+  AuthorityClass:
+    permissible_values:
+      scoper:
+        description: Defines problem intent, KPIs, budget, and negative scope
+      specifier:
+        description: Translates intent and policy into deterministic rules and EARS specs
+      contractor:
+        description: Owns system boundaries, schemas, statecharts, and structural invariants
+      implementer:
+        description: Mutates implementation artifacts within a scoped MutationLease
+      independent_verifier:
+        description: Executes clean-snapshot verification; forbidden from certifying own edits
+      risk_approver:
+        description: Human authority granting waivers, release approvals, or HITL decisions
+      operator:
+        description: Operates deployments, SLOs, incident mitigation, and field feedback intake
+
+  WorkerKind:
+    permissible_values:
+      human:
+      agent:
+      deterministic_script:
+
+  DefectClass:
+    permissible_values:
+      SCOPE_EXCEEDED:
+      RULE_AMBIGUITY:
+      CONTRACT_FLAW:
+      CODE_DEFECT:
+      SECURITY_BLOCK:
+      A11Y_REGRESSION:
+      PERF_REGRESSION:
+
+classes:
+  SdlcDomainDocument:
+    tree_root: true
+    attributes:
+      schema_version:
+        required: true
+      generated_at:
+        required: true
+      artifacts:
+        range: SdlcArtifact
+        multivalued: true
+        inlined_as_list: true
+      role_profiles:
+        range: RoleAuthorityProfile
+        multivalued: true
+        inlined_as_list: true
+      assignments:
+        range: AssignmentBinding
+        multivalued: true
+        inlined_as_list: true
+      verification_claims:
+        range: VerificationClaim
+        multivalued: true
+        inlined_as_list: true
+      handoff_gates:
+        range: HandoffGate
+        multivalued: true
+        inlined_as_list: true
+      rework_routes:
+        range: ReworkRoute
+        multivalued: true
+        inlined_as_list: true
+
+  SdlcArtifact:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      title:
+        required: true
+      kind:
+        range: SdlcArtifactKind
+        required: true
+      phase:
+        range: SdlcPhase
+        required: true
+      validity:
+        range: SdlcValidity
+        required: true
+      owner_role:
+        required: true
+      code_node_refs:
+        description: Optional L3 GraphNode IDs realized or governed by this artifact
+        multivalued: true
+      depends_on_artifact_ids:
+        multivalued: true
+
+  RoleAuthorityProfile:
+    attributes:
+      role_id:
+        identifier: true
+        required: true
+      role_title:
+        required: true
+      cluster_id:
+        required: true
+      authority_class:
+        range: AuthorityClass
+        required: true
+      owned_artifact_kinds:
+        range: SdlcArtifactKind
+        multivalued: true
+        required: true
+      readable_artifact_kinds:
+        range: SdlcArtifactKind
+        multivalued: true
+      forbidden_mutations:
+        multivalued: true
+      core_capability_slots:
+        description: Primary always-mounted capabilities (strictly <= 5)
+        multivalued: true
+        required: true
+      ondemand_capability_slots:
+        description: Lazy/CLI capabilities invoked on demand
+        multivalued: true
+      exit_gate_checks:
+        multivalued: true
+        required: true
+      implemented_in_placid:
+        range: boolean
+        required: true
+
+  AssignmentBinding:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      work_item_id:
+        required: true
+      role_id:
+        required: true
+      worker_kind:
+        range: WorkerKind
+        required: true
+      worker_id:
+        required: true
+      mutation_scope_paths:
+        multivalued: true
+      snapshot_sha:
+        required: true
+
+  VerificationClaim:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      subject_artifact_id:
+        required: true
+      snapshot_sha:
+        required: true
+      policy_hash:
+        required: true
+      author_role:
+        required: true
+      verifier_role:
+        required: true
+      tests_executed:
+        range: integer
+        required: true
+      passed:
+        range: boolean
+        required: true
+
+  HandoffGate:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      from_role:
+        required: true
+      to_role:
+        required: true
+      required_artifact_kinds:
+        range: SdlcArtifactKind
+        multivalued: true
+        required: true
+      deterministic_checks:
+        multivalued: true
+        required: true
+
+  ReworkRoute:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      from_role:
+        required: true
+      to_role:
+        required: true
+      defect_class:
+        range: DefectClass
+        required: true
+      max_rework_hops:
+        range: integer
+        required: true
+      escalation_role:
+        required: true

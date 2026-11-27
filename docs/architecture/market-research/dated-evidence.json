@@ -1,0 +1,2249 @@
+{
+  "schema_version": 2,
+  "as_of": "2026-11-24",
+  "compiled_at_utc": "2026-11-24T08:32:04.012920+00:00",
+  "canonical_work_id": "placid-platform-evolution",
+  "baseline_commit": "71d91db",
+  "method": "Seventeen existing company/project families; official release/changelog/catalogue sources opened; registry corroboration where available; historical and current states separated. Analysis is researcher inference, not vendor runtime validation.",
+  "dates": {
+    "event_date": "Date of release, announcement, correction or observed transition as specified by each event.",
+    "source_published_date": "Only set where established; rolling catalogues can have null publication date but explicitly dated entries.",
+    "retrieved_date": "Research date, never substituted for feature launch.",
+    "precision": "Abbreviated GitHub calendar dates are labeled where year context rather than full timestamp was captured. Source calendar dates retained; no timezone conversion invented."
+  },
+  "sources": [
+    {
+      "id": "E001",
+      "title": "Camunda release information",
+      "url": "https://docs.camunda.io/docs/reference/announcements-release-notes/overview/",
+      "provider_ref": "turn138536338view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "8.10 docs; 8.11 marked unreleased",
+      "locator": "Release schedule and previous releases",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E002",
+      "title": "Camunda 8.8 changes",
+      "url": "https://docs.camunda.io/docs/reference/announcements-release-notes/880/whats-new-in-88/",
+      "provider_ref": "turn894980880view5",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Historical 8.8 release page inside 8.10 docs",
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E003",
+      "title": "Camunda 8.9 changes",
+      "url": "https://docs.camunda.io/docs/reference/announcements-release-notes/890/whats-new-in-89/",
+      "provider_ref": "turn894980880view4",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Historical 8.9 release page",
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E004",
+      "title": "Camunda 8.10 changes",
+      "url": "https://docs.camunda.io/docs/reference/announcements-release-notes/8100/whats-new-in-810/",
+      "provider_ref": "turn894980880view1",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "8.10",
+      "locator": "Why upgrade; summary of important changes",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E005",
+      "title": "Camunda 8.10 release notes and patch list",
+      "url": "https://docs.camunda.io/docs/reference/announcements-release-notes/8100/8100-release-notes/",
+      "provider_ref": "turn894980880view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "8.10",
+      "locator": "Minor release date and patch changelogs",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E006",
+      "title": "Camunda 8.10 breaking changes",
+      "url": "https://docs.camunda.io/docs/reference/announcements-release-notes/8100/8100-announcements/",
+      "provider_ref": "turn894980880view2",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "8.10",
+      "locator": "Agentic orchestration; v2 element templates",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E007",
+      "title": "Camunda AI Agent Sub-process",
+      "url": "https://docs.camunda.io/docs/components/connectors/out-of-the-box-connectors/agentic-ai-aiagent-subprocess/",
+      "provider_ref": "turn342472205view1",
+      "source_published_date": null,
+      "evidence_type": "official-technical-docs",
+      "channel": "8.10",
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E008",
+      "title": "Palantir July announcements",
+      "url": "https://www.palantir.com/docs/foundry/announcements/2026-07",
+      "provider_ref": "turn435910028view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "Build, configure, and ship pro-code agents; 2026-07-09",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E009",
+      "title": "Palantir September announcements",
+      "url": "https://www.palantir.com/docs/foundry/announcements/2026-09",
+      "provider_ref": "turn857852955view5",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "AIP Evolve; 2026-09-08",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E010",
+      "title": "Palantir November announcements",
+      "url": "https://www.palantir.com/docs/foundry/announcements/2026-11",
+      "provider_ref": "turn342472205view2",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "Ontology SQL GA; AIP Insight; Audit Explorer",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E011",
+      "title": "Palantir Agent Stack",
+      "url": "https://www.palantir.com/docs/foundry/aip/agent-stack",
+      "provider_ref": "turn435910028view1",
+      "source_published_date": null,
+      "evidence_type": "official-technical-docs",
+      "channel": "Live docs; release date unknown",
+      "locator": "Sessions, typed context, events, integration availability",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E012",
+      "title": "UiPath Maestro September release notes",
+      "url": "https://docs.uipath.com/maestro/automation-cloud/latest/release-notes/september-2026",
+      "provider_ref": "turn138536338view7",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Automation Cloud latest",
+      "locator": "15–17 September; Flow GA date correction",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E013",
+      "title": "UiPath Maestro November release notes",
+      "url": "https://docs.uipath.com/maestro/automation-cloud/latest/release-notes/november-2026",
+      "provider_ref": "turn894980880view7",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Automation Cloud / Test Cloud latest",
+      "locator": "10, 17 and 19 November entries",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E014",
+      "title": "UiPath current agent memory",
+      "url": "https://docs.uipath.com/agents/automation-cloud/latest/user-guide/agent-memory",
+      "provider_ref": "turn342472205view0",
+      "source_published_date": null,
+      "evidence_type": "official-technical-docs",
+      "channel": "Automation Cloud latest",
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E015",
+      "title": "LangChain / LangGraph 1.0 announcement",
+      "url": "https://www.langchain.com/blog/langchain-langgraph-1dot0",
+      "provider_ref": "turn978046888view2",
+      "source_published_date": "2025-10-22",
+      "evidence_type": "official-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E016",
+      "title": "LangGraph 1.2.20 release",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.20",
+      "provider_ref": "turn342472205view3",
+      "source_published_date": "2026-11-05",
+      "evidence_type": "official-release-notes",
+      "channel": "Python package",
+      "locator": "Strict resume; interrupt IDs",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "source_published_date_basis": "Release listing plus primary PyPI history corroborates full calendar date.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E017",
+      "title": "LangGraph 1.2.24 release",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+      "provider_ref": "turn703377669view3",
+      "source_published_date": "2026-11-20",
+      "evidence_type": "official-release-notes",
+      "channel": "Python package",
+      "locator": "58a6e1c",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "source_published_date_basis": "Release listing plus primary PyPI history corroborates full calendar date.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E018",
+      "title": "LangChain package history",
+      "url": "https://pypi.org/project/langchain/",
+      "provider_ref": "turn138536338view1",
+      "source_published_date": null,
+      "evidence_type": "primary-package-registry",
+      "channel": null,
+      "locator": "1.5.2; uploaded 2026-11-18",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E019",
+      "title": "LangGraph package history",
+      "url": "https://pypi.org/project/langgraph/",
+      "provider_ref": "turn437505312view6",
+      "source_published_date": null,
+      "evidence_type": "primary-package-registry",
+      "channel": null,
+      "locator": "1.2.24; uploaded 2026-11-20",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E020",
+      "title": "Deep Agents changelog",
+      "url": "https://github.com/langchain-ai/deepagents/blob/main/libs/deepagents/CHANGELOG.md",
+      "provider_ref": "turn342472205view4",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Python SDK",
+      "locator": "0.7.33 and 0.7.34; 2026-11-05",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E021",
+      "title": "Deep Agents releases",
+      "url": "https://github.com/langchain-ai/deepagents/releases",
+      "provider_ref": "turn345267661view5",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Separate SDK/CLI/ACP packages",
+      "locator": "SDK 0.7.41; 5568767",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E022",
+      "title": "Deep Agents package history",
+      "url": "https://pypi.org/project/deepagents/",
+      "provider_ref": "turn437505312view5",
+      "source_published_date": null,
+      "evidence_type": "primary-package-registry",
+      "channel": null,
+      "locator": "0.7.41; uploaded 2026-11-20",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E023",
+      "title": "Temporal platform changelog",
+      "url": "https://temporal.io/changelog",
+      "provider_ref": "turn250740180view8",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Cloud/server/SDK entries distinguished",
+      "locator": "September–November 2026 availability",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E024",
+      "title": "Temporal AI framework integrations GA",
+      "url": "https://temporal.io/blog/ai-framework-integrations",
+      "provider_ref": "turn434652467view0",
+      "source_published_date": "2026-10-30",
+      "evidence_type": "official-technical-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E025",
+      "title": "Temporal production AI ecosystem",
+      "url": "https://temporal.io/blog/temporal-ai-partner-ecosystem",
+      "provider_ref": "turn435910028view7",
+      "source_published_date": "2026-11-19",
+      "evidence_type": "official-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E026",
+      "title": "Temporal server releases",
+      "url": "https://github.com/temporalio/temporal/releases",
+      "provider_ref": "turn115698451view1",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Server",
+      "locator": "v1.32.2; 6d08582; 2 November",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E027",
+      "title": "CrewAI 1.15.36",
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.36",
+      "provider_ref": "turn936411982view4",
+      "source_published_date": "2026-11-06",
+      "evidence_type": "official-release-notes",
+      "channel": "Python framework",
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "source_published_date_basis": "Release listing plus primary PyPI history corroborates full calendar date.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E028",
+      "title": "CrewAI 1.15.44",
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.44",
+      "provider_ref": "turn936411982view3",
+      "source_published_date": "2026-11-19",
+      "evidence_type": "official-release-notes",
+      "channel": "Python framework",
+      "locator": "374c053",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "source_published_date_basis": "Release listing plus primary PyPI history corroborates full calendar date.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E029",
+      "title": "CrewAI 1.15.45",
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.45",
+      "provider_ref": "turn857852955view6",
+      "source_published_date": "2026-11-24",
+      "evidence_type": "official-release-notes",
+      "channel": "Python framework",
+      "locator": "29311ae",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "source_published_date_basis": "Release listing plus primary PyPI history corroborates full calendar date.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E030",
+      "title": "CrewAI package history",
+      "url": "https://pypi.org/project/crewai/",
+      "provider_ref": "turn138536338view2",
+      "source_published_date": null,
+      "evidence_type": "primary-package-registry",
+      "channel": null,
+      "locator": "1.15.36, 1.15.44 and 1.15.45 upload dates",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E031",
+      "title": "n8n 2.0 announcement",
+      "url": "https://blog.n8n.io/introducing-n8n-2-0/",
+      "provider_ref": "turn437505312view2",
+      "source_published_date": "2025-12-08",
+      "evidence_type": "official-announcement",
+      "channel": null,
+      "locator": "Beta announcement; secure execution and Save/Publish separation",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E032",
+      "title": "n8n product changelog source",
+      "url": "https://github.com/n8n-io/n8n-docs/blob/main/docs/changelog/README.md",
+      "provider_ref": "turn555709244view2",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Main docs source; 2.x and 3.x entries",
+      "locator": "13 October node policies; 17 November archive/restore",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E033",
+      "title": "n8n repository releases",
+      "url": "https://github.com/n8n-io/n8n/releases",
+      "provider_ref": "turn731689445view1",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Stable and beta release lanes",
+      "locator": "stable / latest 2.48.8; 2026-11-23",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E034",
+      "title": "n8n 3.3.0 release",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n@3.3.0",
+      "provider_ref": "turn658932719view7",
+      "source_published_date": "2026-11-17",
+      "evidence_type": "official-release-notes",
+      "channel": "Pre-release",
+      "locator": "Pre-release label; dated release heading",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E035",
+      "title": "Dify 1.18.0",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.18.0",
+      "provider_ref": "turn703377669view2",
+      "source_published_date": "2026-10-23",
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "Agent routing, app packages, composition v2 migration",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained.",
+      "date_precision": "GitHub displayed month/day; 2026 is interpreted from the release context; full timestamp not captured.",
+      "source_published_date_basis": "Calendar-day interpretation, not a captured timestamp."
+    },
+    {
+      "id": "E036",
+      "title": "Dify release history",
+      "url": "https://github.com/langgenius/dify/releases",
+      "provider_ref": "turn193187958view2",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "1.19.0; 4 November; nested tracing",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E037",
+      "title": "Dify 1.20.0",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.20.0",
+      "provider_ref": "turn936411982view2",
+      "source_published_date": "2026-11-18",
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "New HITL; OTel; configuration and migration requirements",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained.",
+      "date_precision": "GitHub displayed month/day; 2026 is interpreted from the release context; full timestamp not captured.",
+      "source_published_date_basis": "Calendar-day interpretation, not a captured timestamp."
+    },
+    {
+      "id": "E038",
+      "title": "Restate 1.7",
+      "url": "https://restate.dev/blog/announcing-restate-1-7",
+      "provider_ref": "turn319883519view3",
+      "source_published_date": "2026-07-07",
+      "evidence_type": "official-technical-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E039",
+      "title": "Restate 1.8",
+      "url": "https://restate.dev/blog/announcing-restate-1-8",
+      "provider_ref": "turn319883519view2",
+      "source_published_date": "2026-10-15",
+      "evidence_type": "official-technical-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E040",
+      "title": "Restate durable coroutines",
+      "url": "https://restate.dev/blog/durable_coroutines",
+      "provider_ref": "turn857852955view1",
+      "source_published_date": "2026-11-03",
+      "evidence_type": "official-technical-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E041",
+      "title": "Restate Cloud webhooks",
+      "url": "https://restate.dev/blog/webhooks",
+      "provider_ref": "turn319883519view1",
+      "source_published_date": "2026-11-17",
+      "evidence_type": "official-technical-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E042",
+      "title": "Restate server releases",
+      "url": "https://github.com/restatedev/restate/releases",
+      "provider_ref": "turn115698451view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "1.8.x / maintenance lines",
+      "locator": "v1.8.1-hotfix.3; 20 November; bc55288",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E043",
+      "title": "Flowable 2025.2 release notes",
+      "url": "https://documentation.flowable.com/latest/admin/release-notes/2025.2.01-release",
+      "provider_ref": "turn138536338view6",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Enterprise 2025.2",
+      "locator": "Initial release 2025-12-16; AI Studio",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E044",
+      "title": "Flowable 2026.1 release notes",
+      "url": "https://documentation.flowable.com/latest/admin/release-notes/2026.1.0-release",
+      "provider_ref": "turn250740180view5",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Enterprise 2026.1",
+      "locator": "Initial release 2026-07-16; guardrails, MCP, evaluators, Hub",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E045",
+      "title": "Flowable current release catalogue",
+      "url": "https://documentation.flowable.com/latest/admin/release-notes/latest",
+      "provider_ref": "turn250740180view4",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Production documentation; not next/staging",
+      "locator": "2026.1.5.2; 2026-11-19; OSS 8.0.0; 2026-02-26",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E046",
+      "title": "Workato Agent Studio changelog entries",
+      "url": "https://www.workato.com/product-hub/changelog/?page=2",
+      "provider_ref": "turn518519575view1",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Product Hub rolling/paginated",
+      "locator": "17 August headless beta; 2 September long runs",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E047",
+      "title": "Workato Labs developer release roundup",
+      "url": "https://www.workato.com/the-connector/workato-labs-release-roundup-wk-1-1-0/",
+      "provider_ref": "turn435910028view6",
+      "source_published_date": "2026-10-30",
+      "evidence_type": "official-technical-announcement",
+      "channel": null,
+      "locator": "wk 1.1.0; recipe-lint 1.2.0; JSON output breaking change",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E048",
+      "title": "Workato on-prem agent version notes",
+      "url": "https://docs.workato.com/on-prem/agents/versions",
+      "provider_ref": "turn978046888view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "On-prem connectivity agent; not Open Policy Agent",
+      "locator": "v34.0 and v34.1",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E049",
+      "title": "Workato product changelog current page",
+      "url": "https://www.workato.com/product-hub/changelog/",
+      "provider_ref": "turn250740180view7",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Product Hub",
+      "locator": "Most recent visible entry 2026-11-03",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E050",
+      "title": "Appian 26.9 release notes",
+      "url": "https://docs.appian.com/suite/help/26.9/Appian_Release_Notes.html",
+      "provider_ref": "turn857852955view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Includes 26.7–26.9 features",
+      "locator": "Agent outputs, prompt caching, Composer, selected self-managed AI",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E051",
+      "title": "Appian 26.10 release notes",
+      "url": "https://docs.appian.com/suite/help/26.10/Appian_Release_Notes.html",
+      "provider_ref": "turn633560149view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "26.10 cloud release",
+      "locator": "Agent Registry, Agentic RPA, MCP data publishing, Composer",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E052",
+      "title": "Appian cloud release dates",
+      "url": "https://docs.appian.com/suite/help/26.10/cloud-support.html",
+      "provider_ref": "turn160561414view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Cloud support",
+      "locator": "26.10: 2026-10-30; 26.9: 2026-09-25",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E053",
+      "title": "Appian self-managed release/support policy",
+      "url": "https://docs.appian.com/suite/help/26.10/self-managed-support.html",
+      "provider_ref": "turn703377669view0",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Quarterly self-managed releases",
+      "locator": "26.6: 2026-06-26; 26.9: 2026-09-25",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E054",
+      "title": "Pega agentic/MCP announcement",
+      "url": "https://www.pega.com/about/news/press-releases/pega-powers-ai-agents-reliably-drive-mission-critical-work",
+      "provider_ref": "turn435910028view2",
+      "source_published_date": "2026-06-08",
+      "evidence_type": "official-announcement",
+      "channel": null,
+      "locator": "Announced capabilities; Infinity 26 expected Q3",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E055",
+      "title": "Pega Infinity 26 availability",
+      "url": "https://www.pega.com/about/news/press-releases/pega-infinity-26-now-available-deliver-predictable-outcomes-predictable",
+      "provider_ref": "turn435910028view3",
+      "source_published_date": "2026-07-14",
+      "evidence_type": "official-announcement",
+      "channel": null,
+      "locator": "GA announcement; design/runtime MCP and coding-harness integration",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E056",
+      "title": "Pega installation/update release catalogue",
+      "url": "https://support.pega.com/installation-and-update-information-pega-products",
+      "provider_ref": "turn435910028view4",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Infinity 26 / maintained 25 line",
+      "locator": "26.1.1: 2026-09-01; 25.1.4: 2026-10-01",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E057",
+      "title": "Celonis Context Model showcase article",
+      "url": "https://www.celonis.com/news/article/finally-enterprise-ai-gets-the-context-it-needs-to-succeed-celonis-next-2026",
+      "provider_ref": "turn633560149view7",
+      "source_published_date": null,
+      "evidence_type": "official-announcement",
+      "channel": "2026 event; exact publication date not established",
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E058",
+      "title": "Celonis public product updates index",
+      "url": "https://community.celonis.com/product-updates",
+      "provider_ref": "turn633560149view6",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Official community product updates",
+      "locator": "2026-10-14, 2026-11-02, 2026-11-16 entries",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E059",
+      "title": "Celonis 16 November product update",
+      "url": "https://community.celonis.com/product-updates/check-out-the-latest-celonis-platform-updates-6906",
+      "provider_ref": "turn250740180view9",
+      "source_published_date": "2026-11-16",
+      "evidence_type": "official-product-update",
+      "channel": null,
+      "locator": "Context Model under Coming Soon / end of November; GA applies to released items",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E060",
+      "title": "OPA 1.0 announcement / dated blog",
+      "url": "https://www.openpolicyagent.org/blog",
+      "provider_ref": "turn160561414view7",
+      "source_published_date": null,
+      "evidence_type": "official-announcement",
+      "channel": null,
+      "locator": "Announcing OPA 1.0; 2024-12-20",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E061",
+      "title": "OPA Java Wasm project move",
+      "url": "https://www.openpolicyagent.org/blog/opa-java-wasm-new-home",
+      "provider_ref": "turn703377669view1",
+      "source_published_date": "2026-11-05",
+      "evidence_type": "official-technical-announcement",
+      "channel": null,
+      "locator": null,
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E062",
+      "title": "OPA 1.22.4 security release",
+      "url": "https://github.com/open-policy-agent/opa/releases/tag/v1.22.4",
+      "provider_ref": "turn936411982view1",
+      "source_published_date": "2026-11-12",
+      "evidence_type": "official-release-notes",
+      "channel": "Core OPA",
+      "locator": "ba39415; Go HTTP server fix",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "date_precision": "GitHub displays month/day; year is inferred from the current 2026 release sequence; full timestamp not captured.",
+      "source_published_date_basis": "Calendar-day interpretation, not a captured timestamp.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E063",
+      "title": "OPA agent tool calling",
+      "url": "https://www.openpolicyagent.org/docs/agent-tool-calling",
+      "provider_ref": "turn434652467view1",
+      "source_published_date": null,
+      "evidence_type": "official-technical-docs",
+      "channel": null,
+      "locator": "Harness PEP versus OPA PDP; date of feature introduction unknown",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Current primary guide opened; enforcement-flow text inspected in retrieved source. No integration test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E064",
+      "title": "Zep v4 current changelog",
+      "url": "https://help.getzep.com/v4/changelog",
+      "provider_ref": "turn658932719view6",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Managed Zep v4; rollout caveat",
+      "locator": "4 November skills; 10 November hierarchies; 18 November policy rules",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E065",
+      "title": "Graphiti releases",
+      "url": "https://github.com/getzep/graphiti/releases",
+      "provider_ref": "turn731689445view2",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": "Separate core and reference MCP server packages",
+      "locator": "mcp-v1.1.4; a61333e; 23 November",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E066",
+      "title": "Graphiti core package registry",
+      "url": "https://pypi.org/project/graphiti-core/",
+      "provider_ref": "turn435910028view8",
+      "source_published_date": null,
+      "evidence_type": "primary-package-registry",
+      "channel": null,
+      "locator": "0.32.0; 2026-11-23; publishing commit 083f0887f05a83bcee80b327a60a6bcae8c9f85b",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E067",
+      "title": "OpenSpec 2.0",
+      "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.0.0",
+      "provider_ref": "turn703377669view5",
+      "source_published_date": "2026-11-11",
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "d12c281; shared skills; slash-command removal",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "date_precision": "GitHub displays month/day; year is inferred from the current 2026 release sequence; full timestamp not captured.",
+      "source_published_date_basis": "Calendar-day interpretation, not a captured timestamp.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E068",
+      "title": "OpenSpec release catalogue",
+      "url": "https://github.com/Fission-AI/OpenSpec/releases",
+      "provider_ref": "turn731689445view3",
+      "source_published_date": null,
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "2.1.0; 17 November; 8bd4b35",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    },
+    {
+      "id": "E069",
+      "title": "OpenSpec 2.1.1",
+      "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.1.1",
+      "provider_ref": "turn703377669view4",
+      "source_published_date": "2026-11-19",
+      "evidence_type": "official-release-notes",
+      "channel": null,
+      "locator": "0c737dc; offline installation; archive/strict validation fixes",
+      "retrieved_date": "2026-11-24",
+      "retrieved_at_utc": null,
+      "verification": "Primary source opened and relevant text inspected; no runtime test.",
+      "date_rule": "Dates belong to individual entries where this is a rolling catalogue; publication date is unknown unless explicitly stated.",
+      "date_precision": "GitHub displays month/day; year is inferred from the current 2026 release sequence; full timestamp not captured.",
+      "source_published_date_basis": "Calendar-day interpretation, not a captured timestamp.",
+      "retrieval_time_precision": "Calendar day only; exact per-source retrieval timestamp was not retained."
+    }
+  ],
+  "platforms": [
+    {
+      "slug": "camunda",
+      "name": "Camunda",
+      "current_status": "8.10 is the released minor line; its release notes list Core 8.10.10 and Connectors 8.10.6 on 18 November 2026. The docs selector separately marks 8.11 unreleased. The 8.10 minor release date is 13 October 2026; the patch catalogue also contains earlier artifact tag dates, which must not replace the minor availability date.",
+      "current_source_ids": [
+        "E001",
+        "E005"
+      ],
+      "trajectory": "BPMN with bounded agents → unified operations → process engineering, asset reuse and agent testing",
+      "events": [
+        {
+          "event_date": "2025-10-14",
+          "version_or_scope": "8.8",
+          "change": "Agentic orchestration and consolidation into an Orchestration Cluster.",
+          "availability": "Released",
+          "source_ids": [
+            "E001",
+            "E002"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-04-14",
+          "version_or_scope": "8.9",
+          "change": "Agentic workflows continue alongside operational/audit and developer-experience improvements.",
+          "availability": "Released",
+          "source_ids": [
+            "E001",
+            "E003"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-13",
+          "version_or_scope": "8.10",
+          "change": "Adds ProcessOS process engineering, Hub, reusable catalog assets, business-value tracking and low-code testing; broadens live agent monitoring.",
+          "availability": "Released minor; feature/channel entitlement still applies",
+          "source_ids": [
+            "E004",
+            "E005"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-13",
+          "version_or_scope": "8.10 AI connectors",
+          "change": "New v2 templates use provider-native SDKs; legacy templates are deprecated.",
+          "availability": "Migration required for changed interfaces",
+          "source_ids": [
+            "E006"
+          ],
+          "change_type": "breaking-change",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-18",
+          "version_or_scope": "Core 8.10.10 / Connectors 8.10.6",
+          "change": "Latest patch entries listed in the reviewed 8.10 catalogue.",
+          "availability": "Published artifacts",
+          "source_ids": [
+            "E005"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The direction is broader than adding an LLM connector to BPMN. The 8.8 foundation reduced platform fragmentation; 8.10 adds the surrounding work of discovering and engineering processes, governing reusable assets, testing behavior and measuring outcomes. These are adjacent to Placid’s proposed office and professional workflow, so a comparison limited to orchestration understates overlap.\n\nThe invariant is still a modeled operational boundary: agent choice is constrained by what a process exposes. Process discovery and generation can help build that boundary, but documentation does not prove that an arbitrary codebase’s unstated obligations are all discovered. Testing and observability make claims inspectable; they do not establish that the chosen tests represent all requirements.",
+      "correction": "The earlier profile used 8.8 primarily as a historical anchor and failed to analyze the 8.10 delta. The user screenshot displays two separate facts: the documentation shell is 8.10 and the article describes 8.8. Both are true. The current comparison must use the 8.10 release and migration pages for current claims.",
+      "placid_implication": "Treat Camunda as a potential process-engineering and governance substitute as well as an execution adapter. Placid needs to justify the responsibilities and evidence relationships it adds above executable models. Account for connector-template migrations when defining an adapter contract.",
+      "experiment": "Model one Placid change with human review, a bounded agent subprocess, a reusable test and a stale submission. Inspect whether the engine can preserve work/version identity and reject stale acceptance; compare modeling effort against Placid’s current CLI. Do not begin by cloning the canvas.",
+      "limits": "No account or deployment was tested. ProcessOS scope, licensing and exact feature availability need an installation-specific check; 8.11 is excluded from released capability conclusions.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/camunda.md"
+    },
+    {
+      "slug": "palantir",
+      "name": "Palantir Foundry / AIP",
+      "current_status": "Continuous platform updates rather than one meaningful global version. The reviewed November announcements reach 19 November 2026. Agent Stack currently documents typed persistent sessions and event-driven state; agents in OSDK and AIP Logic session integration are still marked coming soon. Ontology SQL is GA, while AIP Insight and Audit Explorer have their own beta scopes.",
+      "current_source_ids": [
+        "E010",
+        "E011"
+      ],
+      "trajectory": "Domain-governed agents → evidence-backed improvement workflows → more operational access and inspection",
+      "events": [
+        {
+          "event_date": "2026-07-09",
+          "version_or_scope": "Pro-code agents",
+          "change": "Scoped OSDK/OMCP/Palantir MCP authentication simplifies agents operating on Foundry data and tools.",
+          "availability": "Documented availability",
+          "source_ids": [
+            "E008"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-09-08",
+          "version_or_scope": "AIP Evolve",
+          "change": "Goals, constraints, evaluations, supporting evidence and proposals coordinate improvement work; changes can be reviewed through Global Branching.",
+          "availability": "GA for enabled enrollments with required access and Marketplace product",
+          "source_ids": [
+            "E009"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-05",
+          "version_or_scope": "Audit Explorer",
+          "change": "Adds a dedicated surface for investigating platform audit records.",
+          "availability": "Beta; selected enrollments",
+          "source_ids": [
+            "E010"
+          ],
+          "change_type": "observability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-12",
+          "version_or_scope": "Ontology SQL / SQL functions",
+          "change": "Queryable operational semantics and reusable parameterized queries become generally available.",
+          "availability": "GA; week of 9 November stated",
+          "source_ids": [
+            "E010"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-19",
+          "version_or_scope": "AIP Insight",
+          "change": "Ontology-grounded conversational analysis produces editable analysis paths.",
+          "availability": "Beta; AIP-enabled enrollments",
+          "source_ids": [
+            "E010"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "This is the strongest correction to a simple Placid-versus-agent-harness narrative. AIP Evolve already connects an objective to constraints, evaluation strategy, a proposal, evidence and a reviewable change. That overlaps the institutional learning loop, not just the domain ontology. November’s SQL and analysis work makes that semantic foundation usable through more interfaces.\n\nThere are two parallel trends: shared state across participants in Agent Stack, and improvement of AI systems through constrained change proposals in Evolve. They should not be conflated into a claim that every feature is integrated everywhere. Beta tools, enrollment prerequisites and coming-soon SDK paths remain separate. A published proposal also does not independently prove that its validation strategy was sufficient.",
+      "correction": "The earlier profile correctly identified semantic operations but underrepresented AIP Evolve and dated operational progress. Placid cannot position purpose, constraints, evidence and review as ideas missing from Palantir. Agent Stack’s original launch date was not established from its live overview and is not fabricated here.",
+      "placid_implication": "Compare Placid directly with an Evolve-style change lifecycle. Any differentiation must concern the chosen work domain, portable obligation/evidence semantics, setup burden and demonstrated outcome—not the mere existence of roles, memory or approval.",
+      "experiment": "Trace one objective through allowed change types, versioned target, evaluation results, proposal and merge review. Ask whether a dependency change invalidates accepted evidence and whether the exported record preserves enough meaning to resume outside Foundry.",
+      "limits": "These are official descriptions and availability statements, not deployment, export-fidelity, cost or bypass tests. Publication date is not assumed to be the first date a feature existed.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/palantir.md"
+    },
+    {
+      "slug": "uipath",
+      "name": "UiPath / Maestro",
+      "current_status": "Latest reviewed Maestro cloud notes include a 19 November correction. Flow is GA; Flow-canvas chat agents became GA on 10 November. Voice agents remain Preview. Case/BPMN in VS Code is Preview as of 17 November. The 19 November note explicitly says the previously announced Modern Case app and v3 APIs are not available yet.",
+      "current_source_ids": [
+        "E012",
+        "E013"
+      ],
+      "trajectory": "Business-process agent orchestration → durable flow authoring and case decisions → coding-agent and IDE integration",
+      "events": [
+        {
+          "event_date": "2026-09-15",
+          "version_or_scope": "Case Manager / BPMN evaluations",
+          "change": "Introduces case-manager agent choices within rules and evaluation sets for nondeterministic process behavior.",
+          "availability": "Preview",
+          "source_ids": [
+            "E012"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-09-16",
+          "version_or_scope": "Build a Flow with a coding agent",
+          "change": "Documents coding-agent-assisted flow authoring across its lifecycle.",
+          "availability": "GA",
+          "source_ids": [
+            "E012"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-09-17",
+          "version_or_scope": "Flow",
+          "change": "Durable Flow runtime becomes GA; earlier 15 September publication was corrected.",
+          "availability": "GA; corrected date",
+          "source_ids": [
+            "E012"
+          ],
+          "change_type": "availability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-10",
+          "version_or_scope": "Flow-canvas chat agents",
+          "change": "Conversational orchestration moves from September Preview to GA; voice remains Preview.",
+          "availability": "Chat GA / voice Preview",
+          "source_ids": [
+            "E013"
+          ],
+          "change_type": "availability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-17",
+          "version_or_scope": "Case and BPMN in VS Code",
+          "change": "Brings process canvases beside code; connector/HTTP requests now fail on vendor error statuses instead of appearing successful.",
+          "availability": "IDE feature Preview; error behavior changed",
+          "source_ids": [
+            "E013"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-19",
+          "version_or_scope": "Modern Case app / v3 API notes",
+          "change": "Withdraws the 11 November availability announcement.",
+          "availability": "Not available yet",
+          "source_ids": [
+            "E013"
+          ],
+          "change_type": "correction",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The trajectory combines a business runtime with the development workflow used to create and debug it. Rules-first versus agent-led case decisions, evaluations, durable flows and coding-agent skills already cover several layers of the proposed Placid office. The November IDE integration reduces the distance between process models and a programmer’s workspace.\n\nThe error-status correction matters as much as the headline launches: a connector success flag that concealed vendor failure could lead downstream work to treat incomplete operations as done. The withdrawn Case app announcement also shows why a research ledger must support retraction and corrections. Shipping maturity is feature-specific and reversible as evidence is corrected.",
+      "correction": "The earlier profile’s August/September snapshot was too old for a current maturity assessment. This pass replaces blanket Preview implications with the actual November feature states. It does not infer agent-memory GA from chat-agent GA; these are separate features.",
+      "placid_implication": "Treat process-plus-coding-agent lifecycle integration as a real competitive precedent. Placid should bind external operation receipts to actual vendor outcomes and model correction/supersession of evidence. An IDE extension alone is not a differentiator.",
+      "experiment": "Run a modeled operation that returns HTTP 4xx/5xx, a human escalation, and a resumed case. Check that the work ledger records failure rather than successful invocation, that proposed retries are appropriate, and that no prior approval silently authorizes changed inputs.",
+      "limits": "Cloud notes do not establish parity with Automation Suite 2.2510 or Dedicated offerings. Runtime and limits were not tested. Current memory documentation was reopened, but no new independently dated memory maturity transition is claimed.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/uipath.md"
+    },
+    {
+      "slug": "langchain-langgraph",
+      "name": "LangChain / LangGraph / Deep Agents",
+      "current_status": "The verified Python package lane is LangChain 1.5.2 (18 November), LangGraph 1.2.24 and Deep Agents 0.7.41 (20 November). SDK, CLI, persistence packages and managed services have independent versions. These numbers do not describe JavaScript packages or all hosted deployments.",
+      "current_source_ids": [
+        "E018",
+        "E019",
+        "E021",
+        "E022"
+      ],
+      "trajectory": "Stable agent runtime and middleware → explicit resume identity → context and harness failure handling",
+      "events": [
+        {
+          "event_date": "2025-10-22",
+          "version_or_scope": "LangChain / LangGraph 1.0",
+          "change": "Separates a standard customizable agent loop from a lower-level durable graph runtime; middleware supports intervention.",
+          "availability": "1.0 release",
+          "source_ids": [
+            "E015"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-05",
+          "version_or_scope": "LangGraph 1.2.20",
+          "change": "Gives interrupts distinct IDs and introduces strict resume mode rejecting stale interrupt answers.",
+          "availability": "Released; strict mode must be selected appropriately",
+          "source_ids": [
+            "E016",
+            "E019"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-05",
+          "version_or_scope": "Deep Agents 0.7.33 / 0.7.34",
+          "change": "Reports model/subagent refusals and failed compaction; fixes summarization cutoff identity.",
+          "availability": "Released SDK changes",
+          "source_ids": [
+            "E020"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-18",
+          "version_or_scope": "LangChain 1.5.2",
+          "change": "Latest package upload confirmed in the reviewed Python registry.",
+          "availability": "Published package",
+          "source_ids": [
+            "E018"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-20",
+          "version_or_scope": "LangGraph 1.2.24 / Deep Agents 0.7.41",
+          "change": "Repairs message-delta handling; LangGraph handles null checkpoints and Deep Agents adopts its reducer.",
+          "availability": "Published packages",
+          "source_ids": [
+            "E017",
+            "E019",
+            "E021",
+            "E022"
+          ],
+          "change_type": "reliability",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The long-term shift is toward a stable runtime plus replaceable harness policy, with recent work on the identities and boundaries that make pause/resume safe. Strict resume directly overlaps an important Placid concern: a human answer can become stale relative to the interruption being answered. Placid should inspect and reuse this behavior rather than assume the underlying framework cannot reject stale work.\n\nRecent refusal, compaction and reducer fixes show that context engineering is executable behavior with failure modes, not merely a larger prompt. Nevertheless, interrupt identity is narrower than business evidence validity: a correctly resumed node can still operate on changed project dependencies unless the application binds those dependencies. The trend supports composing a canonical work model with an existing runtime.",
+      "correction": "The previous description of flexible primitives was too generic. Dated strict-resume and harness-recovery work materially narrows the set of mechanisms Placid can claim to add. The 2025 1.0 stability pledge applies to those frameworks; it does not prove every newer Deep Agents package or hosted feature has the same contract.",
+      "placid_implication": "Keep business obligations and their versions in Placid, but evaluate framework resume identities and failure signals before implementing another interruption protocol. Pin component versions separately and propagate refusal/compaction failure into work readiness.",
+      "experiment": "Pause on two interrupts, change the target work version, and submit an earlier response using strict resume. Then test a compaction failure and a worker restart. Distinguish runtime rejection from the additional dependency-aware rejection Placid must own.",
+      "limits": "Package publication and release descriptions were checked; no installation, interoperability or restart experiment was executed. Model context, checkpoint state and approved evidence remain separate contracts.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/langchain-langgraph.md"
+    },
+    {
+      "slug": "temporal",
+      "name": "Temporal",
+      "current_status": "The reviewed server release list marks 1.32.2 (2 November) latest. Cloud availability is separate: poller autoscaling is GA; Azure Cloud is Public Preview as of 17 November and requires approved access. The 30 October framework integrations are explicitly GA, with language-specific coverage.",
+      "current_source_ids": [
+        "E023",
+        "E024",
+        "E026"
+      ],
+      "trajectory": "Durable workflow substrate → packaged framework integrations → managed deployment and operational controls",
+      "events": [
+        {
+          "event_date": "2026-09-15",
+          "version_or_scope": "Standalone Activities",
+          "change": "Durable job processing becomes generally available.",
+          "availability": "GA",
+          "source_ids": [
+            "E023"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-30",
+          "version_or_scope": "AI framework integrations",
+          "change": "GA integrations cover Google ADK, OpenAI Agents SDK, Strands, LangGraph and others, with specific language support.",
+          "availability": "GA; individual language/package scope",
+          "source_ids": [
+            "E024"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-30",
+          "version_or_scope": "Poller autoscaling",
+          "change": "Adjusts worker polling concurrency with demand.",
+          "availability": "GA",
+          "source_ids": [
+            "E023"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-02",
+          "version_or_scope": "Server 1.32.2",
+          "change": "Latest server release identified in the reviewed list.",
+          "availability": "Released server artifact",
+          "source_ids": [
+            "E026"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "GitHub displayed 2 Nov; 2026 release context; full timestamp not captured"
+        },
+        {
+          "event_date": "2026-11-17",
+          "version_or_scope": "Temporal Cloud on Azure",
+          "change": "Adds Azure deployment availability with controlled onboarding.",
+          "availability": "Public Preview; access by approval",
+          "source_ids": [
+            "E023"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-19",
+          "version_or_scope": "AI ecosystem / developer tooling",
+          "change": "Documents expanded integration of durable patterns into AI development surfaces.",
+          "availability": "Announcement; partner-specific scope",
+          "source_ids": [
+            "E025"
+          ],
+          "change_type": "ecosystem",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "Temporal remains a durable execution foundation, but the practical integration burden has changed. The earlier report left specific agent integrations unestablished; the GA announcement now names supported framework/language combinations and maps model/tool work to recorded Activities. This makes it more plausible to keep Placid’s work semantics while swapping worker frameworks.\n\nIts current trend is delivery and operation of durable agents across existing developer ecosystems, rather than requiring a new agent language. Cloud previews and server releases are different products; a server patch number says nothing about Azure entitlement. The framework integration may prevent replay from issuing a recorded call again, but an external service that performed an effect before an ambiguous timeout can still require idempotency or reconciliation.",
+      "correction": "Replace the earlier “specific agent SDK integrations not established” statement. They are now established as vendor-documented GA for named combinations. Do not promote Workflow Streams, Azure or payload-encryption pre-release features merely because adjacent integrations are GA.",
+      "placid_implication": "Compare reuse through one supported framework integration against Placid’s existing local execution. Define business versioning, effect identity and evidence acceptance above the runtime; do not rebuild durability merely to preserve a custom work model.",
+      "experiment": "Use one agent framework supported in the intended language. Crash after a recorded model result, wait for a human, and inject an ambiguous external-write timeout. Measure which replay work is reused and what reconciliation remains application responsibility.",
+      "limits": "No deployment, operational-cost or failure-recovery benchmark was run. Server language SDKs have independent releases. Customer outcomes in ecosystem announcements are vendor claims, not measured Placid results.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/temporal.md"
+    },
+    {
+      "slug": "crewai",
+      "name": "CrewAI",
+      "current_status": "1.15.45 was published on 24 November 2026 and is present in both the repository and PyPI. November includes experimental conversational sessions, versioned artifacts and PDF output. These releases describe the framework; they do not establish parity with every AMP managed feature.",
+      "current_source_ids": [
+        "E027",
+        "E028",
+        "E029",
+        "E030"
+      ],
+      "trajectory": "Stateful crews and flows → persistent conversations → versioned deliverables and execution hardening",
+      "events": [
+        {
+          "event_date": "2026-11-06",
+          "version_or_scope": "1.15.36",
+          "change": "Adds conversational Agent sessions.",
+          "availability": "Experimental feature in released framework",
+          "source_ids": [
+            "E027",
+            "E030"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-19",
+          "version_or_scope": "1.15.44",
+          "change": "Adds versioned, shareable saved artifacts and updates flow guidance to use them.",
+          "availability": "Released",
+          "source_ids": [
+            "E028",
+            "E030"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-24",
+          "version_or_scope": "1.15.45",
+          "change": "Adds PDF artifact generation; corrects schema handling, authentication and redirect credential behavior.",
+          "availability": "Released",
+          "source_ids": [
+            "E029",
+            "E030"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The evidence establishes a short November trajectory from execution state toward continuing interaction and usable deliverables. Artifacts now have versions and sharing semantics; that overlaps Placid’s need to hand work between workers and reviewers. The PDF addition is output packaging, whereas schema/authentication fixes address execution integrity. These changes should not be counted as equivalent architectural breakthroughs.\n\nConversational sessions are still experimental, and artifact versioning is not the same as binding acceptance to the input/dependency versions that produced an artifact. An agent can save a correctly versioned file that answers the wrong requirement. This distinction is where a business obligation model might add value, subject to a direct test.",
+      "correction": "The earlier profile was a generic flows summary and omitted the release published today. Replace the implicit roleplay-only framing with an assessment that includes stateful flows, sessions and artifact lifecycle. The evidence window here is eighteen days, so it supports recent direction rather than a multi-year market trend.",
+      "placid_implication": "Evaluate CrewAI as a worker and artifact producer. Placid should preserve work identity, input versions, output identities and acceptance authority across it, rather than treating every saved file as accepted work.",
+      "experiment": "Create two revisions of one deliverable from different input versions, pause for review, then resume after a requirement change. Check whether old artifact approval can be distinguished from current acceptance and whether saving outputs can cause duplicate external effects.",
+      "limits": "No AMP account, artifact-sharing entitlement or session durability test was performed. Feature release is not independent proof of correctness; experimental status is preserved.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/crewai.md"
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "current_status": "The repository marks 2.48.8 (23 November) as Latest/stable. A separately inspected 3.3.0 release dated 17 November is explicitly Pre-release, although the docs changelog says its features were released in 3.3. Both facts are recorded; 3.3 is not treated as universally stable.",
+      "current_source_ids": [
+        "E032",
+        "E033",
+        "E034"
+      ],
+      "trajectory": "Secure workflow releases → hierarchical execution policies → versioned agent lifecycle and recoverable resources",
+      "events": [
+        {
+          "event_date": "2025-12-08",
+          "version_or_scope": "2.0 announcement",
+          "change": "Introduces isolated task-runner defaults and separates saving edits from publishing the live workflow.",
+          "availability": "Beta on announcement date; stable date only scheduled in that article",
+          "source_ids": [
+            "E031"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-13",
+          "version_or_scope": "2.44 node type policies",
+          "change": "Documents instance/project allow/deny/delegate rules checked across authoring, execution, imports and agent tool use.",
+          "availability": "Released in documentation; plan availability requires checking",
+          "source_ids": [
+            "E032"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-17",
+          "version_or_scope": "3.3 agent archive/restore",
+          "change": "Preserves agent configuration, versions, sessions and memory during archiving; stops publishing/schedules.",
+          "availability": "Documented feature; 3.3.0 tagged Pre-release",
+          "source_ids": [
+            "E032",
+            "E034"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-23",
+          "version_or_scope": "2.48.8 stable",
+          "change": "Latest stable release remains in a different lane from the 3.x feature documentation.",
+          "availability": "Stable / Latest repository label",
+          "source_ids": [
+            "E033"
+          ],
+          "change_type": "release-channel",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The trajectory is not only more connectors. Version 2 separates editing from production, policies govern what can run, and 3.x documentation treats agents as persistent resources with lifecycle and dependencies. This moves n8n toward an operational institution around automation, directly relevant to Placid’s tool and responsibility boundaries.\n\nThe stable/pre-release distinction resolves the apparent contradiction rather than choosing whichever version number is largest. The source also distinguishes archiving from deleting: retained state does not mean an agent may keep acting. That is a useful design pattern for suspension and revoked responsibility. Policy coverage is vendor-documented for named n8n paths, not proof that every external effect is mediated.",
+      "correction": "The earlier selected-tool approval description understated platform-wide node policies and agent lifecycle. The dated correction is also methodological: docs release wording alone is insufficient to claim stable availability. Historical statements about 1.x support in the 2025 announcement are not applied to 2026 maintenance releases.",
+      "placid_implication": "Evaluate n8n as both an integration adapter and a simpler alternative to parts of Placid. Keep stable channel, entitlement and dependency behavior explicit. Adopt the distinction between editing work, publishing executable work and suspending a worker.",
+      "experiment": "Try a project policy deny through editor, CLI import and agent tool invocation; archive an agent used by another agent; change a workflow without publishing it. Inspect actual audit events and which active references fail safely.",
+      "limits": "No instance or plan was inspected. The reviewed changelog is a mutable main-branch source; stable and pre-release behavior must be verified on a pinned installation. Fair-code licensing is not assumed to grant unrestricted use.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/n8n.md"
+    },
+    {
+      "slug": "dify",
+      "name": "Dify",
+      "current_status": "1.20.0 (18 November 2026) is the latest release found in the reviewed repository. New HITL uses reusable recipients, messaging/email delivery and verified forms. OpenTelemetry trace export is added. Optional Agent Knowledge Base from 1.18 remains a separately configured beta integration; release-package availability is not assumed to match cloud rollout.",
+      "current_source_ids": [
+        "E035",
+        "E036",
+        "E037"
+      ],
+      "trajectory": "Visual app builder → composable agent/workflow applications → operational review and nested observability",
+      "events": [
+        {
+          "event_date": "2026-10-23",
+          "version_or_scope": "1.18.0",
+          "change": "Adds agent-selected output routes, portable app packages and nested execution inspection; introduces an opt-in Agent Knowledge Base.",
+          "availability": "Released; knowledge integration Beta / opt-in",
+          "source_ids": [
+            "E035"
+          ],
+          "change_type": "capability",
+          "date_basis": "GitHub displayed day/month; 2026 interpreted from current release context; full timestamp not captured"
+        },
+        {
+          "event_date": "2026-10-23",
+          "version_or_scope": "1.18 migration",
+          "change": "Composition v2 changes persisted session compatibility; old Agent AskHuman paths are removed while shared Workflow Human Input remains supported.",
+          "availability": "Breaking lifecycle transition",
+          "source_ids": [
+            "E035"
+          ],
+          "change_type": "breaking-change",
+          "date_basis": "GitHub displayed day/month; 2026 interpreted from current release context; full timestamp not captured"
+        },
+        {
+          "event_date": "2026-11-04",
+          "version_or_scope": "1.19.0",
+          "change": "Exports nested Workflow Tool execution structure and packages tool dependencies more coherently.",
+          "availability": "Released",
+          "source_ids": [
+            "E036"
+          ],
+          "change_type": "capability",
+          "date_basis": "GitHub displayed day/month; 2026 interpreted from current release context; full timestamp not captured"
+        },
+        {
+          "event_date": "2026-11-18",
+          "version_or_scope": "1.20.0",
+          "change": "Adds reusable cross-channel human review and OTel export; updates Langfuse integration after its legacy endpoint retirement.",
+          "availability": "Released; feature configuration required",
+          "source_ids": [
+            "E037"
+          ],
+          "change_type": "capability",
+          "date_basis": "GitHub displayed day/month; 2026 interpreted from current release context; full timestamp not captured"
+        }
+      ],
+      "analysis": "The product is converging on composable work with operational review, not just isolated prompt nodes. App packages, nested execution graphs and workflow-level human decisions reduce the amount of custom infrastructure needed to move work between apps and participants. The review-delivery system supplies identity and routing concerns absent from a simple pause node.\n\nMigration is the critical counterpoint. Old agent forms can stop resuming after a protocol transition; newly converted snapshots are not readable by older runtimes. Durable-looking state is only useful if deployment upgrades preserve a valid continuation path. That is a concrete challenge to Placid’s own promise of resumable work: versioned work must include compatible executors and migrations, not just an artifact hash.",
+      "correction": "The earlier profile reduced Dify to a Human Input node. The newer releases add output routing, portable composed apps, knowledge integration, nested execution and authenticated review delivery. Their deployment requirements and limitations belong in the comparison, rather than being omitted as generic unknowns.",
+      "placid_implication": "Use Dify as a reference for packaging and human-review UX, and consider an adapter where visual workflows are useful. Placid should own explicit continuation compatibility and invalidation rules if it promises longer-lived institutional memory.",
+      "experiment": "Pause nested work before a human decision, then perform a supported version upgrade. Verify the original approval identity, deadline, task version and continuation path; export/import a composed app and inspect whether referenced resources preserve their meaning.",
+      "limits": "No upgrade or self-hosted/cloud parity test was performed. KnowledgeFS is optional and has separate services and setup requirements. Trace totals can have scope limitations; traces do not establish semantic acceptance.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/dify.md"
+    },
+    {
+      "slug": "restate",
+      "name": "Restate",
+      "current_status": "The reviewed server list reaches v1.8.1-hotfix.3 on 20 November 2026; this is identified as a hotfix artifact, not silently renamed 1.8.2 or universal GA. The most recent relevant Cloud announcement found is built-in webhooks on 17 November. Server, SDK and Cloud features have different release identities.",
+      "current_source_ids": [
+        "E041",
+        "E042"
+      ],
+      "trajectory": "Durable calls → capacity-aware scheduling → lower-friction concurrent agents and event-driven initiation",
+      "events": [
+        {
+          "event_date": "2026-07-07",
+          "version_or_scope": "1.7",
+          "change": "Introduces Virtual Queues and flow-control primitives, with opt-in/fresh-cluster restrictions at that stage.",
+          "availability": "Released; initial feature restrictions",
+          "source_ids": [
+            "E038",
+            "E039"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-15",
+          "version_or_scope": "1.8",
+          "change": "Enables virtual-queue scheduling by default and adds visibility into waiting invocations.",
+          "availability": "Released",
+          "source_ids": [
+            "E039"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-03",
+          "version_or_scope": "TypeScript durable coroutines",
+          "change": "Documents concurrent routines inside durable functions with recovery semantics.",
+          "availability": "Technical announcement; SDK-specific",
+          "source_ids": [
+            "E040"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-17",
+          "version_or_scope": "Cloud webhooks",
+          "change": "GitHub/Linear and other events can start handlers through managed durable ingress.",
+          "availability": "Cloud feature announcement",
+          "source_ids": [
+            "E041"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-20",
+          "version_or_scope": "1.8.1-hotfix.3",
+          "change": "Latest server artifact seen in the release list.",
+          "availability": "Hotfix artifact",
+          "source_ids": [
+            "E042"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "GitHub displayed 20 Nov; 2026 release context; full timestamp not captured"
+        }
+      ],
+      "analysis": "The progression addresses the work surrounding durability: how capacity is shared, why execution waits, how concurrent agent routines recover and how external events initiate work. This reduces the amount of queue and webhook plumbing an application needs to assemble. It is a more practical comparison with Temporal than comparing a single checkpoint feature.\n\nThe shift from opt-in virtual queues to default scheduling is operationally material: it changes how load and fairness are controlled. A webhook can trigger work reliably without understanding its business legitimacy. Placid still needs to decide whether an event creates a new responsibility, updates an existing case or should be rejected as a stale duplicate.",
+      "correction": "The earlier profile described recorded routing but omitted July–November scheduler, concurrency and ingress changes. No vendor performance or cost advantage is accepted from the blog title; those require a representative benchmark.",
+      "placid_implication": "Compare Restate and Temporal on the same long-lived work and failure scenario. Keep Placid’s event-to-obligation interpretation above the runtime. Avoid building a queue scheduler before testing whether this existing substrate meets the workload.",
+      "experiment": "Feed duplicate and out-of-order repository events, limit concurrent workers, crash during a specialist call and inspect pending work. Compare queue visibility, recovery behavior and adapter complexity under an equal workload.",
+      "limits": "No runtime benchmark or reliability test was executed. A Cloud webhook feature does not establish identical self-hosted ingress. Latest artifact ordering and release labels are preserved without an invented stability designation.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/restate.md"
+    },
+    {
+      "slug": "flowable",
+      "name": "Flowable",
+      "current_status": "The production release catalogue lists enterprise components at 2026.1.5.2 (19 November 2026), and open-source Flowable at 8.0.0 (26 February). They are separate product lanes. The latest major enterprise release is 2026.1; statements about 2026.2 removal of Control describe a future transition, not a released 2026.2 product.",
+      "current_source_ids": [
+        "E044",
+        "E045"
+      ],
+      "trajectory": "AI inside case/process models → governed external agents and evaluation → consolidated operations",
+      "events": [
+        {
+          "event_date": "2025-12-16",
+          "version_or_scope": "2025.2.01 / AI Studio",
+          "change": "Adds agent tooling, A2A external-agent support and invocation timelines to the modeled case/process environment.",
+          "availability": "Released enterprise features",
+          "source_ids": [
+            "E043"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-02-26",
+          "version_or_scope": "Open Source 8.0.0",
+          "change": "Current OSS release line identified separately from the enterprise agentic platform.",
+          "availability": "OSS release",
+          "source_ids": [
+            "E045"
+          ],
+          "change_type": "product-boundary",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-07-16",
+          "version_or_scope": "2026.1.0",
+          "change": "Adds guardrailing, MCP operations, asynchronous agent evaluators and Hub as Control successor.",
+          "availability": "Released enterprise; asynchronous evaluation is not pre-effect prevention",
+          "source_ids": [
+            "E044"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-19",
+          "version_or_scope": "2026.1.5.2",
+          "change": "Current enterprise patch release recorded across platform components.",
+          "availability": "Released",
+          "source_ids": [
+            "E045"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "Flowable’s case model is an important precedent for an organization where the available tasks change with the case state. Its release history shows this is being extended with external agents, operational timelines, guardrails and evaluation rather than abandoned for an unconstrained agent loop. The administration shift to Hub also brings the surrounding operational institution into the product comparison.\n\nPrevention and evaluation must remain separate: an asynchronous response evaluator can diagnose quality after a call, while a blocking guardrail must run at the appropriate effect boundary. A case model can govern permitted work without supplying the domain knowledge needed to decide that the model is complete. The dated evidence supports increasing integration and governance, not automatic correctness.",
+      "correction": "The earlier profile did not establish versions or chronology. Production, next and staging documentation returned different current patch values during research; only the production catalogue is used for the current-status claim. Enterprise AI capabilities are not attributed to OSS 8.0.0.",
+      "placid_implication": "Use Flowable as a close comparator for flexible responsibility and next-work semantics, not merely as a BPMN engine. Compare CMMN case applicability and event-driven task availability with Placid’s current fixed stations before deciding whether another workflow representation is needed.",
+      "experiment": "Model a case with optional work, prerequisites, a late external event and an agent proposal. Inspect whether tasks become unavailable at the right state and whether post-execution evaluation can accidentally be mistaken for authorization.",
+      "limits": "No enterprise installation, OSS parity, account entitlement or upgrade was tested. Vendor audit-report availability in release notes is not an independent report reviewed in this study.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/flowable.md"
+    },
+    {
+      "slug": "workato",
+      "name": "Workato",
+      "current_status": "Workato is a continuously updated service. The reviewed Product Hub page reaches 3 November; the on-prem connector-agent notes reach v34.1 on 11 November. This connectivity agent is called OPA by Workato and is unrelated to Open Policy Agent. Headless Genie API was open beta at its 17 August launch; no later GA transition was established here.",
+      "current_source_ids": [
+        "E046",
+        "E048",
+        "E049"
+      ],
+      "trajectory": "Chat-accessed genies → headless programmable lifecycle → longer-running tasks and enterprise connectivity",
+      "events": [
+        {
+          "event_date": "2026-08-17",
+          "version_or_scope": "Headless Genie API",
+          "change": "Expands invocation beyond chat surfaces, with identity choices and runtime role/logging controls.",
+          "availability": "Open beta at launch",
+          "source_ids": [
+            "E046"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-09-02",
+          "version_or_scope": "Genie task duration",
+          "change": "Documents runs up to 30 minutes and ordered event visibility, including headless execution.",
+          "availability": "Released according to changelog",
+          "source_ids": [
+            "E046"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-30",
+          "version_or_scope": "wk 1.1.0 / developer tooling",
+          "change": "Adds MCP setup and Agent Studio support; changes JSON output contracts for six CLI commands.",
+          "availability": "Labs tooling release; breaking script changes",
+          "source_ids": [
+            "E047"
+          ],
+          "change_type": "developer-interface",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-30",
+          "version_or_scope": "On-prem agent 34.0",
+          "change": "Adds MCP access through on-prem connectivity and other connector changes.",
+          "availability": "Released connectivity agent",
+          "source_ids": [
+            "E048"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-11",
+          "version_or_scope": "On-prem agent 34.1",
+          "change": "Corrects SAP input and Kafka authentication behavior.",
+          "availability": "Released connectivity patch",
+          "source_ids": [
+            "E048"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The direction is toward running and managing business agents from more surfaces, including code and external orchestration, with enterprise connectivity underneath. Longer-running tasks matter for research and document work; headless APIs matter for plugging that capability into a wider office. The CLI JSON change demonstrates why an adapter must consume a versioned machine contract rather than scrape a human-readable table.\n\nThe different execution paths retain different identity and confirmation constraints. The earlier documented recipe-to-genie limitations must not be assumed fixed by a headless API announcement; an actual invocation-mode comparison is still needed. Likewise, an on-prem agent patch is not a new Agent Studio model capability.",
+      "correction": "The earlier profile omitted dated headless, developer-tool and operational progress. Research results also initially associated the long-run item with a neighboring September date; the inspected entry heading is 2 September and that is used here. A live changelog page is a moving location, so its entry title and date are recorded.",
+      "placid_implication": "Consider Workato an integration ecosystem with a programmable agent lifecycle, not a chat-only boundary. Placid needs adapter capability negotiation for authentication, human confirmation, timeout behavior and stable structured outputs.",
+      "experiment": "Use the intended recipe/headless mode to invoke one agent with user identity and one effect needing confirmation. Verify the permitted combination, stream ordering, timeout receipts and behavior after a tool version changes its JSON fields.",
+      "limits": "No account or entitlement checked. Labs tools do not establish platform SLA. The on-prem release page had an empty latest-version template; the explicit versioned entries, not that broken placeholder, ground the status.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/workato.md"
+    },
+    {
+      "slug": "appian",
+      "name": "Appian",
+      "current_status": "26.10 is the latest cloud release verified here, dated 30 October 2026 in the official support table. Self-managed upgrades are quarterly (.3/.6/.9/.12), so 26.9 (25 September) remains the latest verified self-managed release. The 26.9 page’s latest-version link returned the same page; following that link alone would have missed 26.10.",
+      "current_source_ids": [
+        "E051",
+        "E052",
+        "E053"
+      ],
+      "trajectory": "Agent process tasks → governed application development and context management → cross-application agent discovery",
+      "events": [
+        {
+          "event_date": "2026-06-26",
+          "version_or_scope": "26.6",
+          "change": "Release baseline for Composer’s Build-view application development, identified retrospectively in later notes.",
+          "availability": "Release date and feature reference independently linked",
+          "source_ids": [
+            "E050",
+            "E053"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-09-25",
+          "version_or_scope": "26.9",
+          "change": "Adds tool-result filtering, richer run inspection and selected cloud-agnostic self-managed AI capabilities; carries 26.8 process-agent setup improvements.",
+          "availability": "Released; capability-specific deployment scope",
+          "source_ids": [
+            "E050",
+            "E052",
+            "E053"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-30",
+          "version_or_scope": "26.10",
+          "change": "Adds Agent Registry with ownership/tools/health, Agentic RPA and explicit publishing of data for analytics/AI.",
+          "availability": "Cloud release; not universal self-managed parity",
+          "source_ids": [
+            "E051",
+            "E052"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The progression ties agents to the broader application estate. Composer already plans changes and accounts for object dependencies; later releases improve context filtering and inspection, then add a registry for discovering agents across applications. That overlaps Placid’s proposed navigation, ownership and operational visibility. The 26.10 record-publication setting also shows that exposing data to AI is an explicit governance action.\n\nAgentic RPA expands what an agent can do on screens, while registry metrics describe how agents operate. Neither proves that a generated change is semantically complete. Appian’s dependency-aware generation is nevertheless a direct precedent that the earlier comparison missed; it cannot be dismissed as a typed Execute AI Agent node.",
+      "correction": "Replace the 26.9-only snapshot and process-node-only assessment. Distinguish the 26.10 cloud release from the 26.9 self-managed line. Selected self-managed AI in 26.9 is not evidence that every AI agent or registry feature runs offline.",
+      "placid_implication": "Treat Appian as a serious application-lifecycle substitute and compare Placid’s intended responsibility/dependency model against Composer plus Registry. The accessible work model and evidence semantics must be demonstrated at the chosen deployment scale.",
+      "experiment": "Follow one change from story and generated tasks to object dependencies, diff review and agent run. Change a shared dependency and inspect whether prior acceptance is invalidated. Compare cloud and self-managed availability before making an implementation choice.",
+      "limits": "No account, license tier, hotfix installation or dependency-invalidation experiment tested. Official release dates are verified; broad correctness and enterprise reliability language remains vendor positioning.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/appian.md"
+    },
+    {
+      "slug": "pega",
+      "name": "Pega",
+      "current_status": "Infinity 26 GA is explicitly dated 14 July 2026. The official update catalogue lists 26.1.1 on 1 September as the newest 26-line entry, alongside a newer-by-date 25.1.4 maintenance release on 1 October. A later timestamp on an older line does not make that line the new platform generation.",
+      "current_source_ids": [
+        "E055",
+        "E056"
+      ],
+      "trajectory": "Governed cases and federation → discoverable agents/workflows → coding-harness integration at design and runtime",
+      "events": [
+        {
+          "event_date": "2026-06-08",
+          "version_or_scope": "MCP / agentic assignments / document agent",
+          "change": "Announces agent-to-process access with availability expected in Q3.",
+          "availability": "Announcement / planned at that date",
+          "source_ids": [
+            "E054"
+          ],
+          "change_type": "announcement",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-07-14",
+          "version_or_scope": "Infinity 26 / 26.1.0",
+          "change": "Announces GA, including agent orchestration, Infinity Studio and design/runtime MCP integration with external coding harnesses.",
+          "availability": "GA announcement; feature entitlement applies",
+          "source_ids": [
+            "E055",
+            "E056"
+          ],
+          "change_type": "availability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-09-01",
+          "version_or_scope": "26.1.1",
+          "change": "Latest 26-line release listed in the official update catalogue.",
+          "availability": "Released",
+          "source_ids": [
+            "E056"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-10-01",
+          "version_or_scope": "25.1.4",
+          "change": "Maintenance continues on an older supported line.",
+          "availability": "Older-line maintenance; not newer major generation",
+          "source_ids": [
+            "E056"
+          ],
+          "change_type": "maintenance",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "Pega is expanding an established case/work model into a federation layer for agents and into the development tools that create those systems. The June-to-July sequence is a useful evidence transition: planned functionality is followed by an explicit GA announcement rather than assumed to have shipped when first described. The release catalogue then separates active product lines.\n\nThe predictable-AI framing emphasizes governing runtime while using AI at design time. That is close to Placid’s deterministic-stations/probabilistic-reasoning distinction. It is still a vendor architecture and commercial claim: the earlier technical training describes a Fabric Control Agent that uses AI reasoning, so the whole platform must not be called deterministic. The stated case-based pricing also does not establish affordability for this user.",
+      "correction": "The earlier federation profile omitted Infinity 26’s dated design/runtime MCP and coding-harness integration. Those capabilities weaken any claim that established case platforms cannot work with developers’ chosen coding agents. GA of the suite is not independent evidence that every fabric configuration or third-party connection is ready in every tenant.",
+      "placid_implication": "Compare portable work ownership and source-of-truth federation with Pega’s model. Placid should explicitly identify the authority for each work state and acceptance decision, and show why its chosen domain and operating scale are better served by the proposed implementation.",
+      "experiment": "Inspect a federated assignment whose source state changes during delegation; verify identity mapping, authoritative state refresh and completion reconciliation. Compare a generated application change with the same dependency-change/stale-evidence case used for other platforms.",
+      "limits": "No Pega deployment or commercial contract reviewed. GA and release dates are verified official statements; token savings, flat-fee economics and outcome guarantees were not measured.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/pega.md"
+    },
+    {
+      "slug": "celonis",
+      "name": "Celonis",
+      "current_status": "Latest public update found in the reviewed index is 16 November 2026. It still lists Celonis Context Model under Coming Soon, targeted for the end of November. The showcase article uses launch language but supplies no exact publication date. This evidence does not establish Context Model GA as of 24 November.",
+      "current_source_ids": [
+        "E057",
+        "E058",
+        "E059"
+      ],
+      "trajectory": "Operational/process intelligence → broader business context and decision intelligence → staged delivery and UX consolidation",
+      "events": [
+        {
+          "event_date": "2026-10-14",
+          "version_or_scope": "New navigation / design announcement",
+          "change": "Schedules navigation and a new frontend experience for November without changing underlying data or permissions.",
+          "availability": "Planned rollout on announcement date",
+          "source_ids": [
+            "E058"
+          ],
+          "change_type": "announcement",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-02",
+          "version_or_scope": "Platform updates",
+          "change": "Documents OAuth migration for app clients, adoption monitoring and modeling/navigation improvements.",
+          "availability": "Released items distinguished from planned design rollout",
+          "source_ids": [
+            "E058"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-16",
+          "version_or_scope": "Context Model availability notice",
+          "change": "Places Context Model in Coming Soon with end-of-November target.",
+          "availability": "Planned; not proven GA",
+          "source_ids": [
+            "E059"
+          ],
+          "change_type": "availability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": null,
+          "version_or_scope": "2026 Context Model showcase",
+          "change": "Positions process data, business knowledge and decision intelligence as a combined context model.",
+          "availability": "Announcement; exact event/publication day unknown",
+          "source_ids": [
+            "E057"
+          ],
+          "change_type": "announcement",
+          "date_basis": "Year given by event/article; exact date not established"
+        }
+      ],
+      "analysis": "The strategic direction is unusually close to the user’s concern: an agent needs to understand how the organization works, not just retrieve documents. Celonis explicitly joins process history with business knowledge and decision intelligence. That changes the competitive framing even while the availability evidence remains incomplete.\n\nThe longitudinal conclusion is limited but useful: documented operational-intelligence and platform improvements are accompanied by a move toward a richer context product, with a staged delivery notice rather than verified general availability. Observing processes can tell us what happened; obligations and professional procedures also require justified statements about what ought to happen. That distinction remains useful to Placid, but it is an architectural question to test against Celonis rather than proof of an empty category.",
+      "correction": "The previous profile correctly labeled announcement evidence but left availability as a generic unknown. There is now dated contrary evidence to a casual “already GA” reading: the official 16 November notice still says Coming Soon. Its boilerplate GA sentence must not be applied to the separately labeled planned releases.",
+      "placid_implication": "Treat Celonis as a direct strategic comparator for institutional context. Do not adopt a required Context Model integration based on a showcase. Evaluate the actual schema, policy semantics, workflow authority and availability when technical access is available.",
+      "experiment": "Ask whether a stated business procedure and an observed process deviation are represented differently, how each is versioned, and what event invalidates an agent’s previous recommendation. Verify actual rollout and API documentation before implementation.",
+      "limits": "Public technical documentation for the planned feature was not available through the retrieved link; the docs route exposed too little content. No tenant access or performance test performed. Confidence in the announced direction is moderate; current GA remains unestablished.",
+      "confidence": "High for the dated planned-release notice; moderate for strategy; insufficient for Context Model GA or implementation contracts.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/celonis.md"
+    },
+    {
+      "slug": "open-policy-agent",
+      "name": "Open Policy Agent",
+      "current_status": "The reviewed repository identifies v1.22.4 (12 November 2026) as latest. Java Wasm 2.1.0 is a separate integration described on 5 November. Current agent-tool documentation makes OPA the decision point and the harness the enforcement point; the date that guide was introduced was not established.",
+      "current_source_ids": [
+        "E061",
+        "E062",
+        "E063"
+      ],
+      "trajectory": "Consistent policy language → broader embedded evaluation → maintained policy boundary for agent tool calls",
+      "events": [
+        {
+          "event_date": "2024-12-20",
+          "version_or_scope": "OPA 1.0",
+          "change": "Makes modern Rego syntax and stricter consistency defaults part of the stable language contract.",
+          "availability": "1.0 announcement",
+          "source_ids": [
+            "E060"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-05",
+          "version_or_scope": "Java Wasm 2.1.0",
+          "change": "Moves the Java integration under OPA with new coordinates/runtime and in-process policy evaluation.",
+          "availability": "Published integration; separate version from core",
+          "source_ids": [
+            "E061"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-12",
+          "version_or_scope": "Core 1.22.4",
+          "change": "Patches a Go HTTP server vulnerability.",
+          "availability": "Released maintenance/security fix",
+          "source_ids": [
+            "E062"
+          ],
+          "change_type": "security",
+          "date_basis": "GitHub displayed 12 Nov; 2026 release context; full timestamp not captured"
+        }
+      ],
+      "analysis": "OPA’s trajectory is continuity and portability of policy evaluation, not transformation into a complete agent office. The 1.0 language defaults reduce inconsistency; the Java integration makes embedding the same policy model easier; the latest core patch is maintenance, not a new reasoning capability. Agent-tool use is a contemporary application of an established separation of decision and enforcement.\n\nThat separation is decisive for Placid. A model request can be judged by policy, but the process with filesystem/network authority must obey the result. Adding an OPA dependency would not fix Placid’s unrestricted local bypass boundary by itself. Policy validity also depends on correct facts: an allow decision over stale or forged work metadata can be perfectly evaluated and still wrong for the current case.",
+      "correction": "The earlier profile had the correct architectural warning but no dated evolution. This pass avoids claiming that an undated agent-tool guide is a newly released 2026 feature. Java integration versions and Workato’s unrelated on-prem “OPA” are kept distinct.",
+      "placid_implication": "Reuse a mature policy engine where policies need portable evaluation; keep enforcement in the actual effect path and bind inputs to canonical work and target versions. Do not build a custom policy language merely to rename roles.",
+      "experiment": "Deny one tool effect using canonical inputs, then attempt it through an alternate CLI/filesystem path. Repeat with a stale policy bundle and stale work metadata. Record which boundary truly prevents the action and which only records a denial.",
+      "limits": "No policy integration or bypass test executed in this research. The security release is evidence of maintenance, not a claim that every deployment is secure. The agent-tool guide’s publication date remains unknown.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/open-policy-agent.md"
+    },
+    {
+      "slug": "zep-graphiti",
+      "name": "Zep / Graphiti",
+      "current_status": "Managed Zep’s v4 changelog reaches 18 November 2026, with a pending-rollout caveat. Graphiti core 0.32.0 is published on PyPI on 23 November; reference MCP server 1.1.4 has a separate 23 November release. They must not be treated as identical products or versions.",
+      "current_source_ids": [
+        "E064",
+        "E065",
+        "E066"
+      ],
+      "trajectory": "Temporal memory → typed ontologies, skills and content policies → more explicit operational and access boundaries",
+      "events": [
+        {
+          "event_date": "2026-11-04",
+          "version_or_scope": "Managed Zep Agent Skills",
+          "change": "Announces general availability of agent skills.",
+          "availability": "GA announcement; changelog rollout caveat",
+          "source_ids": [
+            "E064"
+          ],
+          "change_type": "availability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-10",
+          "version_or_scope": "Managed Zep type hierarchies",
+          "change": "Entity/edge hierarchies move from closed beta to general availability.",
+          "availability": "GA",
+          "source_ids": [
+            "E064"
+          ],
+          "change_type": "availability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-18",
+          "version_or_scope": "Managed Zep content policy rules",
+          "change": "Adds condition semantics and typed include rules.",
+          "availability": "Typed rules private preview for enabled accounts",
+          "source_ids": [
+            "E064"
+          ],
+          "change_type": "capability",
+          "date_basis": "Explicit date in primary source entry"
+        },
+        {
+          "event_date": "2026-11-23",
+          "version_or_scope": "Graphiti core 0.32.0 / MCP 1.1.4",
+          "change": "Package registry confirms core release; MCP tools add selected-group checks that reject cross-group UUID access.",
+          "availability": "Published distinct packages",
+          "source_ids": [
+            "E065",
+            "E066"
+          ],
+          "change_type": "security",
+          "date_basis": "Explicit date in primary source entry"
+        }
+      ],
+      "analysis": "The earlier “memory backend” label is now too narrow for managed Zep. Typed hierarchies, skills and content policy controls increase its relevance to structured organizational knowledge and governed context. The key comparative question becomes how facts, schema, applicability and policy connect—not whether a graph can remember an entity.\n\nThe MCP release shows that knowledge architecture has an execution boundary too: a stored relationship can be correct while a tool exposes it to the wrong group. Enforcing selected-group checks is distinct from retrieving more relevant facts. Neither managed content policies nor reference-server checks automatically create an authoritative professional-procedure model; their scopes must be examined separately.",
+      "correction": "Replace the assumption that Graphiti and managed Zep can share one feature checklist. The open-source core, reference MCP server and managed v4 service have different releases and controls. The newest work includes governance and schema, not only extraction or search.",
+      "placid_implication": "Compare typed ontology and content-policy primitives before designing a bespoke knowledge layer. Placid should still distinguish observed facts, approved norms, applicability rules and acceptance evidence, and enforce access before context reaches a worker.",
+      "experiment": "Create a typed responsibility relationship and a conflicting temporal update, then test retrieval under two groups through the actual adapter. Verify that a UUID from another group is rejected and that a normative procedure cannot be silently replaced by an extracted conversational fact.",
+      "limits": "No managed account or reference-server execution tested. Zep changelog features may be pending rollout. A reference MCP server is not assumed to be a hardened multi-tenant production service; core publication does not prove managed feature parity.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/zep-graphiti.md"
+    },
+    {
+      "slug": "openspec",
+      "name": "OpenSpec / Fission AI",
+      "current_status": "2.1.1 (19 November 2026) is the latest reviewed release, superseding the search-index snapshot that still named 2.0.0. Shared skills, global installation and offline packaged skill delivery are successive changes; the underlying proposal/spec/design/task workflow is explicitly described as unchanged.",
+      "current_source_ids": [
+        "E067",
+        "E068",
+        "E069"
+      ],
+      "trajectory": "Per-agent generated commands → shared skills → reusable/offline delivery and safer spec updates",
+      "events": [
+        {
+          "event_date": "2026-11-11",
+          "version_or_scope": "2.0.0",
+          "change": "Moves to one shared .agents/skills location and removes duplicate /opsx command delivery.",
+          "availability": "Released; migration affects integrations",
+          "source_ids": [
+            "E067"
+          ],
+          "change_type": "breaking-change",
+          "date_basis": "GitHub displayed 11 Nov; 2026 release context; full timestamp not captured"
+        },
+        {
+          "event_date": "2026-11-17",
+          "version_or_scope": "2.1.0",
+          "change": "Adds global skills; installation initially depends on cloning skills from GitHub.",
+          "availability": "Released",
+          "source_ids": [
+            "E068"
+          ],
+          "change_type": "developer-interface",
+          "date_basis": "GitHub displayed 17 Nov; 2026 release context; full timestamp not captured"
+        },
+        {
+          "event_date": "2026-11-19",
+          "version_or_scope": "2.1.1",
+          "change": "Bundles skills for offline installation and strengthens archive/strict validation behavior.",
+          "availability": "Released; workflows unchanged",
+          "source_ids": [
+            "E069"
+          ],
+          "change_type": "reliability",
+          "date_basis": "GitHub displayed 19 Nov; 2026 release context; full timestamp not captured"
+        }
+      ],
+      "analysis": "The recent trajectory improves distribution and the integrity of existing specification workflows rather than inventing another planning process. Shared skills reduce divergence across coding agents; global/offline delivery reduces repeated setup and network dependence; safer archive handling addresses the risk of losing or corrupting the accepted specification. These details matter for a constrained individual as much as enterprise orchestration features.\n\nThis is a credible simpler substitute for parts of Placid. It already provides durable, reviewable change artifacts, and improving validation makes dismissal as “just files” untenable. The distinction to demonstrate is whether Placid’s canonical model adds justified applicability, dependency invalidation and mediated effects beyond what an agent can achieve through the artifact workflow. File-based structure alone neither proves nor disproves those capabilities.",
+      "correction": "The earlier profile captured the basic artifact structure but omitted the current migration and integrity work. The indexed 2.0 release result was stale relative to the repository’s 2.1.1 listing; direct release inspection was necessary.",
+      "placid_implication": "Run OpenSpec as the low-overhead baseline for Placid’s first real work domain. Reuse artifact formats or skills where possible; require measured benefit before adding a new canonical interface that demands extra maintenance.",
+      "experiment": "Execute the same shared-dependency change using OpenSpec and Placid. Compare what a fresh worker can discover, what happens to an old approval, and whether archive/validation prevents loss of previously accepted requirements. Include offline setup effort.",
+      "limits": "No CLI installation, migration or archive test run. The release-date UI displayed month/day; 2026 is tied to the current release sequence and is not a captured full GitHub timestamp. Documentation guardrails do not establish an unbypassable effect boundary.",
+      "confidence": "High for cited release facts; moderate for strategic interpretation.",
+      "scope": "Capabilities relevant to governed agent work; this is not a census of every product or patch.",
+      "profile_path": "../agent-platform-research/openspec.md"
+    }
+  ],
+  "limitations": [
+    "No vendor accounts, deployments, benchmarks, commercial plan or independent security validation.",
+    "Curated work-relevant milestones, not every bug fix or all products in each company.",
+    "Some source renderings/index results were stale or incomplete; conflicts and selected authority are documented.",
+    "No immutable full-page archive; release tags, commit identifiers and exact entry locators used when available.",
+    "GitHub API latest endpoints and a pinned OpenSpec changelog were unavailable; release pages and registry history used instead."
+  ]
+}

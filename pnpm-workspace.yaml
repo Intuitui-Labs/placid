@@ -1,13 +1,19 @@
 packages:
-  - "packages/*"
   - "services/*"
-  - "crates/*"
-
-cargo:
-  enabled: true
+  # Archived to archive/legacy-rust/: "crates/*"
 
 python:
   enabled: true
+
+allowBuilds:
+  "esbuild": true
+  "pkg:pypi/antlr4-python3-runtime": true
+  "pkg:pypi/cfgraph": true
+  "pkg:pypi/odfpy": true
+  "pkg:pypi/pytest-logging": true
+  "pkg:pypi/parsimonious": true
+  "pkg:pypi/setuptools": true
+  "pkg:pypi/wheel": true
 
 catalog:
   "@types/node": "^26.6.6"

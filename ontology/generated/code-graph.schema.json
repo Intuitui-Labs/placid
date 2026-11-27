@@ -1,0 +1,282 @@
+{
+    "$defs": {
+        "AnalyzerSource": {
+            "description": "",
+            "enum": [
+                "dependency-cruiser",
+                "scip",
+                "tree-sitter",
+                "joern",
+                "codeql",
+                "nvidia-auto-ontology"
+            ],
+            "title": "AnalyzerSource",
+            "type": "string"
+        },
+        "CodeGraphDocument": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "analyzers_used": {
+                    "items": {
+                        "$ref": "#/$defs/AnalyzerSource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "edges": {
+                    "items": {
+                        "$ref": "#/$defs/GraphEdge"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "generated_at": {
+                    "type": "string"
+                },
+                "nodes": {
+                    "items": {
+                        "$ref": "#/$defs/GraphNode"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "schema_version": {
+                    "type": "string"
+                },
+                "target_id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "schema_version",
+                "generated_at",
+                "target_id"
+            ],
+            "title": "CodeGraphDocument",
+            "type": "object"
+        },
+        "EdgeConfidence": {
+            "description": "",
+            "enum": [
+                "exact",
+                "static-inferred",
+                "certified"
+            ],
+            "title": "EdgeConfidence",
+            "type": "string"
+        },
+        "GraphEdge": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "circular": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "confidence": {
+                    "$ref": "#/$defs/EdgeConfidence"
+                },
+                "from": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "layer": {
+                    "$ref": "#/$defs/GraphLayer"
+                },
+                "relation": {
+                    "$ref": "#/$defs/RelationKind"
+                },
+                "rule_violation": {
+                    "description": "Optional architectural rule name (e.g. from dependency-cruiser)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "$ref": "#/$defs/AnalyzerSource"
+                },
+                "to": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "from",
+                "to",
+                "relation",
+                "layer",
+                "source",
+                "confidence"
+            ],
+            "title": "GraphEdge",
+            "type": "object"
+        },
+        "GraphLayer": {
+            "description": "",
+            "enum": [
+                "import",
+                "symbol",
+                "dataflow",
+                "controlflow",
+                "semantic"
+            ],
+            "title": "GraphLayer",
+            "type": "string"
+        },
+        "GraphNode": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "kind": {
+                    "$ref": "#/$defs/NodeKind"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "line": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "package_name": {
+                    "description": "Owning workspace package or app",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "parent_id": {
+                    "description": "Optional parent node ID for hierarchical grouping (ELK / G6 combos / Cytoscape compound nodes)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "path": {
+                    "description": "Workspace-relative file path",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "semantic_uri": {
+                    "description": "Optional URI linking to NVIDIA Auto Ontology certified entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "$ref": "#/$defs/AnalyzerSource"
+                }
+            },
+            "required": [
+                "id",
+                "label",
+                "kind",
+                "source"
+            ],
+            "title": "GraphNode",
+            "type": "object"
+        },
+        "NodeKind": {
+            "description": "",
+            "enum": [
+                "repository",
+                "package",
+                "directory",
+                "file",
+                "symbol",
+                "database_table",
+                "endpoint"
+            ],
+            "title": "NodeKind",
+            "type": "string"
+        },
+        "RelationKind": {
+            "description": "",
+            "enum": [
+                "CONTAINS",
+                "IMPORTS",
+                "DEFINES",
+                "REFERENCES",
+                "CALLS",
+                "FLOWS_DATA_TO",
+                "BRANCHES_TO",
+                "READS_TABLE",
+                "WRITES_TABLE",
+                "MAPS_TO_CONCEPT"
+            ],
+            "title": "RelationKind",
+            "type": "string"
+        }
+    },
+    "$id": "https://w3id.org/polymath/code-graph-ontology",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "analyzers_used": {
+            "items": {
+                "$ref": "#/$defs/AnalyzerSource"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "edges": {
+            "items": {
+                "$ref": "#/$defs/GraphEdge"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "generated_at": {
+            "type": "string"
+        },
+        "nodes": {
+            "items": {
+                "$ref": "#/$defs/GraphNode"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "schema_version": {
+            "type": "string"
+        },
+        "target_id": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "schema_version",
+        "generated_at",
+        "target_id"
+    ],
+    "title": "code_graph_ontology",
+    "type": "object",
+    "version": null
+}
+

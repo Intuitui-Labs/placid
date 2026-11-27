@@ -1,0 +1,50 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix cgo: <https://w3id.org/polymath/code-graph-ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Every GraphEdge must carry explicit provenance (source + confidence + layer)
+cgo:GraphEdgeProvenanceShape
+  a sh:NodeShape ;
+  sh:targetClass cgo:GraphEdge ;
+  sh:property [
+    sh:path cgo:from ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path cgo:to ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path cgo:layer ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path cgo:source ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path cgo:confidence ;
+    sh:minCount 1 ;
+  ] .
+
+# Every Approval must reference an approvable task, an authorized approver, and a decision
+cgo:ApprovalShape
+  a sh:NodeShape ;
+  sh:targetClass cgo:Approval ;
+  sh:property [
+    sh:path cgo:subject ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path cgo:approver ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path cgo:decision ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] .

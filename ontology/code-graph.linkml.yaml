@@ -1,0 +1,164 @@
+id: https://w3id.org/polymath/code-graph-ontology
+name: code_graph_ontology
+title: Polymath Codebase Analysis Ontology
+description: >-
+  Canonical L3 LinkML ontology modeling Repository Analysis (files, imports,
+  symbols, calls, data-flow, control-flow, DB tables, and API endpoints).
+prefixes:
+  linkml: https://w3id.org/linkml/
+  cgo: https://w3id.org/polymath/code-graph-ontology#
+default_prefix: cgo
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  NodeKind:
+    permissible_values:
+      repository:
+        description: Root monorepo or repository
+      package:
+        description: Workspace package or app boundary
+      directory:
+        description: Folder or module group
+      file:
+        description: Source file
+      symbol:
+        description: Function, class, interface, hook, component, or variable
+      database_table:
+        description: Database table or certified domain entity (e.g. from NVIDIA Auto Ontology)
+      endpoint:
+        description: API procedure or route
+
+  GraphLayer:
+    permissible_values:
+      import:
+        description: Layer 1 — File and module import dependencies
+      symbol:
+        description: Layer 2 — Symbol definitions, references, and call relationships
+      dataflow:
+        description: Layer 3 — Value/data propagation paths
+      controlflow:
+        description: Layer 4 — Conditional execution paths
+      semantic:
+        description: Domain/DB semantic bindings (e.g. NVIDIA Auto Ontology)
+
+  AnalyzerSource:
+    permissible_values:
+      dependency-cruiser:
+        description: Static module dependency graph via dependency-cruiser
+      scip:
+        description: Compiler-accurate symbol index via SCIP
+      tree-sitter:
+        description: Incremental AST parsing via Tree-sitter
+      joern:
+        description: Code Property Graph via Joern
+      codeql:
+        description: Queryable code database via CodeQL
+      nvidia-auto-ontology:
+        description: Certified enterprise/database semantics via NVIDIA Auto Ontology
+
+  EdgeConfidence:
+    permissible_values:
+      exact:
+        description: Deterministic compiler/module-resolution fact
+      static-inferred:
+        description: Static heuristic or control/data-flow approximation
+      certified:
+        description: Human-validated semantic link (e.g. NVIDIA Auto Ontology)
+
+  RelationKind:
+    permissible_values:
+      CONTAINS:
+        description: Structural containment (package -> file -> symbol)
+      IMPORTS:
+        description: File-to-file or module import dependency
+      DEFINES:
+        description: File defines a symbol
+      REFERENCES:
+        description: File or symbol references another symbol
+      CALLS:
+        description: Function/method invocation
+      FLOWS_DATA_TO:
+        description: Data-flow propagation
+      BRANCHES_TO:
+        description: Control-flow branch
+      READS_TABLE:
+        description: Reads from a database table / domain entity
+      WRITES_TABLE:
+        description: Mutates a database table / domain entity
+      MAPS_TO_CONCEPT:
+        description: Maps code entity to certified domain concept
+
+classes:
+  CodeGraphDocument:
+    tree_root: true
+    attributes:
+      schema_version:
+        required: true
+      generated_at:
+        required: true
+      target_id:
+        required: true
+      analyzers_used:
+        range: AnalyzerSource
+        multivalued: true
+      nodes:
+        range: GraphNode
+        multivalued: true
+        inlined_as_list: true
+      edges:
+        range: GraphEdge
+        multivalued: true
+        inlined_as_list: true
+
+  GraphNode:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      label:
+        required: true
+      kind:
+        range: NodeKind
+        required: true
+      parent_id:
+        description: Optional parent node ID for hierarchical grouping (ELK / G6 combos / Cytoscape compound nodes)
+      path:
+        description: Workspace-relative file path
+      package_name:
+        description: Owning workspace package or app
+      line:
+        range: integer
+      source:
+        range: AnalyzerSource
+        required: true
+      semantic_uri:
+        description: Optional URI linking to NVIDIA Auto Ontology certified entity
+
+  GraphEdge:
+    attributes:
+      id:
+        identifier: true
+        required: true
+      from:
+        required: true
+      to:
+        required: true
+      relation:
+        range: RelationKind
+        required: true
+      layer:
+        range: GraphLayer
+        required: true
+      source:
+        range: AnalyzerSource
+        required: true
+      confidence:
+        range: EdgeConfidence
+        required: true
+      circular:
+        range: boolean
+      rule_violation:
+        description: Optional architectural rule name (e.g. from dependency-cruiser)

@@ -1,0 +1,696 @@
+{
+    "$defs": {
+        "AtlasDocument": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "atoms": {
+                    "items": {
+                        "$ref": "#/$defs/KnowledgeAtom"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "flows": {
+                    "items": {
+                        "$ref": "#/$defs/Flow"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "generated_at": {
+                    "type": "string"
+                },
+                "holons": {
+                    "items": {
+                        "$ref": "#/$defs/Holon"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "impact_edges": {
+                    "items": {
+                        "$ref": "#/$defs/ImpactEdge"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "pack_id": {
+                    "type": "string"
+                },
+                "relators": {
+                    "items": {
+                        "$ref": "#/$defs/Relator"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "rulings": {
+                    "items": {
+                        "$ref": "#/$defs/Ruling"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "schema_version": {
+                    "type": "string"
+                },
+                "stocks": {
+                    "items": {
+                        "$ref": "#/$defs/Stock"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "work_items": {
+                    "items": {
+                        "$ref": "#/$defs/WorkItem"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "schema_version",
+                "generated_at",
+                "pack_id"
+            ],
+            "title": "AtlasDocument",
+            "type": "object"
+        },
+        "AtomKind": {
+            "description": "",
+            "enum": [
+                "D",
+                "P",
+                "C",
+                "N"
+            ],
+            "title": "AtomKind",
+            "type": "string"
+        },
+        "Flow": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "from_stock_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "rate_formula": {
+                    "type": "string"
+                },
+                "to_stock_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "label",
+                "rate_formula"
+            ],
+            "title": "Flow",
+            "type": "object"
+        },
+        "Holon": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "parent_id": {
+                    "description": "Optional enclosing parent holon ID",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "rung_id": {
+                    "type": "string"
+                },
+                "skos_match": {
+                    "description": "Optional SKOS alignment URI",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "label",
+                "rung_id"
+            ],
+            "title": "Holon",
+            "type": "object"
+        },
+        "ImpactEdge": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "edge_type": {
+                    "$ref": "#/$defs/ImpactEdgeType"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "propagation_policy": {
+                    "$ref": "#/$defs/PropagationPolicy"
+                },
+                "rationale": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source_id": {
+                    "type": "string"
+                },
+                "target_id": {
+                    "type": "string"
+                },
+                "weight": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "source_id",
+                "target_id",
+                "edge_type",
+                "propagation_policy"
+            ],
+            "title": "ImpactEdge",
+            "type": "object"
+        },
+        "ImpactEdgeType": {
+            "description": "",
+            "enum": [
+                "DEFINES",
+                "CONSTRAINS",
+                "DERIVES",
+                "DEPENDS_ON",
+                "PART_OF",
+                "COARSE_GRAINS_TO",
+                "GOVERNS",
+                "SIMULATES",
+                "VERIFIED_BY"
+            ],
+            "title": "ImpactEdgeType",
+            "type": "string"
+        },
+        "ImpactSeverity": {
+            "description": "",
+            "enum": [
+                "breaking",
+                "stale",
+                "warning"
+            ],
+            "title": "ImpactSeverity",
+            "type": "string"
+        },
+        "KnowledgeAtom": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "atom_kind": {
+                    "$ref": "#/$defs/AtomKind"
+                },
+                "derived_from": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "formal_expr": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "ruling_status": {
+                    "$ref": "#/$defs/RulingStatus"
+                },
+                "statement": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "atom_kind",
+                "statement",
+                "ruling_status"
+            ],
+            "title": "KnowledgeAtom",
+            "type": "object"
+        },
+        "PropagationPolicy": {
+            "description": "",
+            "enum": [
+                "invalidate",
+                "recompute",
+                "warn"
+            ],
+            "title": "PropagationPolicy",
+            "type": "string"
+        },
+        "ProvenanceRecord": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "actor": {
+                    "type": "string"
+                },
+                "digest_sha256": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "source_uri": {
+                    "type": "string"
+                },
+                "timestamp_utc": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "actor",
+                "source_uri",
+                "digest_sha256",
+                "timestamp_utc"
+            ],
+            "title": "ProvenanceRecord",
+            "type": "object"
+        },
+        "Relator": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "participant_ids": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "polarity": {
+                    "description": "Optional directional or informational polarity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "relator_kind": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "label",
+                "relator_kind",
+                "participant_ids"
+            ],
+            "title": "Relator",
+            "type": "object"
+        },
+        "Ruling": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "defeats_ruling_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "issued_at": {
+                    "type": "string"
+                },
+                "proposer": {
+                    "type": "string"
+                },
+                "status": {
+                    "$ref": "#/$defs/RulingStatus"
+                },
+                "title": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "title",
+                "status",
+                "proposer",
+                "issued_at"
+            ],
+            "title": "Ruling",
+            "type": "object"
+        },
+        "RulingStatus": {
+            "description": "",
+            "enum": [
+                "R",
+                "T"
+            ],
+            "title": "RulingStatus",
+            "type": "string"
+        },
+        "StalenessRecord": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "cause_change_id": {
+                    "type": "string"
+                },
+                "cause_node_id": {
+                    "type": "string"
+                },
+                "reason": {
+                    "type": "string"
+                },
+                "severity": {
+                    "$ref": "#/$defs/ImpactSeverity"
+                },
+                "status": {
+                    "$ref": "#/$defs/StalenessState"
+                },
+                "target_id": {
+                    "type": "string"
+                },
+                "updated_at_utc": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "target_id",
+                "cause_change_id",
+                "cause_node_id",
+                "severity",
+                "status",
+                "reason",
+                "updated_at_utc"
+            ],
+            "title": "StalenessRecord",
+            "type": "object"
+        },
+        "StalenessState": {
+            "description": "",
+            "enum": [
+                "clean",
+                "stale",
+                "revalidating",
+                "failed"
+            ],
+            "title": "StalenessState",
+            "type": "string"
+        },
+        "Stock": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "bearer_id": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "initial_value": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": "string"
+                },
+                "unit": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "label",
+                "bearer_id",
+                "unit"
+            ],
+            "title": "Stock",
+            "type": "object"
+        },
+        "WorkItem": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "assigned_role": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dependencies": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "duration_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "early_finish_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "early_start_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_critical": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "late_finish_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "late_start_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "parent_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "$ref": "#/$defs/WorkStatus"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "total_float_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "title",
+                "status"
+            ],
+            "title": "WorkItem",
+            "type": "object"
+        },
+        "WorkStatus": {
+            "description": "",
+            "enum": [
+                "pending",
+                "running",
+                "blocked",
+                "completed",
+                "failed"
+            ],
+            "title": "WorkStatus",
+            "type": "string"
+        }
+    },
+    "$id": "https://w3id.org/polymath/meta-kernel",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "atoms": {
+            "items": {
+                "$ref": "#/$defs/KnowledgeAtom"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "flows": {
+            "items": {
+                "$ref": "#/$defs/Flow"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "generated_at": {
+            "type": "string"
+        },
+        "holons": {
+            "items": {
+                "$ref": "#/$defs/Holon"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "impact_edges": {
+            "items": {
+                "$ref": "#/$defs/ImpactEdge"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "pack_id": {
+            "type": "string"
+        },
+        "relators": {
+            "items": {
+                "$ref": "#/$defs/Relator"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "rulings": {
+            "items": {
+                "$ref": "#/$defs/Ruling"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "schema_version": {
+            "type": "string"
+        },
+        "stocks": {
+            "items": {
+                "$ref": "#/$defs/Stock"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "work_items": {
+            "items": {
+                "$ref": "#/$defs/WorkItem"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "required": [
+        "schema_version",
+        "generated_at",
+        "pack_id"
+    ],
+    "title": "meta_kernel",
+    "type": "object",
+    "version": null
+}
+

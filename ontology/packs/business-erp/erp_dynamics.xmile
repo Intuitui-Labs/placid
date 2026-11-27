@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0">
+  <header>
+    <smile version="1.0" namespace="std, isee"/>
+    <name>ERP Inventory and Cash Dynamics</name>
+    <vendor>Placid Meta-Atlas</vendor>
+    <product version="1.0">Placid Layer 8</product>
+  </header>
+  <sim_specs method="Euler" time_units="Days">
+    <start>0</start>
+    <stop>30</stop>
+    <dt>1</dt>
+  </sim_specs>
+  <model>
+    <variables>
+      <stock name="Inventory_On_Hand">
+        <eqn>250</eqn>
+        <inflow>Replenishment_Rate</inflow>
+        <outflow>Fulfillment_Rate</outflow>
+        <units>Units</units>
+      </stock>
+      <stock name="Backorder_Queue">
+        <eqn>5</eqn>
+        <inflow>Unmet_Demand_Rate</inflow>
+        <outflow>Fulfillment_Rate</outflow>
+        <units>Units</units>
+      </stock>
+      <stock name="Operating_Cash_Reserve">
+        <eqn>50000</eqn>
+        <inflow>Revenue_Inflow</inflow>
+        <outflow>Procurement_Outflow</outflow>
+        <units>USD</units>
+      </stock>
+      <flow name="Replenishment_Rate">
+        <eqn>MAX(0, (Target_Stock - Inventory_On_Hand) / Supplier_Lead_Time)</eqn>
+        <units>Units/Day</units>
+      </flow>
+      <flow name="Fulfillment_Rate">
+        <eqn>MIN(Demand_Rate + Backorder_Queue, Inventory_On_Hand)</eqn>
+        <units>Units/Day</units>
+      </flow>
+      <flow name="Unmet_Demand_Rate">
+        <eqn>Demand_Rate</eqn>
+        <units>Units/Day</units>
+      </flow>
+      <flow name="Revenue_Inflow">
+        <eqn>Fulfillment_Rate * Unit_Price * (1 - Combined_Discount)</eqn>
+        <units>USD/Day</units>
+      </flow>
+      <flow name="Procurement_Outflow">
+        <eqn>Replenishment_Rate * Unit_Cost</eqn>
+        <units>USD/Day</units>
+      </flow>
+      <aux name="Demand_Rate">
+        <eqn>35</eqn>
+        <units>Units/Day</units>
+      </aux>
+      <aux name="Target_Stock">
+        <eqn>300</eqn>
+        <units>Units</units>
+      </aux>
+      <aux name="Supplier_Lead_Time">
+        <eqn>5</eqn>
+        <units>Days</units>
+      </aux>
+      <aux name="Unit_Price">
+        <eqn>120</eqn>
+        <units>USD/Unit</units>
+      </aux>
+      <aux name="Unit_Cost">
+        <eqn>65</eqn>
+        <units>USD/Unit</units>
+      </aux>
+      <aux name="Combined_Discount">
+        <eqn>0.25</eqn>
+        <units>Dimensionless</units>
+      </aux>
+    </variables>
+  </model>
+</xmile>

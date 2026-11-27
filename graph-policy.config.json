@@ -1,0 +1,73 @@
+{
+  "activeTarget": "full",
+  "domainPack": {
+    "active": "business-erp",
+    "packsDir": "ontology/packs",
+    "available": ["business-erp", "placid", "sdlc"]
+  },
+  "engineBun": {
+    "baseUrl": "http://127.0.0.1:4312"
+  },
+  "targets": [
+    {
+      "id": "full",
+      "label": "Full Placid Monorepo (Src & Services)",
+      "paths": ["src", "services"],
+      "tsconfig": "tsconfig.pipeline.json"
+    },
+    {
+      "id": "pipeline",
+      "label": "@intuitui-labs/placid (pipeline)",
+      "paths": ["src/pipeline"],
+      "tsconfig": "tsconfig.pipeline.json"
+    },
+    {
+      "id": "viewer",
+      "label": "@intuitui-labs/placid (viewer & perspectives)",
+      "paths": ["src/viewer", "src/perspectives"],
+      "tsconfig": "tsconfig.json"
+    }
+  ],
+  "analyzers": {
+    "dependencyCruiser": {
+      "enabled": false,
+      "config": ".dependency-cruiser.cjs"
+    },
+    "scip": {
+      "enabled": true,
+      "tool": "@sourcegraph/scip-typescript"
+    },
+    "treeSitter": {
+      "enabled": false,
+      "reason": "Enable for non-TS files or structural AST containment fallback"
+    },
+    "joern": {
+      "enabled": false,
+      "cpgPath": ".tmp/joern-cpg.bin"
+    },
+    "codeql": {
+      "enabled": false,
+      "dbPath": ".tmp/codeql-db"
+    }
+  },
+  "ontology": {
+    "canonical": "linkml",
+    "metaKernel": "ontology/meta-kernel.linkml.yaml",
+    "codeSchema": "ontology/code-graph.linkml.yaml",
+    "shaclConstraints": "ontology/constraints.shacl.ttl",
+    "nvidiaAutoOntology": {
+      "enabled": false,
+      "endpoint": "http://localhost:8000",
+      "mcpServer": "nvidia-auto-ontology"
+    }
+  },
+  "storageBackend": {
+    "active": "rdflib-sparql",
+    "available": ["json-postgres", "rdflib-sparql", "neo4j-n10s"]
+  },
+  "renderer": {
+    "active": "cytoscape",
+    "available": ["cytoscape", "g6", "sparnatural"],
+    "layout": "elk"
+  }
+}

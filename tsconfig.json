@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "@intuitui-labs/placid": ["./src/pipeline/index.ts"],
+      "@intuitui-labs/placid/browser": ["./src/pipeline/browser.ts"],
+      "@intuitui-labs/placid/deps": ["./src/pipeline/deps/index.ts"]
+    },
+    "types": ["node", "bun", "react", "react-dom"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "server/**/*.ts"],
+  "exclude": ["node_modules", "dist", "archive", "src/viewer/engines/solid"]
+}

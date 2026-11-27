@@ -1,0 +1,137 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "input_sdlc_change",
+      "type": "inputNode",
+      "name": "Change & Blast-Radius Context",
+      "position": { "x": 80, "y": 180 }
+    },
+    {
+      "id": "dt_sdlc_role_router",
+      "type": "decisionTableNode",
+      "name": "Tier-0 Dynamic Role Composition Router",
+      "position": { "x": 380, "y": 180 },
+      "content": {
+        "hitPolicy": "first",
+        "inputs": [
+          { "id": "i_kind", "name": "Change Kind", "field": "change_kind", "type": "expression" },
+          { "id": "i_blast", "name": "Blast Radius", "field": "blast_radius", "type": "expression" },
+          { "id": "i_auth_schema", "name": "Touches Auth or Schema", "field": "touches_auth_or_schema", "type": "expression" },
+          { "id": "i_sev", "name": "Severity", "field": "severity", "type": "expression" }
+        ],
+        "outputs": [
+          { "id": "o_roles", "name": "Activated Roles", "field": "activated_roles", "type": "expression" },
+          { "id": "o_auth", "name": "Authority Classes", "field": "authority_classes", "type": "expression" },
+          { "id": "o_qa", "name": "Require Independent QA", "field": "require_independent_qa", "type": "expression" },
+          { "id": "o_hitl", "name": "Require HITL Gate", "field": "require_hitl_gate", "type": "expression" },
+          { "id": "o_hops", "name": "Max Rework Hops", "field": "max_rework_hops", "type": "expression" },
+          { "id": "o_reason", "name": "Rationale", "field": "rationale", "type": "expression" }
+        ],
+        "rules": [
+          {
+            "_id": "r_sev1_incident",
+            "i_kind": "\"incident\"",
+            "i_blast": "",
+            "i_auth_schema": "",
+            "i_sev": "\"sev1\"",
+            "o_roles": "[\"sre\", \"support_eng\", \"backend_dev\", \"qa\", \"devops\"]",
+            "o_auth": "[\"operator\", \"implementer\", \"independent_verifier\", \"risk_approver\"]",
+            "o_qa": "true",
+            "o_hitl": "true",
+            "o_hops": "1",
+            "o_reason": "'Sev-1 incident activates SRE mitigation, support intake, hotfix, independent QA, and HITL gate'"
+          },
+          {
+            "_id": "r_docs_only",
+            "i_kind": "\"docs_only\"",
+            "i_blast": "<= 5",
+            "i_auth_schema": "false",
+            "i_sev": "",
+            "o_roles": "[\"tech_writer\"]",
+            "o_auth": "[\"contractor\"]",
+            "o_qa": "false",
+            "o_hitl": "false",
+            "o_hops": "1",
+            "o_reason": "'Docs-only change runs tech_writer with deterministic link/lint gate'"
+          },
+          {
+            "_id": "r_ui_polish",
+            "i_kind": "\"ui_polish\"",
+            "i_blast": "<= 10",
+            "i_auth_schema": "false",
+            "i_sev": "",
+            "o_roles": "[\"ui_a11y\", \"frontend_dev\", \"qa\"]",
+            "o_auth": "[\"contractor\", \"implementer\", \"independent_verifier\"]",
+            "o_qa": "true",
+            "o_hitl": "false",
+            "o_hops": "2",
+            "o_reason": "'UI polish activates ui_a11y, frontend_dev, and independent E2E/axe QA'"
+          },
+          {
+            "_id": "r_high_risk_auth_schema",
+            "i_kind": "",
+            "i_blast": "",
+            "i_auth_schema": "true",
+            "i_sev": "",
+            "o_roles": "[\"pm\", \"ba\", \"grc\", \"architect\", \"dba\", \"sec_eng\", \"backend_dev\", \"qa\", \"devops\"]",
+            "o_auth": "[\"scoper\", \"specifier\", \"contractor\", \"implementer\", \"independent_verifier\", \"risk_approver\", \"operator\"]",
+            "o_qa": "true",
+            "o_hitl": "true",
+            "o_hops": "2",
+            "o_reason": "'Auth/schema changes require full governance, DBA/AppSec review, independent QA, and HITL approval'"
+          },
+          {
+            "_id": "r_high_blast_feature",
+            "i_kind": "\"feature\"",
+            "i_blast": "> 25",
+            "i_auth_schema": "",
+            "i_sev": "",
+            "o_roles": "[\"pm\", \"projm\", \"ba\", \"architect\", \"backend_dev\", \"frontend_dev\", \"qa\", \"perf_eng\", \"devops\"]",
+            "o_auth": "[\"scoper\", \"specifier\", \"contractor\", \"implementer\", \"independent_verifier\", \"risk_approver\"]",
+            "o_qa": "true",
+            "o_hitl": "true",
+            "o_hops": "2",
+            "o_reason": "'High blast-radius feature activates architecture, perf benchmarking, independent QA, and HITL gate'"
+          },
+          {
+            "_id": "r_standard_feature",
+            "i_kind": "\"feature\"",
+            "i_blast": "<= 25",
+            "i_auth_schema": "false",
+            "i_sev": "",
+            "o_roles": "[\"pm\", \"ba\", \"architect\", \"backend_dev\", \"frontend_dev\", \"qa\"]",
+            "o_auth": "[\"scoper\", \"specifier\", \"contractor\", \"implementer\", \"independent_verifier\"]",
+            "o_qa": "true",
+            "o_hitl": "false",
+            "o_hops": "2",
+            "o_reason": "'Standard bounded feature slice with independent QA gate'"
+          },
+          {
+            "_id": "r_default_safe_fallback",
+            "i_kind": "",
+            "i_blast": "",
+            "i_auth_schema": "",
+            "i_sev": "",
+            "o_roles": "[\"ba\", \"architect\", \"backend_dev\", \"qa\"]",
+            "o_auth": "[\"specifier\", \"contractor\", \"implementer\", \"independent_verifier\"]",
+            "o_qa": "true",
+            "o_hitl": "true",
+            "o_hops": "2",
+            "o_reason": "'Default governed slice requiring specification, architecture check, implementation, QA, and HITL fallback'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output_sdlc_route",
+      "type": "outputNode",
+      "name": "Dynamic Role DAG Decision",
+      "position": { "x": 720, "y": 180 }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "sourceId": "input_sdlc_change", "targetId": "dt_sdlc_role_router" },
+    { "id": "e2", "sourceId": "dt_sdlc_role_router", "targetId": "output_sdlc_route" }
+  ]
+}
