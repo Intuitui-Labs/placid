@@ -1,6 +1,7 @@
 import { classifyFileTier } from '../adapters/tier.adapter.js';
 import type { CodeGraphDocument, GraphEdge, GraphLayer, GraphNode } from '../generated/ontology.types.js';
 import { queryBlastRadius } from './impact.js';
+import { resolvePackageName } from './rollup.js';
 
 export type LayerLens = 'system' | 'tiers' | 'boundary';
 
@@ -26,11 +27,11 @@ export interface LayeredProjection {
 }
 
 const SYSTEM_LANES: Array<{ id: string; label: string; rank: number }> = [
-  { id: 'sys:apps', label: 'Layer 1 · Apps & Product Surfaces (apps/*)', rank: 0 },
-  { id: 'sys:api', label: 'Layer 2 · API & Transport (sanctuary-api / oRPC / MCP)', rank: 1 },
-  { id: 'sys:features', label: 'Layer 3 · UI Kit & Feature Packages (@repo/ui, classroom, self, ...)', rank: 2 },
-  { id: 'sys:domain', label: 'Layer 4 · Core Domain & Runtime (@repo/core, verger, policies)', rank: 3 },
-  { id: 'sys:data', label: 'Layer 5 · Data, Storage & Schemas (database / schema / supabase)', rank: 4 },
+  { id: 'sys:apps', label: 'Layer 1 · Apps & Product Surfaces', rank: 0 },
+  { id: 'sys:api', label: 'Layer 2 · API, Server & MCP Transport', rank: 1 },
+  { id: 'sys:features', label: 'Layer 3 · UI, Cartridges & Feature Modules', rank: 2 },
+  { id: 'sys:domain', label: 'Layer 4 · Core Domain, Pipeline & Tooling', rank: 3 },
+  { id: 'sys:data', label: 'Layer 5 · Data, Storage, Ontology & Schemas', rank: 4 },
 ];
 
 const TIER_LANES: Array<{ id: string; label: string; rank: number }> = [
@@ -45,27 +46,36 @@ const TIER_LANES: Array<{ id: string; label: string; rank: number }> = [
 ];
 
 const BOUNDARY_LANES: Array<{ id: string; label: string; rank: number }> = [
-  { id: 'bnd:apps', label: 'Apps (Product Surfaces)', rank: 0 },
-  { id: 'bnd:domain-pkgs', label: 'Domain & UI Packages (@repo/*)', rank: 1 },
-  { id: 'bnd:bedrock-pkgs', label: 'Bedrock & Tooling Packages (schema / database / policies)', rank: 2 },
+  { id: 'bnd:apps', label: 'Apps & Product Surfaces', rank: 0 },
+  { id: 'bnd:domain-pkgs', label: 'Domain, UI & Feature Modules', rank: 1 },
+  { id: 'bnd:bedrock-pkgs', label: 'Bedrock, Schema & Tooling', rank: 2 },
 ];
 
 function getPkg(node: GraphNode): string {
-  if (node.package_name) return node.package_name;
-  const parts = (node.path ?? node.id).replace(/\\/g, '/').split('/').filter(Boolean);
-  return (parts[0] === 'packages' || parts[0] === 'apps') && parts[1] ? `${parts[0]}/${parts[1]}` : 'root';
+  return resolvePackageName(node);
 }
 
 function classifyNodeLane(node: GraphNode, lens: LayerLens): { id: string; label: string; rank: number } {
-  const p = (node.path ?? node.id).toLowerCase();
+  const p = (node.path ?? node.id).replace(/\\/g, '/').toLowerCase();
 
   if (lens === 'system') {
-    if (p.includes('sanctuary-api') || p.includes('/api/') || p.includes('platform-mcp')) {
+    if (
+      p.includes('/api/') ||
+      p.startsWith('server') ||
+      p.startsWith('services/') ||
+      p.includes('src/server') ||
+      p.includes('platform-mcp') ||
+      p.includes('/mcp') ||
+      p.includes('sanctuary-api')
+    ) {
       return SYSTEM_LANES[1]!;
     }
     if (
       p.includes('packages/database') ||
       p.includes('packages/schema') ||
+      p.startsWith('ontology') ||
+      p.includes('/schema') ||
+      p.includes('/storage') ||
       p.includes('supabase') ||
       p.includes('powersync') ||
       p.includes('drizzle') ||
@@ -73,7 +83,7 @@ function classifyNodeLane(node: GraphNode, lens: LayerLens): { id: string; label
     ) {
       return SYSTEM_LANES[4]!;
     }
-    if (p.startsWith('apps/')) {
+    if (p.startsWith('apps/') || p.startsWith('src/web') || p.startsWith('src/viewer') || p.startsWith('src/mcp-app')) {
       return SYSTEM_LANES[0]!;
     }
     if (
@@ -85,6 +95,10 @@ function classifyNodeLane(node: GraphNode, lens: LayerLens): { id: string; label
       p.includes('packages/types-shim') ||
       p.includes('packages/graph-pipeline') ||
       p.includes('packages/scripts') ||
+      p.startsWith('src/core') ||
+      p.startsWith('src/ports') ||
+      p.startsWith('src/pipeline') ||
+      p.startsWith('scripts') ||
       p === 'root'
     ) {
       return SYSTEM_LANES[3]!;
@@ -98,13 +112,18 @@ function classifyNodeLane(node: GraphNode, lens: LayerLens): { id: string; label
     return TIER_LANES.find((l) => l.id === `tier:${norm}`) ?? TIER_LANES[TIER_LANES.length - 1]!;
   }
 
-  if (p.startsWith('apps/')) return BOUNDARY_LANES[0]!;
+  if (p.startsWith('apps/') || p.startsWith('src/web') || p.startsWith('src/viewer') || p.startsWith('src/mcp-app')) {
+    return BOUNDARY_LANES[0]!;
+  }
   if (
     p.startsWith('packages/database') ||
     p.startsWith('packages/schema') ||
     p.startsWith('packages/policies') ||
     p.startsWith('packages/typescript-config') ||
-    p.startsWith('packages/eslint-config')
+    p.startsWith('packages/eslint-config') ||
+    p.startsWith('ontology') ||
+    p.startsWith('scripts') ||
+    p.startsWith('src/ports')
   ) {
     return BOUNDARY_LANES[2]!;
   }

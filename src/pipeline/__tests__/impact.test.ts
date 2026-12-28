@@ -8,7 +8,7 @@ import {
   type FasciaNodeRef,
   type TypedImpactEdge,
 } from '../query/impact.js';
-import { projectGraphAtLevel } from '../query/rollup.js';
+import { projectGraphAtLevel, resolvePackageName } from '../query/rollup.js';
 import { projectLayeredSwimlanes, queryWorkspaceSummary } from '../query/layers.js';
 import { buildDependencyCapabilityIndex } from '../adapters/depsCapability.adapter.js';
 import { GraphLayer, NodeKind, type CodeGraphDocument } from '../generated/ontology.types.js';
@@ -196,6 +196,51 @@ describe('projectLayeredSwimlanes', () => {
     const summaryAll = queryWorkspaceSummary(doc, 'all');
     expect(summaryAll.fileCount).toBe(5);
     expect(summaryAll.edgeCount).toBe(5);
+  });
+
+  it('groups and classifies non-apps/packages repo layouts accurately instead of collapsing to root', () => {
+    const doc: CodeGraphDocument = {
+      schema_version: '1.0.0',
+      generated_at: '2026-12-27T00:00:00Z',
+      target_id: 'generic-repo',
+      analyzers_used: 'dependency-cruiser',
+      nodes: [
+        { id: 'src/web/App.tsx', label: 'App.tsx', kind: NodeKind.file, path: 'src/web/App.tsx', source: 'dependency-cruiser' },
+        { id: 'src/core/graph.ts', label: 'graph.ts', kind: NodeKind.file, path: 'src/core/graph.ts', source: 'dependency-cruiser' },
+        { id: 'services/engine-py/worker.py', label: 'worker.py', kind: NodeKind.file, path: 'services/engine-py/worker.py', source: 'dependency-cruiser' },
+        { id: 'ontology/meta/registry.cue', label: 'registry.cue', kind: NodeKind.file, path: 'ontology/meta/registry.cue', source: 'dependency-cruiser' },
+        { id: 'vite.config.ts', label: 'vite.config.ts', kind: NodeKind.file, path: 'vite.config.ts', source: 'dependency-cruiser' },
+      ],
+      edges: [
+        { id: 'e1', from: 'src/web/App.tsx', to: 'src/core/graph.ts', relation: 'IMPORTS', layer: 'import', source: 'dependency-cruiser', confidence: 'exact' },
+        { id: 'e2', from: 'src/core/graph.ts', to: 'ontology/meta/registry.cue', relation: 'IMPORTS', layer: 'import', source: 'dependency-cruiser', confidence: 'exact' },
+      ],
+    };
+
+    expect(resolvePackageName(doc.nodes[0]!)).toBe('src/web');
+    expect(resolvePackageName(doc.nodes[1]!)).toBe('src/core');
+    expect(resolvePackageName(doc.nodes[2]!)).toBe('services/engine-py');
+    expect(resolvePackageName(doc.nodes[3]!)).toBe('ontology');
+    expect(resolvePackageName(doc.nodes[4]!)).toBe('root');
+
+    const pkgProj = projectGraphAtLevel(doc, { level: 'packages' });
+    expect(pkgProj.nodes.map((n) => n.id).sort()).toEqual([
+      'pkg:ontology',
+      'pkg:root',
+      'pkg:services/engine-py',
+      'pkg:src/core',
+      'pkg:src/web',
+    ]);
+
+    const swim = projectLayeredSwimlanes(doc, { lens: 'system', appFilter: 'all' });
+    const laneByNode = new Map<string, string>();
+    for (const lane of swim.lanes) {
+      for (const n of lane.nodes) laneByNode.set(n.id, lane.id);
+    }
+    expect(laneByNode.get('pkg:src/web')).toBe('sys:apps');
+    expect(laneByNode.get('pkg:services/engine-py')).toBe('sys:api');
+    expect(laneByNode.get('pkg:src/core')).toBe('sys:domain');
+    expect(laneByNode.get('pkg:ontology')).toBe('sys:data');
   });
 });
 
