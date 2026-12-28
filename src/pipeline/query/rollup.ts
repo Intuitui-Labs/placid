@@ -24,14 +24,34 @@ export interface RollupProjection {
   edgeCounts: Record<string, number>;
 }
 
-function getPackageName(node: GraphNode): string {
+const WORKSPACE_CONTAINERS = new Set(['packages', 'apps', 'services', 'crates', 'libs', 'modules']);
+
+/**
+ * Resolves a logical package/module group for any repository layout.
+ * Honors explicit `node.package_name`, handles standard monorepo containers
+ * (`apps/*`, `packages/*`, `services/*`, `crates/*`, `libs/*`, `modules/*`),
+ * and falls back to `src/<dir>` or top-level directory names instead of
+ * collapsing non-monorepo repos into `'root'`.
+ */
+export function resolvePackageName(node: GraphNode): string {
   if (node.package_name) return node.package_name;
-  const p = (node.path ?? node.id).replace(/\\/g, '/');
+  const p = (node.path ?? node.id).replace(/\\/g, '/').replace(/^\.\//, '');
   const parts = p.split('/').filter(Boolean);
-  if ((parts[0] === 'packages' || parts[0] === 'apps') && parts[1]) {
+  if (parts.length <= 1) return 'root';
+  if (WORKSPACE_CONTAINERS.has(parts[0]!) && parts.length >= 3) {
     return `${parts[0]}/${parts[1]}`;
   }
-  return 'root';
+  if (WORKSPACE_CONTAINERS.has(parts[0]!) && parts[1] && !parts[1].includes('.')) {
+    return `${parts[0]}/${parts[1]}`;
+  }
+  if (parts[0] === 'src' && parts.length >= 3) {
+    return `src/${parts[1]}`;
+  }
+  return parts[0]!;
+}
+
+function getPackageName(node: GraphNode): string {
+  return resolvePackageName(node);
 }
 
 function getModulePath(node: GraphNode, pkgName: string): string {

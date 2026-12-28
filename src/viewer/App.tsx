@@ -274,14 +274,22 @@ export function App() {
   const rollup = useMemo(() => projectGraphAtLevel(doc, drillScope, ALL_LAYERS), [doc, drillScope]);
   const availableApps = useMemo(() => {
     const apps = new Set<string>();
+    const fallbackGroups = new Set<string>();
     for (const n of doc.nodes ?? []) {
-      const p = (n.path ?? n.id).replace(/\\/g, '/');
+      const p = (n.path ?? n.id).replace(/\\/g, '/').replace(/^\.\//, '');
       if (p.startsWith('apps/')) {
         const seg = p.split('/').slice(0, 2).join('/');
         if (seg) apps.add(seg);
+      } else if (n.kind === 'file') {
+        const parts = p.split('/').filter(Boolean);
+        if (parts[0] === 'src' && parts.length >= 3) {
+          fallbackGroups.add(`src/${parts[1]}`);
+        } else if (parts.length >= 2) {
+          fallbackGroups.add(parts[0]!);
+        }
       }
     }
-    return Array.from(apps).sort();
+    return Array.from(apps.size > 0 ? apps : fallbackGroups).sort();
   }, [doc.nodes]);
 
   const swimlaneProjection = useMemo(
